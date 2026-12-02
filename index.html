@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda 3D</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <div>
+      <h1 id="nombre-tienda">Tienda 3D</h1>
+      <p id="lema" class="suave"></p>
+    </div>
+    <button id="abrir-carrito" class="boton-carrito">
+      Carrito <span id="contador">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section id="catalogo" class="grilla"></section>
+  </main>
+
+  <aside id="panel-carrito" class="panel" hidden>
+    <div class="panel-cabecera">
+      <h2>Tu pedido</h2>
+      <button id="cerrar-carrito" class="cerrar" aria-label="Cerrar">×</button>
+    </div>
+    <ul id="items" class="items"></ul>
+    <p class="total">Total: <strong id="total">$0</strong></p>
+    <a id="enviar-pedido" class="boton" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    <p id="envios" class="suave chico"></p>
+  </aside>
+
+  <footer class="pie suave chico" id="creditos"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
