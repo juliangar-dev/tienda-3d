@@ -4,35 +4,71 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tienda 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
   <header class="barra">
-    <div>
-      <h1 id="nombre-tienda">Tienda 3D</h1>
-      <p id="lema" class="suave"></p>
-    </div>
-    <button id="abrir-carrito" class="boton-carrito">
-      Carrito <span id="contador">0</span>
+    <a href="#" class="marca">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 24.5,13 35,11 28,19.5 35,28 24.5,26 20,37 15.5,26 5,28 12,19.5 5,11 15.5,13"/></svg>
+      <span id="nombre-tienda">Tienda 3D</span>
+    </a>
+    <button id="abrir-carrito" class="boton-carrito" aria-label="Abrir carrito">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+      <span>Carrito</span>
+      <span id="contador" class="contador">0</span>
     </button>
   </header>
 
-  <main>
+  <section class="portada">
+    <div class="portada-texto">
+      <h1>Se estira, gira y no lo vas a querer soltar.</h1>
+      <p id="lema" class="bajada"></p>
+      <a href="#productos" class="boton">Ver productos</a>
+    </div>
+    <button class="estrella-viva" id="estrella-viva" aria-label="Hacer girar la estrella">
+      <svg viewBox="0 0 400 400" id="estrella-svg" aria-hidden="true"></svg>
+      <span class="pista">Tocala</span>
+    </button>
+  </section>
+
+  <main id="productos">
+    <h2>Productos</h2>
+    <div id="filtros" class="filtros"></div>
     <section id="catalogo" class="grilla"></section>
   </main>
 
-  <aside id="panel-carrito" class="panel" hidden>
+  <section class="como">
+    <h2>Cómo comprar</h2>
+    <ol>
+      <li><strong>Elegís</strong> el modelo y el color, y lo agregás al carrito.</li>
+      <li><strong>Mandás el pedido</strong> por WhatsApp con un toque. El mensaje se arma solo.</li>
+      <li><strong>Lo imprimimos</strong> y coordinamos el pago y la entrega.</li>
+    </ol>
+    <p id="envios" class="suave"></p>
+  </section>
+
+  <footer class="pie" id="creditos"></footer>
+
+  <div id="fondo-panel" class="fondo-panel"></div>
+  <aside id="panel-carrito" class="panel" aria-label="Carrito" aria-hidden="true">
     <div class="panel-cabecera">
       <h2>Tu pedido</h2>
-      <button id="cerrar-carrito" class="cerrar" aria-label="Cerrar">×</button>
+      <button id="cerrar-carrito" class="cerrar" aria-label="Cerrar carrito">×</button>
     </div>
     <ul id="items" class="items"></ul>
-    <p class="total">Total: <strong id="total">$0</strong></p>
-    <a id="enviar-pedido" class="boton" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-    <p id="envios" class="suave chico"></p>
+    <div class="panel-pie">
+      <p class="total"><span>Total</span><strong id="total">$0</strong></p>
+      <a id="enviar-pedido" class="boton boton-wpp" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    </div>
   </aside>
 
-  <footer class="pie suave chico" id="creditos"></footer>
+  <div id="aviso" class="aviso" role="status" aria-live="polite">
+    <span id="aviso-texto"></span>
+    <button id="aviso-ver">Ver carrito</button>
+  </div>
 
   <script src="js/config.js"></script>
   <script src="js/productos.js"></script>
