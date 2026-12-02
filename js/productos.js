@@ -1,6 +1,7 @@
 // Catálogo. Para agregar un producto, copiá un bloque y cambiá los datos.
 // estado: 'disponible' | 'a-pedido' | 'sin-stock'
 // muestra: color o degradado CSS que se ve en el círculo del color.
+// imagenes: la primera es la principal. Las fotos (.jpg) llenan el cuadro; los dibujos (.svg) van centrados.
 window.PRODUCTOS = [
   {
     id: 'estrella-grande',
@@ -13,8 +14,9 @@ window.PRODUCTOS = [
       { nombre: 'Otro color (a pedido)', muestra: 'conic-gradient(#ff6b8b, #ffc24b, #3ccf9e, #4f7bff, #a15bff, #ff6b8b)' }
     ],
     estado: 'disponible',
-    imagen: 'img/estrella-grande.svg',
+    imagenes: ['img/estrella-grande.jpg'],
     fondo: '#ffe3e6',
+    detalles: ['Material: PLA silk', 'Medida: 17 cm de diámetro', 'Edad: a partir de 8 años', 'Se imprime en una sola pieza, sin armado'],
     credito: { autor: 'BeninManc', licencia: 'CC BY 4.0', url: '' }
   },
   {
@@ -28,8 +30,9 @@ window.PRODUCTOS = [
       { nombre: 'Otro color (a pedido)', muestra: 'conic-gradient(#ff6b8b, #ffc24b, #3ccf9e, #4f7bff, #a15bff, #ff6b8b)' }
     ],
     estado: 'disponible',
-    imagen: 'img/estrella-chica.svg',
+    imagenes: ['img/estrella-chica.svg'],
     fondo: '#e4e1ff',
+    detalles: ['Material: PLA silk', 'Medida: 10 cm de diámetro', 'Edad: a partir de 8 años', 'Se imprime en una sola pieza, sin armado'],
     credito: { autor: 'BeninManc', licencia: 'CC BY 4.0', url: '' }
   }
 ];
