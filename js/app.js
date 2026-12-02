@@ -24,6 +24,17 @@
     return e;
   }
   function buscar(id) { return productos.find(function (p) { return p.id === id; }); }
+  function principal(p) { return p.imagenes[0]; }
+  function esFoto(src) { return !/\.svg$/i.test(src); }
+  function imagenEn(cont, src, alt) {
+    var img = el('img');
+    img.src = src;
+    img.alt = alt;
+    img.loading = 'lazy';
+    cont.classList.toggle('con-foto', esFoto(src));
+    cont.appendChild(img);
+    return img;
+  }
 
   /* ---------- Estrella de la portada ---------- */
   function puntosEstrella(R, r, n, giro) {
@@ -111,34 +122,17 @@
       .forEach(function (p) { cont.appendChild(tarjeta(p)); });
   }
 
-  function tarjeta(p) {
-    var card = el('article', 'tarjeta');
-    var colorElegido = p.colores[0].nombre;
 
-    var marco = el('div', 'tarjeta-imagen');
-    marco.style.background = p.fondo || '#fff';
-    var img = el('img');
-    img.src = p.imagen;
-    img.alt = p.nombre;
-    marco.appendChild(img);
-    marco.appendChild(el('span', 'estado ' + p.estado, ESTADOS[p.estado]));
-    card.appendChild(marco);
-
-    var fila = el('div', 'tarjeta-fila');
-    fila.appendChild(el('h3', '', p.nombre));
-    fila.appendChild(el('span', 'precio', C.formatoPrecio(p.precio)));
-    card.appendChild(fila);
-    card.appendChild(el('p', '', p.descripcion));
-
+  function selectorColores(p, elegido) {
     var colores = el('div', 'colores');
-    var nombreColor = el('span', 'color-nombre', colorElegido);
-    p.colores.forEach(function (c, i) {
-      var m = el('button', 'muestra' + (i === 0 ? ' elegida' : ''));
+    var nombreColor = el('span', 'color-nombre', elegido.color);
+    p.colores.forEach(function (c) {
+      var m = el('button', 'muestra' + (c.nombre === elegido.color ? ' elegida' : ''));
       m.style.background = c.muestra;
       m.setAttribute('aria-label', c.nombre);
       m.title = c.nombre;
       m.addEventListener('click', function () {
-        colorElegido = c.nombre;
+        elegido.color = c.nombre;
         nombreColor.textContent = c.nombre;
         colores.querySelectorAll('.muestra').forEach(function (x) { x.classList.remove('elegida'); });
         m.classList.add('elegida');
@@ -146,7 +140,32 @@
       colores.appendChild(m);
     });
     colores.appendChild(nombreColor);
-    card.appendChild(colores);
+    return colores;
+  }
+
+  function tarjeta(p) {
+    var card = el('article', 'tarjeta');
+    var elegido = { color: p.colores[0].nombre };
+
+    var marco = el('button', 'tarjeta-imagen');
+    marco.setAttribute('aria-label', 'Ver detalle de ' + p.nombre);
+    marco.style.background = p.fondo || '#fff';
+    imagenEn(marco, principal(p), p.nombre);
+    marco.appendChild(el('span', 'estado ' + p.estado, ESTADOS[p.estado]));
+    marco.addEventListener('click', function () { abrirDetalle(p); });
+    card.appendChild(marco);
+
+    var fila = el('div', 'tarjeta-fila');
+    var titulo = el('h3');
+    var enlace = el('button', 'enlace-titulo', p.nombre);
+    enlace.addEventListener('click', function () { abrirDetalle(p); });
+    titulo.appendChild(enlace);
+    fila.appendChild(titulo);
+    fila.appendChild(el('span', 'precio', C.formatoPrecio(p.precio)));
+    card.appendChild(fila);
+    card.appendChild(el('p', '', p.descripcion));
+
+    card.appendChild(selectorColores(p, elegido));
 
     var boton = el('button', 'boton boton-agregar', 'Agregar al carrito');
     if (p.estado === 'sin-stock') {
@@ -154,13 +173,85 @@
       boton.textContent = 'Sin stock';
     }
     boton.addEventListener('click', function () {
-      carrito = C.agregar(carrito, p.id, colorElegido, 1);
+      carrito = C.agregar(carrito, p.id, elegido.color, 1);
       guardar();
       dibujarCarrito();
       confirmar(boton, p);
     });
     card.appendChild(boton);
     return card;
+  }
+
+
+  /* ---------- Detalle de producto ---------- */
+  var dialogo = document.getElementById('detalle');
+
+  function abrirDetalle(p) {
+    var foto = document.getElementById('detalle-foto');
+    var minis = document.getElementById('detalle-miniaturas');
+    var info = document.getElementById('detalle-info');
+    foto.innerHTML = ''; minis.innerHTML = ''; info.innerHTML = '';
+    foto.style.background = p.fondo || '#fff';
+
+    function mostrar(src) {
+      foto.innerHTML = '';
+      imagenEn(foto, src, p.nombre);
+    }
+    mostrar(principal(p));
+    if (p.imagenes.length > 1) {
+      p.imagenes.forEach(function (src) {
+        var b = el('button', 'miniatura');
+        b.style.background = p.fondo || '#fff';
+        imagenEn(b, src, '');
+        b.addEventListener('click', function () { mostrar(src); });
+        minis.appendChild(b);
+      });
+    }
+
+    info.appendChild(el('span', 'estado estado-plano ' + p.estado, ESTADOS[p.estado]));
+    info.appendChild(el('h2', '', p.nombre));
+    info.appendChild(el('p', 'precio precio-grande', C.formatoPrecio(p.precio)));
+    info.appendChild(el('p', 'suave', p.descripcion));
+    if (p.detalles && p.detalles.length) {
+      var ul = el('ul', 'detalles');
+      p.detalles.forEach(function (d) { ul.appendChild(el('li', '', d)); });
+      info.appendChild(ul);
+    }
+    var elegido = { color: p.colores[0].nombre };
+    info.appendChild(selectorColores(p, elegido));
+    var boton = el('button', 'boton boton-agregar', 'Agregar al carrito');
+    if (p.estado === 'sin-stock') { boton.disabled = true; boton.textContent = 'Sin stock'; }
+    boton.addEventListener('click', function () {
+      carrito = C.agregar(carrito, p.id, elegido.color, 1);
+      guardar(); dibujarCarrito(); confirmar(boton, p);
+    });
+    info.appendChild(boton);
+    if (p.credito) {
+      info.appendChild(el('p', 'suave chico', 'Diseño: ' + p.credito.autor + ' (' + p.credito.licencia + ')'));
+    }
+
+    if (typeof dialogo.showModal === 'function') dialogo.showModal();
+    else dialogo.setAttribute('open', '');
+  }
+
+  function cerrarDetalle() {
+    if (typeof dialogo.close === 'function') dialogo.close();
+    else dialogo.removeAttribute('open');
+  }
+  document.getElementById('cerrar-detalle').addEventListener('click', cerrarDetalle);
+  dialogo.addEventListener('click', function (e) { if (e.target === dialogo) cerrarDetalle(); });
+
+  /* ---------- Preguntas frecuentes ---------- */
+  function dibujarPreguntas() {
+    var cont = document.getElementById('lista-preguntas');
+    (tienda.preguntas || []).forEach(function (q) {
+      var d = el('details', 'pregunta');
+      d.appendChild(el('summary', '', q.p));
+      d.appendChild(el('p', '', q.r));
+      cont.appendChild(d);
+    });
+    document.getElementById('consulta-wpp').href =
+      C.linkWhatsApp(tienda.whatsapp, 'Hola! Tengo una consulta sobre ' + tienda.nombre + '.');
   }
 
   /* ---------- Respuesta al agregar ---------- */
@@ -213,10 +304,7 @@
 
       var mini = el('div', 'item-img');
       mini.style.background = p.fondo || '#fff';
-      var img = el('img');
-      img.src = p.imagen;
-      img.alt = '';
-      mini.appendChild(img);
+      imagenEn(mini, principal(p), '');
       li.appendChild(mini);
 
       var info = el('div', 'item-info');
@@ -281,6 +369,12 @@
       vistos[clave] = true;
       pie.appendChild(el('p', '', 'Diseño de las estrellas: ' + p.credito.autor + ', licencia ' + p.credito.licencia + '.'));
     });
+    if (tienda.instagram) {
+      var ig = el('a', '', 'Instagram @' + tienda.instagram);
+      ig.href = 'https://instagram.com/' + tienda.instagram;
+      ig.target = '_blank'; ig.rel = 'noopener';
+      var pIg = el('p'); pIg.appendChild(ig); pie.appendChild(pIg);
+    }
     pie.appendChild(el('p', '', tienda.nombre));
   }
 
@@ -294,11 +388,12 @@
   document.getElementById('aviso-ver').addEventListener('click', abrirPanel);
   document.getElementById('cerrar-carrito').addEventListener('click', cerrarPanel);
   fondo.addEventListener('click', cerrarPanel);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarPanel(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { cerrarPanel(); } });
 
   iniciarEstrella();
   dibujarFiltros();
   dibujarCatalogo();
   dibujarCarrito();
   dibujarCreditos();
+  dibujarPreguntas();
 })();

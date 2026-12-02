@@ -190,6 +190,9 @@ main {
 .tarjeta { display: flex; flex-direction: column; gap: 0.9rem; }
 .tarjeta-imagen {
   position: relative;
+  border: none;
+  padding: 0;
+  cursor: zoom-in;
   border-radius: 28px;
   aspect-ratio: 1;
   display: grid;
@@ -198,6 +201,19 @@ main {
 }
 .tarjeta-imagen img { width: 78%; transition: transform 0.6s cubic-bezier(.2,.9,.2,1); }
 .tarjeta-imagen:hover img { transform: rotate(18deg) scale(1.04); }
+.con-foto img { width: 100%; height: 100%; object-fit: cover; }
+.tarjeta-imagen.con-foto:hover img { transform: scale(1.05); }
+
+.enlace-titulo {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.enlace-titulo:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .estado {
   position: absolute;
@@ -279,6 +295,80 @@ main {
 }
 .pie p { margin: 0.2rem 0; }
 
+/* Preguntas */
+.preguntas {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 4vw, 3rem) 3rem;
+}
+#lista-preguntas { margin-top: 1.25rem; }
+.pregunta { border-bottom: 1.5px solid var(--linea); }
+.pregunta summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.pregunta summary::-webkit-details-marker { display: none; }
+.pregunta summary::after {
+  content: "+";
+  font-family: var(--titulo);
+  font-size: 1.3rem;
+  transition: transform 0.25s;
+}
+.pregunta[open] summary::after { transform: rotate(45deg); }
+.pregunta p { margin: 0 0 1.1rem; color: var(--gris); max-width: 60ch; }
+.consulta { margin-top: 1.5rem; }
+.consulta a { font-weight: 600; color: var(--violeta); cursor: pointer; }
+
+/* Detalle */
+.detalle {
+  width: min(920px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: none;
+  border-radius: 28px;
+  background: var(--blanco);
+  color: var(--tinta);
+}
+.detalle::backdrop { background: rgba(28, 26, 51, 0.45); }
+.detalle[open] { animation: aparecer 0.3s cubic-bezier(.2,.9,.2,1); }
+@keyframes aparecer { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+.detalle-cerrar { position: absolute; top: 14px; right: 14px; z-index: 2; }
+.detalle-grilla { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1rem, 3vw, 2rem); }
+.detalle-foto {
+  border-radius: 22px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.detalle-foto img { width: 80%; }
+.detalle-foto.con-foto img { width: 100%; height: 100%; }
+.miniaturas { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.miniatura {
+  width: 64px; height: 64px;
+  border: none; padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  display: grid; place-items: center;
+}
+.miniatura img { width: 80%; }
+.miniatura.con-foto img { width: 100%; height: 100%; }
+.detalle-info { display: flex; flex-direction: column; gap: 0.9rem; padding-top: 0.5rem; }
+.detalle-info h2 { font-size: clamp(1.5rem, 3vw, 2rem); padding-right: 2.5rem; }
+.detalle-info p { margin: 0; }
+.precio-grande { font-size: 1.5rem; }
+.estado-plano { position: static; align-self: flex-start; background: var(--niebla); }
+.detalles { margin: 0; padding-left: 1.1rem; color: var(--gris); }
+.detalles li { margin: 0.2rem 0; }
+.chico { font-size: 0.9rem; }
+
 /* Panel del carrito */
 .fondo-panel {
   position: fixed;
@@ -324,7 +414,9 @@ main {
 .items { list-style: none; padding: 0 1.5rem; margin: 0; flex: 1; overflow-y: auto; }
 .item { display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 0; border-bottom: 1px solid var(--niebla); }
 .item-img { width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; }
+.item-img { overflow: hidden; }
 .item-img img { width: 80%; }
+.item-img.con-foto img { width: 100%; height: 100%; }
 .item-info { flex: 1; min-width: 0; }
 .item-info strong { display: block; }
 .item-info span { font-size: 0.9rem; color: var(--gris); }
@@ -360,10 +452,11 @@ main {
   border-radius: 999px;
   background: var(--tinta);
   color: var(--blanco);
-  transform: translate(-50%, 140%);
-  transition: transform 0.4s cubic-bezier(.3,1.4,.5,1);
+  transform: translate(-50%, calc(100% + 40px));
+  visibility: hidden;
+  transition: transform 0.4s cubic-bezier(.3,1.4,.5,1), visibility 0s 0.4s;
 }
-.aviso.visible { transform: translate(-50%, 0); }
+.aviso.visible { transform: translate(-50%, 0); visibility: visible; transition: transform 0.4s cubic-bezier(.3,1.4,.5,1); }
 .aviso button {
   padding: 0.45rem 0.9rem;
   border: none;
@@ -379,6 +472,8 @@ main {
   .estrella-viva { max-width: 320px; grid-row: 1; }
   .boton-carrito > span:not(.contador) { display: none; }
   .aviso { width: calc(100% - 32px); justify-content: space-between; }
+  .detalle-grilla { grid-template-columns: 1fr; }
+  .detalle { border-radius: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

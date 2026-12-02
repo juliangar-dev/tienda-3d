@@ -4,10 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tienda 3D</title>
+  <meta name="description" content="Fidgets y juguetes antiestrés impresos en 3D a pedido. Elegís el modelo y el color, y lo pedís por WhatsApp.">
+  <meta name="theme-color" content="#1c1a33">
+
+  <!-- Vista previa al compartir el link (WhatsApp, Instagram, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tienda 3D: fidgets impresos en 3D">
+  <meta property="og:description" content="Se estira, gira y no lo vas a querer soltar. Pedilo por WhatsApp.">
+  <meta property="og:image" content="https://juliangar-dev.github.io/tienda-3d/img/compartir.jpg">
+  <meta property="og:url" content="https://juliangar-dev.github.io/tienda-3d/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/estilos.css?v=3">
 </head>
 <body>
   <header class="barra">
@@ -50,7 +62,25 @@
     <p id="envios" class="suave"></p>
   </section>
 
+  <section class="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    <div id="lista-preguntas"></div>
+    <p class="consulta">¿Otra duda? <a id="consulta-wpp" target="_blank" rel="noopener">Escribinos por WhatsApp</a></p>
+  </section>
+
   <footer class="pie" id="creditos"></footer>
+
+  <!-- Detalle de producto -->
+  <dialog id="detalle" class="detalle">
+    <button class="cerrar detalle-cerrar" id="cerrar-detalle" aria-label="Cerrar">×</button>
+    <div class="detalle-grilla">
+      <div>
+        <div class="detalle-foto" id="detalle-foto"></div>
+        <div class="miniaturas" id="detalle-miniaturas"></div>
+      </div>
+      <div class="detalle-info" id="detalle-info"></div>
+    </div>
+  </dialog>
 
   <div id="fondo-panel" class="fondo-panel"></div>
   <aside id="panel-carrito" class="panel" aria-label="Carrito" aria-hidden="true">
@@ -70,9 +100,9 @@
     <button id="aviso-ver">Ver carrito</button>
   </div>
 
-  <script src="js/config.js"></script>
-  <script src="js/productos.js"></script>
-  <script src="js/carrito.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/config.js?v=3"></script>
+  <script src="js/productos.js?v=3"></script>
+  <script src="js/carrito.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
