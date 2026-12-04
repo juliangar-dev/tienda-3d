@@ -57,3 +57,17 @@ test('link de WhatsApp limpia el número y codifica el texto', () => {
   const link = C.linkWhatsApp('+54 9 11 0000-0000', 'Hola mundo');
   assert.strictEqual(link, 'https://wa.me/5491100000000?text=Hola%20mundo');
 });
+
+test('el mensaje suma nombre, entrega y pago', () => {
+  const c = C.agregar([], 'a', 'Rojo', 1);
+  const m = C.mensajePedido(c, productos, tienda, { nombre: 'Ana', entrega: 'Envío en CABA', pago: 'Transferencia' });
+  assert.ok(m.includes('Nombre: Ana'));
+  assert.ok(m.includes('Entrega: Envío en CABA'));
+  assert.ok(m.includes('Pago: Transferencia'));
+});
+
+test('el pedido necesita nombre, entrega y pago', () => {
+  assert.strictEqual(C.pedidoCompleto({ nombre: 'Ana', entrega: 'Retiro', pago: 'Transferencia' }), true);
+  assert.strictEqual(C.pedidoCompleto({ nombre: '  ', entrega: 'Retiro', pago: 'Transferencia' }), false);
+  assert.strictEqual(C.pedidoCompleto({ nombre: 'Ana', entrega: '', pago: 'Transferencia' }), false);
+});

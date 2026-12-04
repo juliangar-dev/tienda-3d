@@ -1,13 +1,14 @@
 # Tienda 3D
 
-Tienda web para vender piezas impresas en 3D: catálogo, carrito y pedido por WhatsApp.
+Tienda web para vender piezas impresas en 3D: catálogo con categorías, detalle de producto, carrito y pedido por WhatsApp con forma de entrega y de pago.
 
 ## Qué hace
 
 - Muestra los productos con precio, colores y estado (disponible, a pedido o sin stock).
 - Carrito que se guarda en el navegador.
-- Arma el mensaje del pedido con el detalle y el total, y lo abre en WhatsApp.
-- Muestra el crédito de cada diseño según su licencia.
+- El cliente completa su nombre, cómo recibe el pedido y cómo paga.
+- Arma el mensaje del pedido con el detalle, el total y esos datos, y lo abre en WhatsApp.
+- Los productos se pueden ocultar sin borrarlos (`visible: false`).
 
 ## Cómo usarla
 

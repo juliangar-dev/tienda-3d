@@ -45,7 +45,8 @@
     return '$' + entero.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
 
-  function mensajePedido(carrito, productos, tienda) {
+  // datos (opcional): { nombre, entrega, pago, nota }
+  function mensajePedido(carrito, productos, tienda, datos) {
     var lineas = ['Hola! Quiero hacer este pedido en ' + tienda.nombre + ':', ''];
     carrito.forEach(function (i) {
       var p = buscar(productos, i.id);
@@ -55,7 +56,18 @@
     });
     lineas.push('');
     lineas.push('Total: ' + formatoPrecio(total(carrito, productos)));
+    if (datos) {
+      lineas.push('');
+      if (datos.nombre) lineas.push('Nombre: ' + datos.nombre);
+      if (datos.entrega) lineas.push('Entrega: ' + datos.entrega);
+      if (datos.pago) lineas.push('Pago: ' + datos.pago);
+      if (datos.nota) lineas.push('Nota: ' + datos.nota);
+    }
     return lineas.join('\n');
+  }
+
+  function pedidoCompleto(datos) {
+    return !!(datos && datos.nombre && datos.nombre.trim() && datos.entrega && datos.pago);
   }
 
   function linkWhatsApp(numero, mensaje) {
@@ -71,7 +83,8 @@
     total: total,
     formatoPrecio: formatoPrecio,
     mensajePedido: mensajePedido,
-    linkWhatsApp: linkWhatsApp
+    linkWhatsApp: linkWhatsApp,
+    pedidoCompleto: pedidoCompleto
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
