@@ -65,14 +65,14 @@ window.PRODUCTOS = [
     categoria: 'Personalizados',
     etiqueta: 'Personalizable',
     colores: [
-      { nombre: 'Violeta y blanco', muestra: 'linear-gradient(135deg, #6b3df5 50%, #ffffff 50%)' },
-      { nombre: 'Negro y blanco', muestra: 'linear-gradient(135deg, #111111 50%, #ffffff 50%)' },
+      { nombre: 'Blanco con letras negras', muestra: 'linear-gradient(135deg, #ffffff 50%, #111111 50%)' },
+      { nombre: 'Negro con letras blancas', muestra: 'linear-gradient(135deg, #111111 50%, #ffffff 50%)' },
       { nombre: 'Otro color (a pedido)', muestra: MULTICOLOR }
     ],
     detalles: ['Material: PLA', 'Hasta 12 letras', 'Escribí el nombre en la nota del pedido', 'Incluye argolla'],
     estado: 'disponible',
     visible: true,
-    imagenes: ['img/llavero.svg']
+    imagenes: ['img/llavero.svg?v=2']
   },
   {
     id: 'estrella',
@@ -85,7 +85,7 @@ window.PRODUCTOS = [
       { nombre: 'Rojo y negro silk', muestra: 'linear-gradient(135deg, #d2333f 50%, #141414 50%)' },
       { nombre: 'Otro color (a pedido)', muestra: MULTICOLOR }
     ],
-    detalles: ['Material: PLA silk', 'Medida: 17 cm de diámetro', 'Una sola pieza, sin armado', 'Recomendado a partir de 8 años'],
+    detalles: ['Material: PLA silk', 'Medida: 17 cm de diámetro', 'Una sola pieza, sin armado', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
     estado: 'disponible',
     visible: true,
     imagenes: ['img/estrella.jpg'],
@@ -102,7 +102,7 @@ window.PRODUCTOS = [
       { nombre: 'Un color a elección', muestra: '#ff5fa2' },
       { nombre: 'Arcoíris (a pedido)', muestra: MULTICOLOR }
     ],
-    detalles: ['Material: PLA', 'Unos 30 cm de largo', 'Una sola pieza, articulada', 'Recomendado a partir de 8 años'],
+    detalles: ['Material: PLA', 'Unos 30 cm de largo', 'Una sola pieza, articulada', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
     estado: 'disponible',
     visible: true,
     imagenes: ['img/serpiente.jpg']

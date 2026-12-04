@@ -18,7 +18,7 @@ window.TIENDA = {
   // Cuenta regresiva de la portada. Último día para pedir y que llegue a tiempo.
   campaña: {
     titulo: 'Regalos para Navidad',
-    texto: 'Pedí antes del 18 de diciembre y lo tenés para el 24.',
+    texto: 'Pedidos hasta el 18 de diciembre para entregar antes de Navidad.',
     hasta: '2026-12-18T23:59:00-03:00',
     categoria: 'Navidad'
   },
@@ -32,14 +32,16 @@ window.TIENDA = {
   // Formas de pago.
   pagos: ['Mercado Pago', 'Transferencia', 'Efectivo al retirar'],
 
-  envios: 'Producción de 3 a 5 días hábiles. Envíos en CABA y a todo el país.',
+  envios: 'Producción estimada de 3 a 5 días hábiles. Envíos en CABA y a todo el país.',
 
   // Preguntas frecuentes. Revisalas y ajustalas a cómo trabajás.
   preguntas: [
-    { p: '¿Cuánto tarda mi pedido?', r: 'Cada pieza se imprime cuando la pedís. La producción lleva de 3 a 5 días hábiles, y después coordinamos la entrega.' },
-    { p: '¿Cuánto cuesta el envío?', r: 'Depende de la zona. Te pasamos el costo por WhatsApp antes de confirmar el pedido.' },
-    { p: '¿Cómo pago?', r: 'Con Mercado Pago, transferencia o efectivo si retirás. Te mandamos los datos cuando confirmamos el pedido.' },
-    { p: '¿Y si llega roto o no funciona?', r: 'Escribinos con una foto dentro de los 7 días y te lo reimprimimos sin costo.' },
-    { p: '¿Es apto para chicos?', r: 'Sí, a partir de 8 años. Para chicos más chicos, usalo con supervisión de un adulto.' }
+    { p: '¿Cuánto tarda mi pedido?', r: 'Cada pieza se imprime a pedido. La producción estimada es de 3 a 5 días hábiles, y al confirmar el pedido te pasamos la fecha de entrega.' },
+    { p: '¿Cuánto cuesta el envío?', r: 'Depende de la zona y del tamaño del paquete. Te pasamos el costo antes de confirmar el pedido, así sabés el total.' },
+    { p: '¿Cómo pago?', r: 'Con Mercado Pago, transferencia o efectivo si retirás. Te enviamos los datos cuando confirmamos el pedido.' },
+    { p: '¿Puedo arrepentirme de la compra?', r: 'Sí. Tenés 10 días corridos desde que recibís el producto para revocar la compra, como establece el artículo 34 de la Ley 24.240 de Defensa del Consumidor. Podés hacerlo desde el Botón de arrepentimiento, al pie de la página. Esto no aplica a los productos personalizados, por ejemplo con un nombre.' },
+    { p: '¿Y si el producto llega con un problema?', r: 'Escribinos por WhatsApp con una foto del producto y lo revisamos para encontrar una solución.' },
+    { p: '¿Los colores son iguales a las fotos?', r: 'Pueden variar un poco según la luz de la foto y el lote del filamento. Si buscás un tono exacto, consultanos antes de pedir.' },
+    { p: '¿Son aptos para chicos?', r: 'Son objetos decorativos y antiestrés, no juguetes. Algunos tienen piezas pequeñas, así que no son aptos para menores de 3 años y recomendamos que los chicos los usen con un adulto.' }
   ]
 };
