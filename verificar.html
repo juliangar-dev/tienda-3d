@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Verificar pedido</title>
+  <link rel="icon" href="img/favicon.svg?v=7" type="image/svg+xml">
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f3f3f3; color: #000; }
+    main { max-width: 640px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { margin: 0 0 0.5rem; }
+    p { color: #666; }
+    textarea { width: 100%; min-height: 240px; padding: 1rem; border: 1px solid #ddd; border-radius: 12px; font: inherit; box-sizing: border-box; }
+    button { margin-top: 1rem; padding: 0.8rem 1.4rem; border: none; border-radius: 999px; background: #000; color: #fff; font: 600 1rem system-ui; cursor: pointer; }
+    .resultado { margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: 12px; background: #fff; }
+    .ok { border-left: 6px solid #12804a; }
+    .mal { border-left: 6px solid #c8102e; }
+    .resultado ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Verificar pedido</h1>
+    <p>Pegá el mensaje que te llegó por WhatsApp. Se comparan los productos, precios, total y código con los precios actuales de la tienda.</p>
+    <textarea id="mensaje" placeholder="Hola! Quiero hacer este pedido en..."></textarea>
+    <button id="verificar">Verificar</button>
+    <div id="resultado"></div>
+  </main>
+  <script src="js/config.js?v=7"></script>
+  <script src="js/productos.js?v=7"></script>
+  <script src="js/carrito.js?v=7"></script>
+  <script>
+    document.getElementById('verificar').addEventListener('click', function () {
+      var r = Carrito.verificarMensaje(document.getElementById('mensaje').value, window.PRODUCTOS, window.TIENDA);
+      var caja = document.getElementById('resultado');
+      caja.className = 'resultado ' + (r.ok ? 'ok' : 'mal');
+      caja.innerHTML = '';
+      var titulo = document.createElement('strong');
+      titulo.textContent = r.ok
+        ? 'Pedido correcto. Total a cobrar: ' + Carrito.formatoPrecio(r.total)
+        : 'Revisá este pedido. Total real: ' + Carrito.formatoPrecio(r.total);
+      caja.appendChild(titulo);
+      if (!r.ok) {
+        var ul = document.createElement('ul');
+        r.errores.forEach(function (e) { var li = document.createElement('li'); li.textContent = e; ul.appendChild(li); });
+        caja.appendChild(ul);
+      }
+    });
+  </script>
+</body>
+</html>

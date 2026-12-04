@@ -1,11 +1,25 @@
 // Datos de la tienda. Cambiá estos valores por los tuyos.
 window.TIENDA = {
   nombre: 'Pixelin',
-  lema: 'Fidgets y juguetes impresos en 3D, hechos a pedido en Buenos Aires.',
+  lema: 'Objetos impresos en 3D, hechos a pedido en Buenos Aires.',
   // Número de WhatsApp con código de país, sin + ni espacios. Ej: 5491100000000
   whatsapp: '5491127550775',
   // Usuario de Instagram sin @. Vacío: el ícono aparece como "próximamente".
   instagram: '',
+
+  // Promociones reales (se aplican solas en el carrito).
+  promos: {
+    descuentoTransferencia: 10,                                   // % de descuento pagando con transferencia
+    envioGratis: { desde: 25000, entrega: 'Envío en CABA' }      // envío gratis desde ese monto
+  },
+
+  // Cuenta regresiva de la portada. Último día para pedir y que llegue a tiempo.
+  campaña: {
+    titulo: 'Regalos para Navidad',
+    texto: 'Pedí antes del 18 de diciembre y lo tenés para el 24.',
+    hasta: '2026-12-18T23:59:00-03:00',
+    categoria: 'Navidad'
+  },
 
   // Formas de entrega que el cliente elige en el carrito.
   entregas: [

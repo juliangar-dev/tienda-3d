@@ -9,6 +9,8 @@ Tienda web para vender piezas impresas en 3D: catálogo con categorías, detalle
 - El cliente completa su nombre, cómo recibe el pedido y cómo paga.
 - Arma el mensaje del pedido con el detalle, el total y esos datos, y lo abre en WhatsApp.
 - Los productos se pueden ocultar sin borrarlos (`visible: false`).
+- Promociones reales configurables: descuento por transferencia, envío gratis desde un monto y cuenta regresiva de campaña.
+- Cada pedido lleva un código; `verificar.html` compara el mensaje recibido con los precios reales y detecta si fue modificado.
 
 ## Cómo usarla
 

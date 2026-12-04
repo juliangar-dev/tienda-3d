@@ -5,6 +5,9 @@
   function buscar(productos, id) {
     return productos.find(function (p) { return p.id === id; });
   }
+  function buscarPorNombre(productos, nombre) {
+    return productos.find(function (p) { return p.nombre === nombre; });
+  }
 
   function agregar(carrito, id, color, cantidad) {
     cantidad = cantidad || 1;
@@ -39,14 +42,55 @@
     }, 0);
   }
 
+  // Precio con el descuento por transferencia (redondeado a $10).
+  function precioTransferencia(precio, promos) {
+    var pct = (promos && promos.descuentoTransferencia) || 0;
+    return Math.round(precio * (1 - pct / 100) / 10) * 10;
+  }
+
+  // Subtotal, descuento, total y si corresponde envío gratis.
+  // datos: { pago, entrega }  promos: { descuentoTransferencia, envioGratis: { desde, entrega } }
+  function totales(carrito, productos, datos, promos) {
+    var subtotal = total(carrito, productos);
+    var conDescuento = datos && promos && datos.pago === 'Transferencia' && promos.descuentoTransferencia;
+    var final = subtotal;
+    if (conDescuento) {
+      final = carrito.reduce(function (s, i) {
+        var p = buscar(productos, i.id);
+        return p ? s + precioTransferencia(p.precio, promos) * i.cantidad : s;
+      }, 0);
+    }
+    var eg = promos && promos.envioGratis;
+    return {
+      subtotal: subtotal,
+      descuento: subtotal - final,
+      total: final,
+      envioGratis: !!(eg && subtotal >= eg.desde && datos && datos.entrega === eg.entrega),
+      faltaEnvioGratis: eg ? Math.max(0, eg.desde - subtotal) : 0
+    };
+  }
+
   // 10900 -> "$10.900"
   function formatoPrecio(n) {
     var entero = Math.round(n).toString();
     return '$' + entero.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
 
+  // Código corto que depende de los productos, colores, cantidades y total.
+  // Si alguien edita el mensaje, el código deja de coincidir.
+  function codigoPedido(carrito, totalFinal) {
+    var texto = carrito
+      .map(function (i) { return i.id + '|' + i.color + '|' + i.cantidad; })
+      .sort()
+      .join(';') + '#' + totalFinal;
+    var h = 5381;
+    for (var k = 0; k < texto.length; k++) h = ((h << 5) + h + texto.charCodeAt(k)) >>> 0;
+    return 'PX-' + h.toString(36).toUpperCase().padStart(6, '0').slice(-6);
+  }
+
   // datos (opcional): { nombre, entrega, pago, nota }
   function mensajePedido(carrito, productos, tienda, datos) {
+    var t = totales(carrito, productos, datos, tienda.promos);
     var lineas = ['Hola! Quiero hacer este pedido en ' + tienda.nombre + ':', ''];
     carrito.forEach(function (i) {
       var p = buscar(productos, i.id);
@@ -55,19 +99,71 @@
         formatoPrecio(p.precio * i.cantidad));
     });
     lineas.push('');
-    lineas.push('Total: ' + formatoPrecio(total(carrito, productos)));
+    if (t.descuento > 0) {
+      lineas.push('Subtotal: ' + formatoPrecio(t.subtotal));
+      lineas.push('Descuento por transferencia: -' + formatoPrecio(t.descuento));
+    }
+    lineas.push('Total: ' + formatoPrecio(t.total));
     if (datos) {
       lineas.push('');
       if (datos.nombre) lineas.push('Nombre: ' + datos.nombre);
-      if (datos.entrega) lineas.push('Entrega: ' + datos.entrega);
+      if (datos.entrega) lineas.push('Entrega: ' + datos.entrega + (t.envioGratis ? ' (envío gratis)' : ''));
       if (datos.pago) lineas.push('Pago: ' + datos.pago);
       if (datos.nota) lineas.push('Nota: ' + datos.nota);
     }
+    lineas.push('');
+    lineas.push('Código: ' + codigoPedido(carrito, t.total));
     return lineas.join('\n');
   }
 
   function pedidoCompleto(datos) {
     return !!(datos && datos.nombre && datos.nombre.trim() && datos.entrega && datos.pago);
+  }
+
+  // Lee un mensaje de pedido y lo compara con los precios reales.
+  function verificarMensaje(texto, productos, tienda) {
+    var errores = [];
+    var carrito = [];
+    var datos = {};
+    var totalDicho = null;
+    var codigoDicho = null;
+
+    String(texto).split(/\r?\n/).forEach(function (linea) {
+      linea = linea.trim();
+      var m = linea.match(/^-\s*(\d+)\s*x\s*(.+?)\s*\((.+)\)\s*=\s*\$([\d.]+)$/);
+      if (m) {
+        var cant = Number(m[1]);
+        var p = buscarPorNombre(productos, m[2]);
+        if (!p) { errores.push('No existe el producto "' + m[2] + '".'); return; }
+        var real = p.precio * cant;
+        var dicho = Number(m[4].replace(/\./g, ''));
+        if (dicho !== real) {
+          errores.push(p.nombre + ': dice ' + formatoPrecio(dicho) + ' y el precio real es ' + formatoPrecio(real) + '.');
+        }
+        carrito = agregar(carrito, p.id, m[3], cant);
+        return;
+      }
+      var t = linea.match(/^Total:\s*\$([\d.]+)/);
+      if (t) totalDicho = Number(t[1].replace(/\./g, ''));
+      var pg = linea.match(/^Pago:\s*(.+)$/);
+      if (pg) datos.pago = pg[1];
+      var en = linea.match(/^Entrega:\s*(.+?)(\s*\(envío gratis\))?$/);
+      if (en) datos.entrega = en[1];
+      var c = linea.match(/^Código:\s*(PX-[A-Z0-9]+)/);
+      if (c) codigoDicho = c[1];
+    });
+
+    if (carrito.length === 0) errores.push('No encontré productos en el mensaje.');
+    var tot = totales(carrito, productos, datos, tienda.promos);
+    if (totalDicho !== null && totalDicho !== tot.total) {
+      errores.push('El total dice ' + formatoPrecio(totalDicho) + ' y el real es ' + formatoPrecio(tot.total) + '.');
+    }
+    if (codigoDicho && codigoDicho !== codigoPedido(carrito, tot.total)) {
+      errores.push('El código no coincide: el mensaje fue modificado.');
+    }
+    if (!codigoDicho) errores.push('El mensaje no tiene código de pedido.');
+
+    return { ok: errores.length === 0, errores: errores, total: tot.total, carrito: carrito };
   }
 
   function linkWhatsApp(numero, mensaje) {
@@ -81,10 +177,14 @@
     quitar: quitar,
     cantidadTotal: cantidadTotal,
     total: total,
+    totales: totales,
+    precioTransferencia: precioTransferencia,
     formatoPrecio: formatoPrecio,
+    codigoPedido: codigoPedido,
     mensajePedido: mensajePedido,
-    linkWhatsApp: linkWhatsApp,
-    pedidoCompleto: pedidoCompleto
+    pedidoCompleto: pedidoCompleto,
+    verificarMensaje: verificarMensaje,
+    linkWhatsApp: linkWhatsApp
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -1,10 +1,10 @@
 // Conecta los datos y el carrito con la página.
 (function () {
   var tienda = window.TIENDA;
+  var promos = tienda.promos || {};
   var productos = window.PRODUCTOS.filter(function (p) { return p.visible !== false; });
   var C = window.Carrito;
-
-  var ESTADOS = { 'disponible': 'Disponible', 'a-pedido': 'A pedido', 'sin-stock': 'Sin stock' };
+  var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- Guardado en el navegador ---------- */
   function leer(clave, porDefecto) {
@@ -15,66 +15,123 @@
     try { localStorage.setItem(clave, JSON.stringify(valor)); } catch (e) {}
   }
 
-  // Solo quedan en el carrito productos que siguen en la tienda.
+  function buscar(id) { return productos.find(function (p) { return p.id === id; }); }
   var carrito = leer('carrito', []).filter(function (i) { return buscar(i.id); });
   var datos = leer('datos-pedido', { nombre: '', entrega: '', pago: '', nota: '' });
   var filtro = 'Todos';
-
+  var texto = '';
   function guardar() { escribir('carrito', carrito); }
 
-  function el(tag, clase, texto) {
+  function el(tag, clase, contenido) {
     var e = document.createElement(tag);
     if (clase) e.className = clase;
-    if (texto !== undefined) e.textContent = texto;
+    if (contenido !== undefined) e.textContent = contenido;
     return e;
   }
-  function buscar(id) { return productos.find(function (p) { return p.id === id; }); }
-  function principal(p) { return p.imagenes[0]; }
   function imagen(src, alt) {
     var img = el('img');
-    img.src = src;
-    img.alt = alt;
-    img.loading = 'lazy';
+    img.src = src; img.alt = alt; img.loading = 'lazy';
     return img;
   }
+  function principal(p) { return p.imagenes[0]; }
+  function slug(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-'); }
 
-  /* ---------- Ojos de la portada ---------- */
+  /* ---------- Barra de anuncios ---------- */
+  function iniciarAnuncios() {
+    var mensajes = [];
+    if (promos.descuentoTransferencia) mensajes.push(promos.descuentoTransferencia + '% OFF pagando con transferencia');
+    if (promos.envioGratis) mensajes.push('Envío gratis en CABA en compras desde ' + C.formatoPrecio(promos.envioGratis.desde));
+    if (tienda.campaña) mensajes.push(tienda.campaña.texto);
+    var i = 0;
+    function mostrar() {
+      var barra = $('anuncio');
+      barra.innerHTML = '';
+      barra.appendChild(el('span', '', mensajes[i % mensajes.length]));
+      i++;
+    }
+    if (!mensajes.length) { $('anuncio').hidden = true; return; }
+    mostrar();
+    setInterval(mostrar, 4000);
+  }
+
+  /* ---------- Ojos del logo ---------- */
   function iniciarOjos() {
-    var cont = document.getElementById('ojos');
-    var ojos = cont.querySelectorAll('.ojo');
-    var svg = cont.querySelector('svg');
-
-    function mirar(x, y) {
+    var svg = $('logo-ojos');
+    var ojos = svg.querySelectorAll('.ojo');
+    window.addEventListener('pointermove', function (e) {
       var caja = svg.getBoundingClientRect();
-      var escala = 432 / caja.width;
+      var escala = 100 / caja.width;
       ojos.forEach(function (ojo) {
         var cx = caja.left + Number(ojo.dataset.cx) / escala;
         var cy = caja.top + Number(ojo.dataset.cy) / escala;
-        var dx = x - cx, dy = y - cy;
+        var dx = e.clientX - cx, dy = e.clientY - cy;
         var dist = Math.hypot(dx, dy) || 1;
-        var alcance = Math.min(1, dist / 300);
-        var mx = (dx / dist) * 16 * alcance;
-        var my = (dy / dist) * 30 * alcance - 18 * alcance;
-        ojo.querySelector('.pupila').setAttribute('transform', 'translate(' + mx.toFixed(1) + ' ' + my.toFixed(1) + ')');
+        var alcance = Math.min(1, dist / 200);
+        var mx = (dx / dist) * 3.5 * alcance;
+        var my = (dy / dist) * 7 * alcance - 4 * alcance;
+        ojo.querySelector('.pupila').setAttribute('transform', 'translate(' + mx.toFixed(2) + ' ' + my.toFixed(2) + ')');
       });
-    }
-
+    });
     function parpadear() {
       ojos.forEach(function (o) {
         o.classList.remove('parpadeo');
-        void o.getBBox;
-        requestAnimationFrame(function () { o.classList.add('parpadeo'); });
+        requestAnimationFrame(function () { requestAnimationFrame(function () { o.classList.add('parpadeo'); }); });
       });
     }
-
-    window.addEventListener('pointermove', function (e) { mirar(e.clientX, e.clientY); });
-    cont.addEventListener('click', parpadear);
     setInterval(parpadear, 4500);
+  }
+
+  /* ---------- Campaña y cuenta regresiva ---------- */
+  function iniciarCampaña() {
+    var camp = tienda.campaña;
+    var hasta = camp ? new Date(camp.hasta) : null;
+    if (!camp || !(hasta > new Date())) { $('campaña').hidden = true; return; }
+
+    $('campaña-titulo').textContent = camp.titulo;
+    $('campaña-bajada').textContent = camp.texto;
+    $('campaña-boton').addEventListener('click', function () {
+      filtro = camp.categoria;
+      dibujarFiltros(); dibujarCatalogo();
+      $('productos').scrollIntoView();
+    });
+
+    var fotos = productos.filter(function (p) { return p.categoria === camp.categoria; }).slice(0, 2);
+    if (fotos.length < 2) fotos = productos.slice(0, 2);
+    fotos.forEach(function (p) { $('campaña-fotos').appendChild(imagen(principal(p), p.nombre)); });
+
+    var cuenta = $('cuenta');
+    var partes = [['días', 86400], ['horas', 3600], ['min', 60], ['seg', 1]];
+    var cajas = partes.map(function (par) {
+      var d = el('div');
+      var n = el('strong', '', '0');
+      d.appendChild(n);
+      d.appendChild(el('span', '', par[0]));
+      cuenta.appendChild(d);
+      return n;
+    });
+    function tic() {
+      var resto = Math.max(0, Math.floor((hasta - new Date()) / 1000));
+      partes.forEach(function (par, k) {
+        var v = Math.floor(resto / par[1]);
+        resto -= v * par[1];
+        cajas[k].textContent = k === 0 ? v : String(v).padStart(2, '0');
+      });
+    }
+    tic();
+    setInterval(tic, 1000);
+  }
+
+  function dibujarBeneficios() {
+    if (promos.descuentoTransferencia) $('beneficio-descuento').textContent = promos.descuentoTransferencia + '% OFF';
+    if (promos.envioGratis) {
+      $('beneficio-envio').textContent = 'Envío gratis en CABA';
+      $('beneficio-envio-texto').textContent = 'en compras desde ' + C.formatoPrecio(promos.envioGratis.desde);
+    }
   }
 
   /* ---------- Catálogo ---------- */
   function dibujarFiltros() {
-    var cont = document.getElementById('filtros');
+    var cont = $('filtros');
     var cats = ['Todos'];
     productos.forEach(function (p) { if (cats.indexOf(p.categoria) === -1) cats.push(p.categoria); });
     cont.innerHTML = '';
@@ -87,11 +144,17 @@
   }
 
   function dibujarCatalogo() {
-    var cont = document.getElementById('catalogo');
+    var cont = $('catalogo');
     cont.innerHTML = '';
-    productos
-      .filter(function (p) { return filtro === 'Todos' || p.categoria === filtro; })
-      .forEach(function (p) { cont.appendChild(tarjeta(p)); });
+    var q = slug(texto.trim());
+    var lista = productos.filter(function (p) {
+      var okCat = filtro === 'Todos' || p.categoria === filtro;
+      var okTexto = !q || slug(p.nombre + ' ' + p.descripcion + ' ' + p.categoria).indexOf(q) !== -1;
+      return okCat && okTexto;
+    });
+    lista.forEach(function (p) { cont.appendChild(tarjeta(p)); });
+    $('sin-resultados').hidden = lista.length > 0;
+    $('titulo-productos').textContent = filtro === 'Todos' ? 'Productos' : filtro;
   }
 
   function selectorColores(p, elegido) {
@@ -115,6 +178,14 @@
     return colores;
   }
 
+  function precioTransferencia(p) {
+    if (!promos.descuentoTransferencia) return null;
+    var linea = el('p', 'precio-transferencia');
+    linea.textContent = C.formatoPrecio(C.precioTransferencia(p.precio, promos)) + ' ';
+    linea.appendChild(el('span', '', 'con transferencia'));
+    return linea;
+  }
+
   function botonAgregar(p, elegido) {
     var boton = el('button', 'boton boton-agregar', 'Agregar al carrito');
     if (p.estado === 'sin-stock') { boton.disabled = true; boton.textContent = 'Sin stock'; }
@@ -127,6 +198,13 @@
     return boton;
   }
 
+  function etiquetaDe(p) {
+    if (p.estado === 'sin-stock') return el('span', 'etiqueta sin-stock', 'Sin stock');
+    if (p.estado === 'a-pedido') return el('span', 'etiqueta', 'A pedido');
+    if (p.etiqueta) return el('span', 'etiqueta ' + slug(p.etiqueta), p.etiqueta);
+    return null;
+  }
+
   function tarjeta(p) {
     var card = el('article', 'tarjeta');
     var elegido = { color: p.colores[0].nombre };
@@ -134,34 +212,35 @@
     var marco = el('button', 'tarjeta-imagen');
     marco.setAttribute('aria-label', 'Ver ' + p.nombre);
     marco.appendChild(imagen(principal(p), p.nombre));
-    marco.appendChild(el('span', 'estado ' + p.estado, ESTADOS[p.estado]));
+    var et = etiquetaDe(p);
+    if (et) marco.appendChild(et);
     marco.addEventListener('click', function () { abrirDetalle(p); });
     card.appendChild(marco);
 
-    var fila = el('div', 'tarjeta-fila');
     var titulo = el('h3');
     var enlace = el('button', 'enlace-titulo', p.nombre);
     enlace.addEventListener('click', function () { abrirDetalle(p); });
     titulo.appendChild(enlace);
-    fila.appendChild(titulo);
-    fila.appendChild(el('span', 'precio', C.formatoPrecio(p.precio)));
-    card.appendChild(fila);
-    card.appendChild(el('p', '', p.descripcion));
+    card.appendChild(titulo);
+    card.appendChild(el('span', 'precio', C.formatoPrecio(p.precio)));
+    var pt = precioTransferencia(p);
+    if (pt) card.appendChild(pt);
     card.appendChild(selectorColores(p, elegido));
     card.appendChild(botonAgregar(p, elegido));
     return card;
   }
 
   /* ---------- Detalle ---------- */
-  var dialogo = document.getElementById('detalle');
-
+  var dialogo = $('detalle');
   function abrirDetalle(p) {
-    var foto = document.getElementById('detalle-foto');
-    var minis = document.getElementById('detalle-miniaturas');
-    var info = document.getElementById('detalle-info');
+    var foto = $('detalle-foto'), minis = $('detalle-miniaturas'), info = $('detalle-info');
     foto.innerHTML = ''; minis.innerHTML = ''; info.innerHTML = '';
-
-    function mostrar(src) { foto.innerHTML = ''; foto.appendChild(imagen(src, p.nombre)); }
+    function mostrar(src) {
+      foto.innerHTML = '';
+      foto.appendChild(imagen(src, p.nombre));
+      var et = etiquetaDe(p);
+      if (et) foto.appendChild(et);
+    }
     mostrar(principal(p));
     if (p.imagenes.length > 1) {
       p.imagenes.forEach(function (src) {
@@ -171,10 +250,11 @@
         minis.appendChild(b);
       });
     }
-
     var elegido = { color: p.colores[0].nombre };
     info.appendChild(el('h2', '', p.nombre));
-    info.appendChild(el('p', 'precio-grande', C.formatoPrecio(p.precio)));
+    info.appendChild(el('span', 'precio', C.formatoPrecio(p.precio)));
+    var pt = precioTransferencia(p);
+    if (pt) info.appendChild(pt);
     info.appendChild(el('p', 'suave', p.descripcion));
     if (p.detalles && p.detalles.length) {
       var ul = el('ul', 'detalles');
@@ -183,6 +263,7 @@
     }
     info.appendChild(selectorColores(p, elegido));
     info.appendChild(botonAgregar(p, elegido));
+    if (p.credito) info.appendChild(el('p', 'credito', 'Diseño original: ' + p.credito));
 
     if (typeof dialogo.showModal === 'function') dialogo.showModal();
     else dialogo.setAttribute('open', '');
@@ -197,18 +278,15 @@
   function confirmar(boton, p) {
     boton.textContent = '✓ Agregado';
     boton.classList.add('listo');
-    setTimeout(function () {
-      boton.textContent = 'Agregar al carrito';
-      boton.classList.remove('listo');
-    }, 1300);
+    setTimeout(function () { boton.textContent = 'Agregar al carrito'; boton.classList.remove('listo'); }, 1300);
 
-    var contador = document.getElementById('contador');
+    var contador = $('contador');
     contador.classList.remove('salto');
     void contador.offsetWidth;
     contador.classList.add('salto');
 
-    var aviso = document.getElementById('aviso');
-    document.getElementById('aviso-texto').textContent = 'Agregaste ' + p.nombre;
+    var aviso = $('aviso');
+    $('aviso-texto').textContent = 'Agregaste ' + p.nombre;
     aviso.classList.add('visible');
     clearTimeout(tiempoAviso);
     tiempoAviso = setTimeout(function () { aviso.classList.remove('visible'); }, 2800);
@@ -216,37 +294,38 @@
 
   /* ---------- Formulario del pedido ---------- */
   function armarFormulario() {
-    var form = document.getElementById('datos-pedido');
+    var form = $('datos-pedido');
     form.nombre.value = datos.nombre || '';
     form.nota.value = datos.nota || '';
 
-    var entregas = document.getElementById('opciones-entrega');
     tienda.entregas.forEach(function (op) {
       var label = el('label', 'opcion');
       var input = el('input');
-      input.type = 'radio';
-      input.name = 'entrega';
-      input.value = op.nombre;
+      input.type = 'radio'; input.name = 'entrega'; input.value = op.nombre;
       input.checked = datos.entrega === op.nombre;
       label.appendChild(input);
-      var texto = el('span');
-      texto.appendChild(el('strong', '', op.nombre));
-      texto.appendChild(el('small', '', op.detalle));
-      label.appendChild(texto);
-      entregas.appendChild(label);
+      var t = el('span');
+      t.appendChild(el('strong', '', op.nombre + ' '));
+      if (promos.envioGratis && promos.envioGratis.entrega === op.nombre) {
+        t.appendChild(el('span', 'extra', 'Gratis desde ' + C.formatoPrecio(promos.envioGratis.desde)));
+      }
+      t.appendChild(el('small', '', op.detalle));
+      label.appendChild(t);
+      $('opciones-entrega').appendChild(label);
     });
 
-    var pagos = document.getElementById('opciones-pago');
     tienda.pagos.forEach(function (nombre) {
       var label = el('label', 'opcion');
       var input = el('input');
-      input.type = 'radio';
-      input.name = 'pago';
-      input.value = nombre;
+      input.type = 'radio'; input.name = 'pago'; input.value = nombre;
       input.checked = datos.pago === nombre;
       label.appendChild(input);
-      label.appendChild(el('span', '', nombre));
-      pagos.appendChild(label);
+      var t = el('span', '', nombre);
+      if (nombre === 'Transferencia' && promos.descuentoTransferencia) {
+        t.appendChild(el('span', 'extra', ' −' + promos.descuentoTransferencia + '%'));
+      }
+      label.appendChild(t);
+      $('opciones-pago').appendChild(label);
     });
 
     form.addEventListener('input', function () {
@@ -257,23 +336,49 @@
         nota: form.nota.value
       };
       escribir('datos-pedido', datos);
-      actualizarEnvio();
+      dibujarResumen();
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
   }
 
-  function actualizarEnvio() {
-    var enviar = document.getElementById('enviar-pedido');
-    var falta = document.getElementById('falta');
-    var listo = carrito.length > 0 && C.pedidoCompleto(datos);
+  function fila(clase, izq, der) {
+    var p = el('p', clase);
+    p.appendChild(el('span', '', izq));
+    p.appendChild(der.nodeType ? der : el('span', '', der));
+    return p;
+  }
 
+  function dibujarResumen() {
+    var t = C.totales(carrito, productos, datos, promos);
+    var resumen = $('resumen');
+    resumen.innerHTML = '';
+    if (t.descuento > 0) {
+      resumen.appendChild(fila('', 'Subtotal', C.formatoPrecio(t.subtotal)));
+      resumen.appendChild(fila('descuento', 'Descuento por transferencia', '−' + C.formatoPrecio(t.descuento)));
+    }
+    if (t.envioGratis) resumen.appendChild(fila('descuento', 'Envío', 'Gratis'));
+    resumen.appendChild(fila('total', 'Total', el('strong', '', C.formatoPrecio(t.total))));
+
+    // Barra de envío gratis
+    var barra = $('progreso-envio');
+    var eg = promos.envioGratis;
+    barra.hidden = !eg || carrito.length === 0;
+    if (eg && carrito.length) {
+      $('progreso-texto').textContent = t.faltaEnvioGratis > 0
+        ? 'Te faltan ' + C.formatoPrecio(t.faltaEnvioGratis) + ' para el envío gratis en CABA.'
+        : '¡Tenés envío gratis en CABA!';
+      $('progreso-relleno').style.width = Math.min(100, t.subtotal / eg.desde * 100) + '%';
+    }
+
+    // Botón de envío
+    var enviar = $('enviar-pedido'), falta = $('falta');
     if (carrito.length === 0) falta.textContent = '';
     else if (!datos.nombre || !datos.nombre.trim()) falta.textContent = 'Completá tu nombre para enviar el pedido.';
     else if (!datos.entrega) falta.textContent = 'Elegí cómo lo recibís.';
     else if (!datos.pago) falta.textContent = 'Elegí cómo pagás.';
     else falta.textContent = 'Se abre WhatsApp con el pedido listo para enviar.';
 
-    if (listo) {
+    if (carrito.length > 0 && C.pedidoCompleto(datos)) {
       enviar.href = C.linkWhatsApp(tienda.whatsapp, C.mensajePedido(carrito, productos, tienda, datos));
       enviar.classList.remove('apagado');
       enviar.removeAttribute('aria-disabled');
@@ -286,23 +391,16 @@
 
   /* ---------- Carrito ---------- */
   function dibujarCarrito() {
-    var contador = document.getElementById('contador');
-    var cantidad = C.cantidadTotal(carrito);
-    contador.textContent = cantidad;
-    contador.classList.toggle('cero', cantidad === 0);
-
-    var lista = document.getElementById('items');
+    $('contador').textContent = C.cantidadTotal(carrito);
+    var lista = $('items');
     lista.innerHTML = '';
-    document.getElementById('datos-pedido').hidden = carrito.length === 0;
+    $('datos-pedido').hidden = carrito.length === 0;
 
     if (carrito.length === 0) {
       var vacio = el('li', 'vacio');
       vacio.appendChild(el('p', '', 'Todavía no agregaste productos.'));
       var ir = el('button', 'boton', 'Ver productos');
-      ir.addEventListener('click', function () {
-        cerrarPanel();
-        document.getElementById('productos').scrollIntoView();
-      });
+      ir.addEventListener('click', function () { cerrarPanel(); $('productos').scrollIntoView(); });
       vacio.appendChild(ir);
       lista.appendChild(vacio);
     }
@@ -314,24 +412,20 @@
       var mini = el('div', 'item-img');
       mini.appendChild(imagen(principal(p), ''));
       li.appendChild(mini);
-
       var info = el('div', 'item-info');
       info.appendChild(el('strong', '', p.nombre));
       info.appendChild(el('span', '', i.color + ' — ' + C.formatoPrecio(p.precio * i.cantidad)));
       li.appendChild(info);
-
       var controles = el('div', 'controles');
       var menos = el('button', 'mini', '−');
       menos.setAttribute('aria-label', 'Quitar uno');
       var mas = el('button', 'mini', '+');
       mas.setAttribute('aria-label', 'Agregar uno');
       menos.addEventListener('click', function () {
-        carrito = C.cambiarCantidad(carrito, i.id, i.color, i.cantidad - 1);
-        guardar(); dibujarCarrito();
+        carrito = C.cambiarCantidad(carrito, i.id, i.color, i.cantidad - 1); guardar(); dibujarCarrito();
       });
       mas.addEventListener('click', function () {
-        carrito = C.cambiarCantidad(carrito, i.id, i.color, i.cantidad + 1);
-        guardar(); dibujarCarrito();
+        carrito = C.cambiarCantidad(carrito, i.id, i.color, i.cantidad + 1); guardar(); dibujarCarrito();
       });
       controles.appendChild(menos);
       controles.appendChild(el('span', '', String(i.cantidad)));
@@ -339,43 +433,34 @@
       li.appendChild(controles);
       lista.appendChild(li);
     });
-
-    document.getElementById('total').textContent = C.formatoPrecio(C.total(carrito, productos));
-    actualizarEnvio();
+    dibujarResumen();
   }
 
-  var panel = document.getElementById('panel-carrito');
-  var fondo = document.getElementById('fondo-panel');
+  var panel = $('panel-carrito'), fondo = $('fondo-panel');
   function abrirPanel() {
-    panel.classList.add('abierto');
-    fondo.classList.add('visible');
+    panel.classList.add('abierto'); fondo.classList.add('visible');
     panel.setAttribute('aria-hidden', 'false');
-    document.getElementById('aviso').classList.remove('visible');
+    $('aviso').classList.remove('visible');
   }
   function cerrarPanel() {
-    panel.classList.remove('abierto');
-    fondo.classList.remove('visible');
+    panel.classList.remove('abierto'); fondo.classList.remove('visible');
     panel.setAttribute('aria-hidden', 'true');
   }
 
-  /* ---------- Preguntas, redes y créditos ---------- */
+  /* ---------- Preguntas y redes ---------- */
   function dibujarPreguntas() {
-    var cont = document.getElementById('lista-preguntas');
     (tienda.preguntas || []).forEach(function (q) {
       var d = el('details', 'pregunta');
       d.appendChild(el('summary', '', q.p));
       d.appendChild(el('p', '', q.r));
-      cont.appendChild(d);
+      $('lista-preguntas').appendChild(d);
     });
-    document.getElementById('consulta-wpp').href =
-      C.linkWhatsApp(tienda.whatsapp, 'Hola! Tengo una consulta sobre ' + tienda.nombre + '.');
+    $('consulta-wpp').href = C.linkWhatsApp(tienda.whatsapp, 'Hola! Tengo una consulta sobre ' + tienda.nombre + '.');
   }
 
   var ICONO_IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/></svg>';
   var ICONO_WPP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1Z"/></svg>';
-
-  function dibujarPie() {
-    var redes = document.getElementById('redes');
+  function dibujarRedes() {
     var ig = el('a', 'red');
     if (tienda.instagram) {
       ig.href = 'https://instagram.com/' + tienda.instagram;
@@ -384,41 +469,36 @@
     } else {
       ig.innerHTML = ICONO_IG + '<span>Instagram <span class="pronto">(próximamente)</span></span>';
     }
-    redes.appendChild(ig);
-
+    $('redes').appendChild(ig);
     var wpp = el('a', 'red');
     wpp.href = C.linkWhatsApp(tienda.whatsapp, 'Hola! Tengo una consulta sobre ' + tienda.nombre + '.');
     wpp.target = '_blank'; wpp.rel = 'noopener';
     wpp.innerHTML = ICONO_WPP + '<span>WhatsApp</span>';
-    redes.appendChild(wpp);
-
-    var autores = [];
-    productos.forEach(function (p) { if (p.autor && autores.indexOf(p.autor) === -1) autores.push(p.autor); });
-    if (autores.length) {
-      document.getElementById('creditos').textContent = 'Diseños originales de ' + autores.join(', ') + '.';
-    }
+    $('redes').appendChild(wpp);
   }
 
   /* ---------- Inicio ---------- */
   document.title = tienda.nombre;
-  document.getElementById('nombre-tienda').textContent = tienda.nombre;
-  document.getElementById('lema').textContent = tienda.lema;
-  document.getElementById('envios').textContent = tienda.envios;
-
-  document.getElementById('abrir-carrito').addEventListener('click', abrirPanel);
-  document.getElementById('aviso-ver').addEventListener('click', abrirPanel);
-  document.getElementById('cerrar-carrito').addEventListener('click', cerrarPanel);
+  $('nombre-tienda').textContent = tienda.nombre;
+  $('buscar').addEventListener('input', function (e) { texto = e.target.value; dibujarCatalogo(); });
+  $('buscar').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('productos').scrollIntoView(); });
+  $('abrir-carrito').addEventListener('click', abrirPanel);
+  $('aviso-ver').addEventListener('click', abrirPanel);
+  $('cerrar-carrito').addEventListener('click', cerrarPanel);
   fondo.addEventListener('click', cerrarPanel);
-  document.getElementById('cerrar-detalle').addEventListener('click', cerrarDetalle);
+  $('cerrar-detalle').addEventListener('click', cerrarDetalle);
   dialogo.addEventListener('click', function (e) { if (e.target === dialogo) cerrarDetalle(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarPanel(); });
 
   guardar();
+  iniciarAnuncios();
   iniciarOjos();
+  iniciarCampaña();
+  dibujarBeneficios();
   armarFormulario();
   dibujarFiltros();
   dibujarCatalogo();
   dibujarCarrito();
   dibujarPreguntas();
-  dibujarPie();
+  dibujarRedes();
 })();

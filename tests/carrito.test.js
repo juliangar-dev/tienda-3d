@@ -71,3 +71,42 @@ test('el pedido necesita nombre, entrega y pago', () => {
   assert.strictEqual(C.pedidoCompleto({ nombre: '  ', entrega: 'Retiro', pago: 'Transferencia' }), false);
   assert.strictEqual(C.pedidoCompleto({ nombre: 'Ana', entrega: '', pago: 'Transferencia' }), false);
 });
+
+const tiendaPromo = {
+  nombre: 'Tienda 3D',
+  promos: { descuentoTransferencia: 10, envioGratis: { desde: 20000, entrega: 'Envío en CABA' } }
+};
+
+test('10% de descuento pagando con transferencia', () => {
+  const c = C.agregar([], 'a', 'Rojo', 2); // 19.800
+  const t = C.totales(c, productos, { pago: 'Transferencia' }, tiendaPromo.promos);
+  assert.strictEqual(t.subtotal, 19800);
+  assert.strictEqual(t.total, 17820);
+  assert.strictEqual(t.descuento, 1980);
+});
+
+test('envío gratis solo desde el mínimo y con esa entrega', () => {
+  const c = C.agregar([], 'a', 'Rojo', 3); // 29.700
+  assert.strictEqual(C.totales(c, productos, { entrega: 'Envío en CABA' }, tiendaPromo.promos).envioGratis, true);
+  assert.strictEqual(C.totales(c, productos, { entrega: 'Retiro en CABA' }, tiendaPromo.promos).envioGratis, false);
+  const chico = C.agregar([], 'b', 'Azul', 1);
+  assert.strictEqual(C.totales(chico, productos, {}, tiendaPromo.promos).faltaEnvioGratis, 14500);
+});
+
+test('un mensaje sin tocar pasa la verificación', () => {
+  const c = C.agregar([], 'a', 'Rojo', 2);
+  const datos = { nombre: 'Ana', entrega: 'Envío en CABA', pago: 'Transferencia' };
+  const m = C.mensajePedido(c, productos, tiendaPromo, datos);
+  const r = C.verificarMensaje(m, productos, tiendaPromo);
+  assert.strictEqual(r.ok, true, r.errores.join(' '));
+});
+
+test('si cambian un precio en el mensaje, la verificación lo detecta', () => {
+  const c = C.agregar([], 'a', 'Rojo', 2);
+  const m = C.mensajePedido(c, productos, tiendaPromo, { pago: 'Transferencia' })
+    .replace('= $19.800', '= $9.800')
+    .replace('Total: $17.820', 'Total: $8.820');
+  const r = C.verificarMensaje(m, productos, tiendaPromo);
+  assert.strictEqual(r.ok, false);
+  assert.ok(r.errores.length >= 2);
+});
