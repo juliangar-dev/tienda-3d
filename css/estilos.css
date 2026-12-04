@@ -95,6 +95,13 @@ a { color: inherit; }
   60% { transform: rotate(5deg); }
 }
 
+/* Menú */
+.menu { display: flex; gap: 1.75rem; margin-left: auto; margin-right: 1.75rem; }
+.menu a { text-decoration: none; font-weight: 500; color: var(--gris); }
+.menu a:hover { color: var(--tinta); }
+html { scroll-behavior: smooth; }
+section[id], main[id] { scroll-margin-top: 80px; }
+
 /* Portada */
 .portada {
   display: grid;
@@ -468,6 +475,7 @@ main {
 }
 
 @media (max-width: 760px) {
+  .menu { display: none; }
   .portada { grid-template-columns: 1fr; }
   .estrella-viva { max-width: 320px; grid-row: 1; }
   .boton-carrito > span:not(.contador) { display: none; }
