@@ -4,6 +4,8 @@ window.TIENDA = {
   lema: 'Objetos impresos en 3D, hechos a pedido en Buenos Aires.',
   // Número de WhatsApp con código de país, sin + ni espacios. Ej: 5491100000000
   whatsapp: '5491127550775',
+  // Mail de contacto (opcional, vacío para no mostrarlo).
+  mail: '',
   // Usuario de Instagram sin @. Vacío: el ícono aparece como "próximamente".
   instagram: '',
 
@@ -23,9 +25,9 @@ window.TIENDA = {
 
   // Formas de entrega que el cliente elige en el carrito.
   entregas: [
-    { id: 'retiro', nombre: 'Retiro en CABA', detalle: 'Coordinamos día y punto de encuentro.' },
-    { id: 'envio-caba', nombre: 'Envío en CABA', detalle: 'El costo depende de la zona.' },
-    { id: 'envio-pais', nombre: 'Envío a todo el país', detalle: 'Por correo, se cotiza aparte.' }
+    { id: 'retiro', nombre: 'Retiro en Villa Urquiza', detalle: 'Sin costo. Coordinamos día, hora y punto de encuentro.' },
+    { id: 'envio-caba', nombre: 'Envío en CABA', detalle: 'Te lo llevamos. El costo depende de la zona.' },
+    { id: 'envio-pais', nombre: 'Envío a todo el país', detalle: 'Por Correo Argentino. Te pasamos el costo antes de confirmar.' }
   ],
   // Formas de pago.
   pagos: ['Mercado Pago', 'Transferencia', 'Efectivo al retirar'],

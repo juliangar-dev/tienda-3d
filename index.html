@@ -15,11 +15,11 @@
   <meta property="og:url" content="https://juliangar-dev.github.io/tienda-3d/">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="img/favicon.svg?v=7" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.svg?v=8" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=7">
+  <link rel="stylesheet" href="css/estilos.css?v=8">
 </head>
 <body>
   <div class="anuncio" id="anuncio" aria-live="polite"></div>
@@ -57,6 +57,7 @@
   <!-- Campaña con cuenta regresiva -->
   <section class="campaña" id="campaña">
     <div class="campaña-texto">
+      <div class="nieve" aria-hidden="true"></div>
       <h1 id="campaña-titulo"></h1>
       <p id="campaña-bajada"></p>
       <div class="cuenta" id="cuenta" aria-label="Tiempo restante"></div>
@@ -80,6 +81,16 @@
     <p id="sin-resultados" class="sin-resultados" hidden>No encontramos productos con esa búsqueda.</p>
   </main>
 
+  <section class="seccion">
+    <div class="a-medida">
+      <div>
+        <h2>¿Tenés una idea? La imprimimos.</h2>
+        <p>Regalos con nombre, piezas de repuesto, souvenirs o lo que se te ocurra. Mandanos una foto o una idea y te pasamos el precio.</p>
+      </div>
+      <a class="boton boton-blanco" id="a-medida-wpp" target="_blank" rel="noopener">Pedir presupuesto</a>
+    </div>
+  </section>
+
   <section class="seccion como" id="como-comprar">
     <h2>Cómo comprar</h2>
     <ol>
@@ -96,11 +107,36 @@
   </section>
 
   <footer class="pie">
-    <div class="pie-marca">
-      <img src="img/logo.svg" alt="" width="40" height="40">
-      <span>Pixelin</span>
+    <div class="pie-columnas">
+      <div class="pie-marca-bloque">
+        <div class="pie-marca">
+          <img src="img/logo.svg" alt="" width="40" height="40">
+          <span>Pixelin</span>
+        </div>
+        <p>Objetos impresos en 3D, hechos a pedido en Buenos Aires. Cada pieza se imprime y se revisa antes de entregarla.</p>
+      </div>
+      <div>
+        <h3>Productos</h3>
+        <ul id="pie-categorias"></ul>
+      </div>
+      <div>
+        <h3>Ayuda</h3>
+        <ul>
+          <li><a href="#como-comprar">Cómo comprar</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+          <li><a id="pie-a-medida" target="_blank" rel="noopener">Pedidos a medida</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <div class="redes" id="redes"></div>
+      </div>
     </div>
-    <div class="redes" id="redes"></div>
+    <div class="pie-legal">
+      <a id="arrepentimiento" target="_blank" rel="noopener">Botón de arrepentimiento</a>
+      <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener">Defensa de las y los consumidores. Para reclamos ingresá acá</a>
+      <span>Precios en pesos argentinos.</span>
+    </div>
   </footer>
 
   <!-- Detalle de producto -->
@@ -159,9 +195,9 @@
     <button id="aviso-ver">Ver carrito</button>
   </div>
 
-  <script src="js/config.js?v=7"></script>
-  <script src="js/productos.js?v=7"></script>
-  <script src="js/carrito.js?v=7"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="js/config.js?v=8"></script>
+  <script src="js/productos.js?v=8"></script>
+  <script src="js/carrito.js?v=8"></script>
+  <script src="js/app.js?v=8"></script>
 </body>
 </html>
