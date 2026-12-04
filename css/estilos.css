@@ -182,12 +182,12 @@ img { display: block; max-width: 100%; }
   display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
   padding: clamp(1.5rem, 4vw, 2.75rem);
   border-radius: 24px;
-  background: #6b3df5;
+  background: var(--tinta);
   color: #fff;
 }
 .a-medida h2 { margin-bottom: 0.6rem; }
 .a-medida p { margin: 0; max-width: 52ch; opacity: 0.9; }
-.a-medida .boton-blanco { color: #6b3df5; align-self: center; }
+.a-medida .boton-blanco { color: var(--tinta); align-self: center; }
 
 /* Botones */
 .boton {
@@ -283,7 +283,7 @@ section[id], main[id] { scroll-margin-top: 80px; }
   font-weight: 600;
 }
 .etiqueta.navidad { background: var(--rojo); }
-.etiqueta.personalizable { background: #6b3df5; }
+.etiqueta.personalizable { background: #fff; color: var(--tinta); }
 .etiqueta.sin-stock { background: #fff; color: var(--tinta); }
 
 .tarjeta h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; font-family: var(--texto); margin-top: 0.35rem; }
@@ -359,7 +359,7 @@ section[id], main[id] { scroll-margin-top: 80px; }
 .pie a { color: #fff; text-decoration: none; cursor: pointer; }
 .pie a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pie-marca { display: flex; align-items: center; gap: 0.7rem; font-family: var(--titulo); font-weight: 800; font-size: 1.5rem; }
-.pie-marca img { filter: invert(1); }
+.pie-marca img { display: block; }
 .pie-marca-bloque p { color: #aaa; max-width: 36ch; margin: 1rem 0 0; font-size: 0.95rem; }
 .redes { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; }
 .red { display: flex; align-items: center; gap: 0.5rem; color: #fff; font-size: 0.95rem; }

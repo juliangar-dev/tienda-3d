@@ -1,15 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750">
   <defs>
-    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f1ff"/><stop offset="1" stop-color="#e9e2fb"/></linearGradient>
-    <filter id="s" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#2a1b5c" flood-opacity=".22"/></filter>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f0"/><stop offset="1" stop-color="#e4e4e1"/></linearGradient>
+    <filter id="s" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000" flood-opacity=".18"/></filter>
   </defs>
   <rect width="1000" height="750" fill="url(#f)"/>
-  <g transform="rotate(-8 500 400)" filter="url(#s)">
-    <rect x="250" y="300" width="560" height="190" rx="95" fill="#6b3df5"/>
-    <rect x="262" y="312" width="536" height="166" rx="83" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="4"/>
-    <circle cx="340" cy="395" r="34" fill="#f2eefe"/>
-    <text x="580" y="428" text-anchor="middle" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-weight="800" font-size="96" fill="#ffffff">Tu nombre</text>
+  <!-- argolla -->
+  <circle cx="230" cy="300" r="62" fill="none" stroke="#a9adb3" stroke-width="13"/>
+  <circle cx="230" cy="300" r="62" fill="none" stroke="#d9dce0" stroke-width="4"/>
+  <g transform="rotate(-6 520 390)" filter="url(#s)">
+    <!-- base del llavero -->
+    <rect x="250" y="300" width="560" height="170" rx="40" fill="#ffffff"/>
+    <rect x="250" y="300" width="560" height="170" rx="40" fill="none" stroke="#d8d8d4" stroke-width="3"/>
+    <circle cx="305" cy="385" r="22" fill="url(#f)" stroke="#d0d0cc" stroke-width="3"/>
+    <!-- letras en relieve -->
+    <text x="575" y="425" text-anchor="middle" textLength="380" lengthAdjust="spacingAndGlyphs"
+          font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="112" fill="#111111">SOFÍA</text>
   </g>
-  <circle cx="300" cy="330" r="62" fill="none" stroke="#9aa0a8" stroke-width="12" transform="rotate(-8 500 400)"/>
-  <circle cx="232" cy="268" r="52" fill="none" stroke="#b9bec5" stroke-width="12"/>
 </svg>
