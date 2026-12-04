@@ -4,70 +4,80 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pixelin</title>
-  <meta name="description" content="Fidgets y juguetes impresos en 3D, hechos a pedido en Buenos Aires.">
+  <meta name="description" content="Objetos impresos en 3D, hechos a pedido en Buenos Aires. Regalos de Navidad, fidgets y más.">
   <meta name="theme-color" content="#000000">
 
   <!-- Vista previa al compartir el link -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pixelin">
-  <meta property="og:description" content="Fidgets y juguetes impresos en 3D, hechos a pedido.">
+  <meta property="og:description" content="Objetos impresos en 3D, hechos a pedido. 10% OFF con transferencia.">
   <meta property="og:image" content="https://juliangar-dev.github.io/tienda-3d/img/compartir.jpg">
   <meta property="og:url" content="https://juliangar-dev.github.io/tienda-3d/">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.svg?v=7" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=6">
+  <link rel="stylesheet" href="css/estilos.css?v=7">
 </head>
 <body>
+  <div class="anuncio" id="anuncio" aria-live="polite"></div>
+
   <header class="barra">
     <a href="#" class="marca" aria-label="Pixelin, inicio">
-      <img src="img/logo.svg" alt="" width="34" height="34">
+      <svg class="logo-ojos" id="logo-ojos" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="50" fill="#000"/>
+        <g class="ojo" data-cx="37" data-cy="50">
+          <ellipse cx="37" cy="50" rx="12" ry="18" fill="#fff"/>
+          <g class="pupila"><circle cx="36" cy="55" r="7.5" fill="#000"/><circle cx="38.5" cy="52" r="2" fill="#fff"/></g>
+        </g>
+        <g class="ojo" data-cx="63" data-cy="50">
+          <ellipse cx="63" cy="50" rx="12" ry="18" fill="#fff"/>
+          <g class="pupila"><circle cx="62" cy="55" r="7.5" fill="#000"/><circle cx="64.5" cy="52" r="2" fill="#fff"/></g>
+        </g>
+      </svg>
       <span id="nombre-tienda">Pixelin</span>
     </a>
+    <label class="buscador">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" id="buscar" placeholder="Buscar productos" aria-label="Buscar productos">
+    </label>
     <nav class="menu" aria-label="Secciones">
-      <a href="#productos">Productos</a>
       <a href="#como-comprar">Cómo comprar</a>
-      <a href="#preguntas">Preguntas</a>
+      <a href="#preguntas">Ayuda</a>
     </nav>
     <button id="abrir-carrito" class="boton-carrito" aria-label="Abrir carrito">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 12.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 19.5L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+      <span class="boton-carrito-texto">Carrito</span>
       <span id="contador" class="contador">0</span>
     </button>
   </header>
 
-  <section class="portada">
-    <div class="portada-texto">
-      <h1>Cosas que dan ganas de tocar.</h1>
-      <p id="lema" class="bajada"></p>
-      <div class="portada-acciones">
-        <a href="#productos" class="boton">Ver productos</a>
-        <a href="#como-comprar" class="boton boton-claro">Cómo comprar</a>
-      </div>
+  <!-- Campaña con cuenta regresiva -->
+  <section class="campaña" id="campaña">
+    <div class="campaña-texto">
+      <h1 id="campaña-titulo"></h1>
+      <p id="campaña-bajada"></p>
+      <div class="cuenta" id="cuenta" aria-label="Tiempo restante"></div>
+      <button class="boton boton-blanco" id="campaña-boton">Ver regalos</button>
     </div>
-    <div class="ojos-grandes" id="ojos" aria-hidden="true">
-      <svg viewBox="0 0 432 432">
-        <rect width="432" height="432" rx="56" fill="#000"/>
-        <g class="ojo" data-cx="156" data-cy="216">
-          <ellipse cx="156" cy="216" rx="54" ry="78" fill="#fff"/>
-          <g class="pupila"><circle cx="150" cy="238" r="33" fill="#000"/><circle cx="162" cy="226" r="9" fill="#fff"/></g>
-        </g>
-        <g class="ojo" data-cx="276" data-cy="216">
-          <ellipse cx="276" cy="216" rx="54" ry="78" fill="#fff"/>
-          <g class="pupila"><circle cx="270" cy="238" r="33" fill="#000"/><circle cx="282" cy="226" r="9" fill="#fff"/></g>
-        </g>
-      </svg>
-    </div>
+    <div class="campaña-fotos" id="campaña-fotos"></div>
   </section>
+
+  <ul class="beneficios">
+    <li><strong id="beneficio-descuento"></strong><span>pagando con transferencia</span></li>
+    <li><strong id="beneficio-envio"></strong><span id="beneficio-envio-texto"></span></li>
+    <li><strong>Hecho a pedido</strong><span>listo en 3 a 5 días hábiles</span></li>
+  </ul>
 
   <main id="productos" class="seccion">
     <div class="seccion-cabecera">
-      <h2>Productos</h2>
+      <h2 id="titulo-productos">Productos</h2>
       <div id="filtros" class="filtros"></div>
     </div>
     <section id="catalogo" class="grilla"></section>
+    <p id="sin-resultados" class="sin-resultados" hidden>No encontramos productos con esa búsqueda.</p>
   </main>
 
   <section class="seccion como" id="como-comprar">
@@ -77,7 +87,6 @@
       <li><strong>Completá</strong> tu nombre, cómo lo recibís y cómo pagás.</li>
       <li><strong>Mandá el pedido</strong> por WhatsApp. Lo imprimimos y coordinamos la entrega.</li>
     </ol>
-    <p id="envios" class="suave"></p>
   </section>
 
   <section class="seccion preguntas" id="preguntas">
@@ -92,7 +101,6 @@
       <span>Pixelin</span>
     </div>
     <div class="redes" id="redes"></div>
-    <p class="creditos" id="creditos"></p>
   </footer>
 
   <!-- Detalle de producto -->
@@ -113,6 +121,10 @@
     <div class="panel-cabecera">
       <h2>Tu pedido</h2>
       <button id="cerrar-carrito" class="cerrar" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div class="progreso-envio" id="progreso-envio">
+      <p id="progreso-texto"></p>
+      <div class="barra-progreso"><span id="progreso-relleno"></span></div>
     </div>
     <div class="panel-cuerpo">
       <ul id="items" class="items"></ul>
@@ -136,7 +148,7 @@
       </form>
     </div>
     <div class="panel-pie">
-      <p class="total"><span>Total</span><strong id="total">$0</strong></p>
+      <div class="resumen" id="resumen"></div>
       <p class="falta" id="falta"></p>
       <a id="enviar-pedido" class="boton boton-wpp" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
     </div>
@@ -147,9 +159,9 @@
     <button id="aviso-ver">Ver carrito</button>
   </div>
 
-  <script src="js/config.js?v=6"></script>
-  <script src="js/productos.js?v=6"></script>
-  <script src="js/carrito.js?v=6"></script>
-  <script src="js/app.js?v=6"></script>
+  <script src="js/config.js?v=7"></script>
+  <script src="js/productos.js?v=7"></script>
+  <script src="js/carrito.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>
