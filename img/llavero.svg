@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750">
+  <defs>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f1ff"/><stop offset="1" stop-color="#e9e2fb"/></linearGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#2a1b5c" flood-opacity=".22"/></filter>
+  </defs>
+  <rect width="1000" height="750" fill="url(#f)"/>
+  <g transform="rotate(-8 500 400)" filter="url(#s)">
+    <rect x="250" y="300" width="560" height="190" rx="95" fill="#6b3df5"/>
+    <rect x="262" y="312" width="536" height="166" rx="83" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="4"/>
+    <circle cx="340" cy="395" r="34" fill="#f2eefe"/>
+    <text x="580" y="428" text-anchor="middle" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-weight="800" font-size="96" fill="#ffffff">Tu nombre</text>
+  </g>
+  <circle cx="300" cy="330" r="62" fill="none" stroke="#9aa0a8" stroke-width="12" transform="rotate(-8 500 400)"/>
+  <circle cx="232" cy="268" r="52" fill="none" stroke="#b9bec5" stroke-width="12"/>
+</svg>

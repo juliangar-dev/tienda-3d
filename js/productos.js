@@ -42,6 +42,39 @@ window.PRODUCTOS = [
     imagenes: ['img/marco-puerta.jpg']
   },
   {
+    id: 'baston',
+    nombre: 'Bastones de caramelo x2',
+    descripcion: 'Dos bastones rayados para el árbol, regalos o la mesa navideña.',
+    precio: 3500,
+    categoria: 'Navidad',
+    etiqueta: 'Navidad',
+    colores: [
+      { nombre: 'Rojo y blanco', muestra: 'linear-gradient(135deg, #d8282f 50%, #ffffff 50%)' },
+      { nombre: 'Verde y blanco', muestra: 'linear-gradient(135deg, #1f8a4c 50%, #ffffff 50%)' }
+    ],
+    detalles: ['Material: PLA', 'Unos 15 cm de alto cada uno', 'Se venden de a dos'],
+    estado: 'disponible',
+    visible: true,
+    imagenes: ['img/baston.jpg']
+  },
+  {
+    id: 'llavero-nombre',
+    nombre: 'Llavero con tu nombre',
+    descripcion: 'Con el nombre o la palabra que quieras. Ideal para regalar.',
+    precio: 3900,
+    categoria: 'Personalizados',
+    etiqueta: 'Personalizable',
+    colores: [
+      { nombre: 'Violeta y blanco', muestra: 'linear-gradient(135deg, #6b3df5 50%, #ffffff 50%)' },
+      { nombre: 'Negro y blanco', muestra: 'linear-gradient(135deg, #111111 50%, #ffffff 50%)' },
+      { nombre: 'Otro color (a pedido)', muestra: MULTICOLOR }
+    ],
+    detalles: ['Material: PLA', 'Hasta 12 letras', 'Escribí el nombre en la nota del pedido', 'Incluye argolla'],
+    estado: 'disponible',
+    visible: true,
+    imagenes: ['img/llavero.svg']
+  },
+  {
     id: 'estrella',
     nombre: 'Estrella antiestrés',
     descripcion: 'Capas que se estiran y giran alrededor de un eje central.',
