@@ -278,7 +278,15 @@
     }
     info.appendChild(selectorColores(p, elegido));
     info.appendChild(botonAgregar(p, elegido));
+    var compartir = el('button', 'boton boton-compartir', 'Copiar link del producto');
+    compartir.addEventListener('click', function () {
+      var url = location.origin + location.pathname + '#' + p.id;
+      var listo = function () { compartir.textContent = '✓ Link copiado'; setTimeout(function () { compartir.textContent = 'Copiar link del producto'; }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(listo, listo); else listo();
+    });
+    info.appendChild(compartir);
     if (p.credito) info.appendChild(el('p', 'credito', 'Diseño original: ' + p.credito));
+    if (location.hash !== '#' + p.id) history.replaceState(null, '', '#' + p.id);
 
     if (typeof dialogo.showModal === 'function') dialogo.showModal();
     else dialogo.setAttribute('open', '');
@@ -287,6 +295,14 @@
     if (typeof dialogo.close === 'function') dialogo.close();
     else dialogo.removeAttribute('open');
   }
+  dialogo.addEventListener('close', function () {
+    if (location.hash && buscar(location.hash.slice(1))) history.replaceState(null, '', location.pathname);
+  });
+  function abrirDesdeLink() {
+    var p = buscar(location.hash.slice(1));
+    if (p) abrirDetalle(p);
+  }
+  window.addEventListener('hashchange', abrirDesdeLink);
 
   /* ---------- Respuesta al agregar ---------- */
   var tiempoAviso;
@@ -541,4 +557,5 @@
   dibujarPreguntas();
   dibujarRedes();
   dibujarPie();
+  abrirDesdeLink();
 })();

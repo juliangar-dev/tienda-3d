@@ -507,3 +507,6 @@ section[id], main[id] { scroll-margin-top: 80px; }
 
 /* Botón de la tarjeta dentro del padding */
 .tarjeta .boton-agregar { width: auto; align-self: stretch; }
+
+.boton-compartir { background: transparent; color: var(--tinta); padding: 0.75rem 1rem; }
+.boton-compartir:hover { background: var(--suave); }
