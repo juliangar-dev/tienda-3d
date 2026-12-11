@@ -166,6 +166,37 @@
     return { ok: errores.length === 0, errores: errores, total: tot.total, carrito: carrito };
   }
 
+  // ---------- Colores ----------
+  // Un color de producto puede ser libre ({ nombre, muestra }) o usar filamentos
+  // de la paleta ({ nombre, usa: ['rojo', 'blanco'] }). Si falta alguno, está sin stock.
+  function colorDisponible(color, filamentos) {
+    if (!color.usa) return color.stock !== false;
+    return color.usa.every(function (id) { return filamentos[id] && filamentos[id].stock; });
+  }
+
+  function muestraColor(color, filamentos) {
+    if (color.muestra) return color.muestra;
+    var tonos = (color.usa || []).map(function (id) { return filamentos[id] ? filamentos[id].muestra : '#ccc'; });
+    if (tonos.length === 0) return '#ccc';
+    if (tonos.length === 1) return tonos[0];
+    if (tonos.length === 2) return 'linear-gradient(135deg, ' + tonos[0] + ' 50%, ' + tonos[1] + ' 50%)';
+    return 'conic-gradient(' + tonos.concat(tonos[0]).join(', ') + ')';
+  }
+
+  // Primero los disponibles, después los sin stock. Cada color sabe si está disponible.
+  function coloresDe(producto, filamentos) {
+    var lista = producto.colores.map(function (c) {
+      return { nombre: c.nombre, muestra: muestraColor(c, filamentos), disponible: colorDisponible(c, filamentos) };
+    });
+    return lista.filter(function (c) { return c.disponible; })
+      .concat(lista.filter(function (c) { return !c.disponible; }));
+  }
+
+  function hayStock(producto, filamentos) {
+    if (producto.estado === 'sin-stock') return false;
+    return producto.colores.some(function (c) { return colorDisponible(c, filamentos); });
+  }
+
   // Ordena sin modificar la lista original. 'destacados' respeta el orden del catálogo.
   function ordenar(productos, criterio) {
     var copia = productos.slice();
@@ -233,6 +264,10 @@
     verificarMensaje: verificarMensaje,
     linkWhatsApp: linkWhatsApp,
     ordenar: ordenar,
+    colorDisponible: colorDisponible,
+    muestraColor: muestraColor,
+    coloresDe: coloresDe,
+    hayStock: hayStock,
     relacionados: relacionados,
     mensajeArrepentimiento: mensajeArrepentimiento,
     arrepentimientoCompleto: arrepentimientoCompleto,

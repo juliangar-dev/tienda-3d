@@ -3,9 +3,29 @@
 // visible: false oculta el producto sin borrarlo.
 // etiqueta: texto corto sobre la foto (ej. 'Nuevo', 'Navidad'). Vacío: sin etiqueta.
 // credito: solo si la licencia del diseño pide nombrar al autor (aparece en el detalle).
+// colores: { nombre, usa: [ids de FILAMENTOS] }. Si falta un filamento, el color aparece tachado.
 // Las fotos van en 4:3 (ej. 1000 x 750).
 
 var MULTICOLOR = 'conic-gradient(#ff5470, #ffb43a, #3fd18f, #3aa7ff, #9a5cff, #ff5470)';
+
+// Filamentos. stock: true si lo tenés; false lo muestra tachado y no se puede elegir.
+window.FILAMENTOS = {
+  'negro':        { nombre: 'Negro', muestra: '#151515', stock: true },
+  'blanco':       { nombre: 'Blanco', muestra: '#ffffff', stock: true },
+  'rojo':         { nombre: 'Rojo mate', muestra: '#c4202f', stock: true },
+  'celeste':      { nombre: 'Celeste', muestra: '#8cc6ea', stock: true },
+  'marron-claro': { nombre: 'Marrón claro mate', muestra: '#c39a6b', stock: true },
+  'gris-claro':   { nombre: 'Gris claro', muestra: '#c8c8c6', stock: true },
+  'gris-oscuro':  { nombre: 'Gris oscuro', muestra: '#4b4b4b', stock: true },
+  'verde':        { nombre: 'Verde', muestra: '#1f8a4c', stock: false },
+  'amarillo':     { nombre: 'Amarillo', muestra: '#f4c20d', stock: false },
+  'naranja':      { nombre: 'Naranja', muestra: '#f07c1b', stock: false },
+  'azul':         { nombre: 'Azul', muestra: '#1e4fb8', stock: false },
+  'rosa':         { nombre: 'Rosa', muestra: '#ff6fa8', stock: false },
+  'dorado':       { nombre: 'Dorado silk', muestra: 'linear-gradient(135deg, #f3d27a, #b8892d)', stock: false },
+  'rojo-negro-silk': { nombre: 'Rojo y negro silk', muestra: 'linear-gradient(135deg, #d2333f 50%, #141414 50%)', stock: false },
+  'arcoiris':     { nombre: 'Arcoíris', muestra: MULTICOLOR, stock: false }
+};
 
 window.PRODUCTOS = [
   {
@@ -16,8 +36,9 @@ window.PRODUCTOS = [
     categoria: 'Navidad',
     etiqueta: 'Navidad',
     colores: [
-      { nombre: 'Rojo y blanco', muestra: 'linear-gradient(135deg, #d8282f 50%, #ffffff 50%)' },
-      { nombre: 'Verde y blanco', muestra: 'linear-gradient(135deg, #1f8a4c 50%, #ffffff 50%)' }
+      { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
+      { nombre: 'Celeste y blanco', usa: ['celeste', 'blanco'] },
+      { nombre: 'Verde y blanco', usa: ['verde', 'blanco'] }
     ],
     detalles: ['Material: PLA', 'Incluye 6 posavasos y soporte', 'Unos 10 cm de diámetro cada uno'],
     estado: 'disponible',
@@ -32,9 +53,10 @@ window.PRODUCTOS = [
     categoria: 'Navidad',
     etiqueta: 'Navidad',
     colores: [
-      { nombre: 'Negro', muestra: '#111111' },
-      { nombre: 'Dorado', muestra: 'linear-gradient(135deg, #f3d27a, #b8892d)' },
-      { nombre: 'Blanco', muestra: '#ffffff' }
+      { nombre: 'Negro', usa: ['negro'] },
+      { nombre: 'Blanco', usa: ['blanco'] },
+      { nombre: 'Marrón claro', usa: ['marron-claro'] },
+      { nombre: 'Dorado silk', usa: ['dorado'] }
     ],
     detalles: ['Material: PLA', 'Se calza en la esquina del marco, sin tornillos', 'Para marcos de puerta estándar'],
     estado: 'disponible',
@@ -49,8 +71,8 @@ window.PRODUCTOS = [
     categoria: 'Navidad',
     etiqueta: 'Navidad',
     colores: [
-      { nombre: 'Rojo y blanco', muestra: 'linear-gradient(135deg, #d8282f 50%, #ffffff 50%)' },
-      { nombre: 'Verde y blanco', muestra: 'linear-gradient(135deg, #1f8a4c 50%, #ffffff 50%)' }
+      { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
+      { nombre: 'Verde y blanco', usa: ['verde', 'blanco'] }
     ],
     detalles: ['Material: PLA', 'Unos 15 cm de alto cada uno', 'Se venden de a dos'],
     estado: 'disponible',
@@ -65,9 +87,10 @@ window.PRODUCTOS = [
     categoria: 'Personalizados',
     etiqueta: 'Personalizable',
     colores: [
-      { nombre: 'Blanco con letras negras', muestra: 'linear-gradient(135deg, #ffffff 50%, #111111 50%)' },
-      { nombre: 'Negro con letras blancas', muestra: 'linear-gradient(135deg, #111111 50%, #ffffff 50%)' },
-      { nombre: 'Otro color (a pedido)', muestra: MULTICOLOR }
+      { nombre: 'Blanco con letras negras', usa: ['blanco', 'negro'] },
+      { nombre: 'Negro con letras blancas', usa: ['negro', 'blanco'] },
+      { nombre: 'Rojo con letras blancas', usa: ['rojo', 'blanco'] },
+      { nombre: 'Celeste con letras blancas', usa: ['celeste', 'blanco'] }
     ],
     detalles: ['Material: PLA', 'Hasta 12 letras', 'Escribí el nombre en la nota del pedido', 'Incluye argolla'],
     estado: 'disponible',
@@ -82,10 +105,14 @@ window.PRODUCTOS = [
     categoria: 'Fidgets',
     etiqueta: 'Nuevo',
     colores: [
-      { nombre: 'Rojo y negro silk', muestra: 'linear-gradient(135deg, #d2333f 50%, #141414 50%)' },
-      { nombre: 'Otro color (a pedido)', muestra: MULTICOLOR }
+      { nombre: 'Rojo mate', usa: ['rojo'] },
+      { nombre: 'Negro', usa: ['negro'] },
+      { nombre: 'Gris oscuro', usa: ['gris-oscuro'] },
+      { nombre: 'Celeste', usa: ['celeste'] },
+      { nombre: 'Rojo y negro silk', usa: ['rojo-negro-silk'] },
+      { nombre: 'Dorado silk', usa: ['dorado'] }
     ],
-    detalles: ['Material: PLA silk', 'Medida: 17 cm de diámetro', 'Una sola pieza, sin armado', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
+    detalles: ['Material: PLA', 'Medida: 17 cm de diámetro', 'En la foto: rojo y negro silk', 'Una sola pieza, sin armado', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
     estado: 'disponible',
     visible: true,
     imagenes: ['img/estrella.jpg'],
@@ -99,10 +126,15 @@ window.PRODUCTOS = [
     categoria: 'Fidgets',
     etiqueta: '',
     colores: [
-      { nombre: 'Un color a elección', muestra: '#ff5fa2' },
-      { nombre: 'Arcoíris (a pedido)', muestra: MULTICOLOR }
+      { nombre: 'Negro', usa: ['negro'] },
+      { nombre: 'Blanco', usa: ['blanco'] },
+      { nombre: 'Rojo mate', usa: ['rojo'] },
+      { nombre: 'Celeste', usa: ['celeste'] },
+      { nombre: 'Gris claro', usa: ['gris-claro'] },
+      { nombre: 'Rosa', usa: ['rosa'] },
+      { nombre: 'Arcoíris', usa: ['arcoiris'] }
     ],
-    detalles: ['Material: PLA', 'Unos 30 cm de largo', 'Una sola pieza, articulada', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
+    detalles: ['Material: PLA', 'Unos 30 cm de largo', 'En la foto: arcoíris y rosa', 'Una sola pieza, articulada', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
     estado: 'disponible',
     visible: true,
     imagenes: ['img/serpiente.jpg']

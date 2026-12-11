@@ -146,3 +146,27 @@ test('mensaje a medida omite los campos vacíos', () => {
   assert.match(m, /Color: Negro/);
   assert.ok(!/Medida/.test(m));
 });
+
+const filamentos = {
+  rojo: { nombre: 'Rojo', muestra: '#c00', stock: true },
+  blanco: { nombre: 'Blanco', muestra: '#fff', stock: true },
+  verde: { nombre: 'Verde', muestra: '#0a0', stock: false }
+};
+
+test('un color con un filamento sin stock queda sin stock', () => {
+  assert.strictEqual(C.colorDisponible({ nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] }, filamentos), true);
+  assert.strictEqual(C.colorDisponible({ nombre: 'Verde y blanco', usa: ['verde', 'blanco'] }, filamentos), false);
+  assert.strictEqual(C.colorDisponible({ nombre: 'Libre', muestra: '#123' }, filamentos), true);
+});
+
+test('la muestra de dos filamentos es mitad y mitad', () => {
+  assert.strictEqual(C.muestraColor({ usa: ['rojo', 'blanco'] }, filamentos), 'linear-gradient(135deg, #c00 50%, #fff 50%)');
+  assert.strictEqual(C.muestraColor({ usa: ['rojo'] }, filamentos), '#c00');
+});
+
+test('coloresDe pone primero los disponibles y hayStock mira todos', () => {
+  const p = { colores: [{ nombre: 'Verde', usa: ['verde'] }, { nombre: 'Rojo', usa: ['rojo'] }] };
+  assert.deepStrictEqual(C.coloresDe(p, filamentos).map(c => c.nombre + ':' + c.disponible), ['Rojo:true', 'Verde:false']);
+  assert.strictEqual(C.hayStock(p, filamentos), true);
+  assert.strictEqual(C.hayStock({ colores: [{ nombre: 'Verde', usa: ['verde'] }] }, filamentos), false);
+});

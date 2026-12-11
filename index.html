@@ -31,11 +31,11 @@
   }
   </script>
 
-  <link rel="icon" href="img/favicon.svg?v=11" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.svg?v=12" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=11">
+  <link rel="stylesheet" href="css/estilos.css?v=12">
 </head>
 <body>
   <a class="saltar" href="#productos">Ir a los productos</a>
@@ -123,6 +123,14 @@
     </div>
   </section>
 
+  <section class="seccion opiniones" id="opiniones" hidden>
+    <div class="seccion-cabecera">
+      <h2>Lo que dicen los clientes</h2>
+      <p class="opiniones-promedio" id="opiniones-promedio"></p>
+    </div>
+    <div class="lista-opiniones" id="lista-opiniones"></div>
+  </section>
+
   <section class="seccion como" id="como-comprar">
     <h2>Cómo comprar</h2>
     <ol>
@@ -136,6 +144,7 @@
     <h2>Preguntas frecuentes</h2>
     <div id="lista-preguntas"></div>
     <p class="consulta">¿Otra duda? <a id="consulta-wpp" target="_blank" rel="noopener">Escribinos por WhatsApp</a></p>
+    <p class="consulta">¿Ya compraste? <a id="dejar-opinion" target="_blank" rel="noopener">Contanos qué te pareció</a></p>
   </section>
 
   <footer class="pie">
@@ -187,6 +196,15 @@
       <div class="detalle-info" id="detalle-info"></div>
     </div>
     <div class="relacionados" id="detalle-relacionados"></div>
+  </dialog>
+
+  <!-- Visor de fotos -->
+  <dialog id="visor" class="visor" aria-label="Foto del producto">
+    <button class="visor-boton visor-cerrar" id="visor-cerrar" type="button" aria-label="Cerrar">×</button>
+    <button class="visor-boton visor-flecha visor-anterior" id="visor-anterior" type="button" aria-label="Foto anterior">‹</button>
+    <img id="visor-img" alt="">
+    <button class="visor-boton visor-flecha visor-siguiente" id="visor-siguiente" type="button" aria-label="Foto siguiente">›</button>
+    <p class="visor-contador" id="visor-contador"></p>
   </dialog>
 
   <!-- Pedido a medida -->
@@ -271,9 +289,10 @@
     <button id="aviso-ver">Ver carrito</button>
   </div>
 
-  <script src="js/config.js?v=11"></script>
-  <script src="js/productos.js?v=11"></script>
-  <script src="js/carrito.js?v=11"></script>
-  <script src="js/app.js?v=11"></script>
+  <script src="js/config.js?v=12"></script>
+  <script src="js/productos.js?v=12"></script>
+  <script src="js/resenas.js?v=12"></script>
+  <script src="js/carrito.js?v=12"></script>
+  <script src="js/app.js?v=12"></script>
 </body>
 </html>
