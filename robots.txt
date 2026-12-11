@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /verificar.html
+
+Sitemap: https://pixelin.com.ar/sitemap.xml

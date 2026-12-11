@@ -11,6 +11,10 @@ Tienda web para vender piezas impresas en 3D: catálogo con categorías, detalle
 - Los productos se pueden ocultar sin borrarlos (`visible: false`).
 - Promociones reales configurables: descuento por transferencia, envío gratis desde un monto y cuenta regresiva de campaña.
 - Cada pedido lleva un código; `verificar.html` compara el mensaje recibido con los precios reales y detecta si fue modificado.
+- Ordenar por precio, link propio para cada producto y productos relacionados en el detalle.
+- Formulario de pedido a medida que arma el mensaje de presupuesto.
+- Botón de arrepentimiento con formulario (Res. 424/2020), términos y condiciones y política de privacidad.
+- Datos estructurados (schema.org), sitemap y página 404.
 
 ## Cómo usarla
 
@@ -27,12 +31,18 @@ node --test
 ## Estructura
 
 ```
-index.html
+index.html            tienda
+arrepentimiento.html  botón de arrepentimiento
+terminos.html         términos y condiciones
+privacidad.html       política de privacidad
+404.html              página no encontrada
+verificar.html        verificador de pedidos
 css/estilos.css
 js/config.js      datos de la tienda
 js/productos.js   catálogo
 js/carrito.js     lógica del carrito (probada)
 js/app.js         dibuja la página
+js/pagina.js      formulario de arrepentimiento
 tests/            pruebas automáticas
 ```
 

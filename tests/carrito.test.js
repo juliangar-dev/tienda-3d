@@ -110,3 +110,39 @@ test('si cambian un precio en el mensaje, la verificación lo detecta', () => {
   assert.strictEqual(r.ok, false);
   assert.ok(r.errores.length >= 2);
 });
+
+const catalogo = [
+  { id: 'x', nombre: 'X', precio: 5000, categoria: 'Navidad' },
+  { id: 'y', nombre: 'Y', precio: 2000, categoria: 'Fidgets' },
+  { id: 'z', nombre: 'Z', precio: 9000, categoria: 'Navidad' },
+  { id: 'w', nombre: 'W', precio: 3000, categoria: 'Fidgets' }
+];
+
+test('ordenar por precio no modifica la lista original', () => {
+  assert.deepStrictEqual(C.ordenar(catalogo, 'menor').map(p => p.id), ['y', 'w', 'x', 'z']);
+  assert.deepStrictEqual(C.ordenar(catalogo, 'mayor').map(p => p.id), ['z', 'x', 'w', 'y']);
+  assert.deepStrictEqual(C.ordenar(catalogo, 'destacados').map(p => p.id), ['x', 'y', 'z', 'w']);
+  assert.strictEqual(catalogo[0].id, 'x');
+});
+
+test('relacionados pone primero la misma categoría y excluye el actual', () => {
+  const r = C.relacionados(catalogo, catalogo[0], 3).map(p => p.id);
+  assert.deepStrictEqual(r, ['z', 'y', 'w']);
+});
+
+test('mensaje de arrepentimiento lleva nombre, código y pide identificación', () => {
+  const m = C.mensajeArrepentimiento(tienda, { nombre: ' Ana ', codigo: 'px-abc123', fecha: '' });
+  assert.match(m, /Nombre: Ana\n/);
+  assert.match(m, /Código de pedido: PX-ABC123/);
+  assert.match(m, /no la recuerdo/);
+  assert.match(m, /código de identificación/);
+  assert.ok(!/Motivo/.test(m));
+  assert.strictEqual(C.arrepentimientoCompleto({ nombre: ' ' }), false);
+});
+
+test('mensaje a medida omite los campos vacíos', () => {
+  const m = C.mensajeAMedida(tienda, { idea: 'Repuesto de perilla', color: 'Negro' });
+  assert.match(m, /Qué necesito: Repuesto de perilla/);
+  assert.match(m, /Color: Negro/);
+  assert.ok(!/Medida/.test(m));
+});

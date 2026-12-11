@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Botón de arrepentimiento | Pixelin</title>
+  <meta name="description" content="Revocá tu compra en Pixelin dentro de los 10 días de recibido el producto.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://pixelin.com.ar/arrepentimiento.html">
+  <link rel="icon" href="img/favicon.svg?v=11" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css?v=11">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+  <header class="barra">
+    <a href="./" class="marca" aria-label="Pixelin, volver a la tienda">
+      <img src="img/logo.svg" alt="" width="40" height="40">
+      <span>Pixelin</span>
+    </a>
+    <a class="volver" href="./">Volver a la tienda</a>
+  </header>
+  <main id="contenido" class="doc">
+    <h1>Botón de arrepentimiento</h1>
+    <p class="bajada">Si compraste y te arrepentiste, tenés 10 días corridos desde que recibiste el producto para revocar la compra, sin dar explicaciones.</p>
+
+    <form class="formulario" id="form-arrepentimiento" novalidate>
+      <label>Nombre y apellido
+        <input type="text" name="nombre" autocomplete="name" required>
+      </label>
+      <div class="dos-campos">
+        <label><span>Código de pedido <small>(opcional)</small></span>
+          <input type="text" name="codigo" placeholder="PX-1A2B3C" autocapitalize="characters">
+        </label>
+        <label><span>Fecha en que lo recibiste <small>(opcional)</small></span>
+          <input type="date" name="fecha">
+        </label>
+      </div>
+      <label><span>Motivo <small>(opcional, no hace falta explicarlo)</small></span>
+        <textarea name="motivo"></textarea>
+      </label>
+      <a class="boton boton-wpp apagado" id="enviar-arrepentimiento" target="_blank" rel="noopener" aria-disabled="true">Enviar solicitud por WhatsApp</a>
+      <p class="falta" id="falta-arrepentimiento">Completá tu nombre para enviar la solicitud.</p>
+    </form>
+
+    <h2>Qué pasa después</h2>
+    <ul>
+      <li>Dentro de las 24 horas te respondemos con un código de identificación de tu solicitud.</li>
+      <li>Coordinamos la devolución del producto, sin uso y en las mismas condiciones en que lo recibiste.</li>
+      <li>Te reintegramos lo pagado por el mismo medio de pago.</li>
+    </ul>
+
+    <div class="nota-caja">
+      <p>No aplica a productos personalizados o hechos a medida (por ejemplo, un llavero con un nombre), según el artículo 1116 del Código Civil y Comercial. Si tu producto llegó con un problema, escribinos igual: eso se resuelve aparte.</p>
+    </div>
+
+    <p>Este botón cumple con la Resolución 424/2020 de la Secretaría de Comercio Interior y el artículo 34 de la Ley 24.240. Más información en los <a href="terminos.html#arrepentimiento">términos y condiciones</a>.</p>
+  </main>
+  <footer class="pie-simple">
+    <a href="terminos.html">Términos y condiciones</a>
+    <a href="privacidad.html">Privacidad</a>
+    <a href="arrepentimiento.html">Botón de arrepentimiento</a>
+    <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener">Defensa de las y los consumidores</a>
+  </footer>
+  <script src="js/config.js?v=11"></script>
+  <script src="js/carrito.js?v=11"></script>
+  <script src="js/pagina.js?v=11"></script>
+</body>
+</html>

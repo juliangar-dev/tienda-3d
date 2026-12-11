@@ -19,6 +19,7 @@
   var carrito = leer('carrito', []).filter(function (i) { return buscar(i.id); });
   var datos = leer('datos-pedido', { nombre: '', entrega: '', pago: '', nota: '' });
   var filtro = 'Todos';
+  var orden = 'destacados';
   var texto = '';
   function guardar() { escribir('carrito', carrito); }
 
@@ -167,8 +168,9 @@
       var okTexto = !q || slug(p.nombre + ' ' + p.descripcion + ' ' + p.categoria).indexOf(q) !== -1;
       return okCat && okTexto;
     });
-    lista.forEach(function (p) { cont.appendChild(tarjeta(p)); });
+    C.ordenar(lista, orden).forEach(function (p) { cont.appendChild(tarjeta(p)); });
     $('sin-resultados').hidden = lista.length > 0;
+    $('cantidad-resultados').textContent = lista.length === 1 ? '1 producto' : lista.length + ' productos';
     $('titulo-productos').textContent = filtro === 'Todos' ? 'Productos' : filtro;
   }
 
@@ -285,9 +287,45 @@
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(listo, listo); else listo();
     });
     info.appendChild(compartir);
+    var consultar = el('a', 'enlace-consulta', 'Consultar por este producto');
+    consultar.href = C.linkWhatsApp(tienda.whatsapp, 'Hola! Tengo una consulta sobre ' + p.nombre + ' (' + location.origin + location.pathname + '#' + p.id + ').');
+    consultar.target = '_blank'; consultar.rel = 'noopener';
+    info.appendChild(consultar);
+
+    var compra = el('ul', 'info-compra');
+    [
+      ['Producción', 'Se imprime a pedido, estimado 3 a 5 días hábiles.'],
+      ['Entrega', 'Retiro sin costo, envío en CABA o a todo el país.'],
+      ['Arrepentimiento', p.categoria === 'Personalizados' ? 'No aplica a productos personalizados.' : '10 días corridos desde que lo recibís.']
+    ].forEach(function (par) {
+      var li = el('li');
+      li.appendChild(el('strong', '', par[0]));
+      li.appendChild(el('span', '', par[1]));
+      compra.appendChild(li);
+    });
+    info.appendChild(compra);
     if (p.credito) info.appendChild(el('p', 'credito', 'Diseño original: ' + p.credito));
+
+    var rel = $('detalle-relacionados');
+    rel.innerHTML = '';
+    var sugeridos = C.relacionados(productos, p, 3);
+    if (sugeridos.length) {
+      rel.appendChild(el('h3', '', 'También te puede gustar'));
+      var fila = el('div', 'relacionados-fila');
+      sugeridos.forEach(function (q) {
+        var b = el('button', 'relacionado');
+        b.type = 'button';
+        b.appendChild(imagen(principal(q), ''));
+        b.appendChild(el('span', '', q.nombre));
+        b.appendChild(el('strong', '', C.formatoPrecio(q.precio)));
+        b.addEventListener('click', function () { abrirDetalle(q); dialogo.scrollTop = 0; });
+        fila.appendChild(b);
+      });
+      rel.appendChild(fila);
+    }
     if (location.hash !== '#' + p.id) history.replaceState(null, '', '#' + p.id);
 
+    if (dialogo.open) return;
     if (typeof dialogo.showModal === 'function') dialogo.showModal();
     else dialogo.setAttribute('open', '');
   }
@@ -461,21 +499,55 @@
       controles.appendChild(menos);
       controles.appendChild(el('span', '', String(i.cantidad)));
       controles.appendChild(mas);
+      var quitar = el('button', 'quitar', 'Quitar');
+      quitar.type = 'button';
+      quitar.setAttribute('aria-label', 'Quitar ' + p.nombre + ' del carrito');
+      quitar.addEventListener('click', function () {
+        carrito = C.quitar(carrito, i.id, i.color); guardar(); dibujarCarrito();
+      });
+      controles.appendChild(quitar);
       li.appendChild(controles);
       lista.appendChild(li);
     });
+    var vaciar = $('vaciar-carrito');
+    vaciar.hidden = carrito.length === 0;
+    vaciar.textContent = 'Vaciar carrito';
+    vaciar.classList.remove('confirmar');
     dibujarResumen();
+    dibujarBarraCelu();
   }
+
+  function dibujarBarraCelu() {
+    var barra = $('barra-celu');
+    var n = C.cantidadTotal(carrito);
+    barra.hidden = n === 0;
+    $('barra-celu-cantidad').textContent = n === 1 ? '1 producto' : n + ' productos';
+    $('barra-celu-total').textContent = C.formatoPrecio(C.total(carrito, productos));
+  }
+
+  $('vaciar-carrito').addEventListener('click', function () {
+    var b = this;
+    if (!b.classList.contains('confirmar')) {
+      b.classList.add('confirmar');
+      b.textContent = 'Tocá de nuevo para vaciar';
+      setTimeout(function () { b.classList.remove('confirmar'); b.textContent = 'Vaciar carrito'; }, 3000);
+      return;
+    }
+    carrito = []; guardar(); dibujarCarrito();
+  });
 
   var panel = $('panel-carrito'), fondo = $('fondo-panel');
   function abrirPanel() {
     panel.classList.add('abierto'); fondo.classList.add('visible');
     panel.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sin-scroll');
     $('aviso').classList.remove('visible');
+    setTimeout(function () { $('cerrar-carrito').focus(); }, 50);
   }
   function cerrarPanel() {
     panel.classList.remove('abierto'); fondo.classList.remove('visible');
     panel.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('sin-scroll');
   }
 
   /* ---------- Preguntas y redes ---------- */
@@ -518,11 +590,7 @@
       li.appendChild(a);
       ul.appendChild(li);
     });
-    var medida = C.linkWhatsApp(tienda.whatsapp, 'Hola! Quiero pedir un presupuesto para algo a medida:');
-    $('a-medida-wpp').href = medida;
-    $('pie-a-medida').href = medida;
-    $('arrepentimiento').href = C.linkWhatsApp(tienda.whatsapp,
-      'Hola! Quiero arrepentirme de mi compra (botón de arrepentimiento). Mi código de pedido es: ');
+    tienda.pagos.forEach(function (nombre) { $('pie-pagos').appendChild(el('li', '', nombre)); });
     if (tienda.mail) {
       var m = el('a', 'red');
       m.href = 'mailto:' + tienda.mail;
@@ -532,12 +600,87 @@
     }
   }
 
+  /* ---------- Pedido a medida ---------- */
+  var dMedida = $('dialogo-medida');
+  function abrirMedida(e) {
+    if (e) e.preventDefault();
+    if (typeof dMedida.showModal === 'function') dMedida.showModal(); else dMedida.setAttribute('open', '');
+    var form = $('form-medida');
+    if (!form.nombre.value && datos.nombre) form.nombre.value = datos.nombre;
+    setTimeout(function () { form.idea.focus(); }, 50);
+  }
+  function cerrarMedida() {
+    if (typeof dMedida.close === 'function') dMedida.close(); else dMedida.removeAttribute('open');
+  }
+  function iniciarMedida() {
+    var form = $('form-medida'), enviar = $('enviar-medida'), falta = $('falta-medida');
+    function actualizar() {
+      var d = { idea: form.idea.value, medida: form.medida.value, color: form.color.value, cuando: form.cuando.value, nombre: form.nombre.value };
+      var ok = d.idea.trim().length > 2;
+      if (ok) {
+        enviar.href = C.linkWhatsApp(tienda.whatsapp, C.mensajeAMedida(tienda, d));
+        enviar.classList.remove('apagado'); enviar.removeAttribute('aria-disabled');
+        falta.textContent = 'Si tenés una foto o referencia, mandala después por WhatsApp.';
+      } else {
+        enviar.removeAttribute('href');
+        enviar.classList.add('apagado'); enviar.setAttribute('aria-disabled', 'true');
+        falta.textContent = 'Contanos qué querés imprimir.';
+      }
+    }
+    form.addEventListener('input', actualizar);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    $('a-medida-abrir').addEventListener('click', abrirMedida);
+    $('pie-a-medida').addEventListener('click', abrirMedida);
+    $('cerrar-medida').addEventListener('click', cerrarMedida);
+    dMedida.addEventListener('click', function (e) { if (e.target === dMedida) cerrarMedida(); });
+    actualizar();
+  }
+
+  // Datos para buscadores: lista de productos con precio.
+  function datosEstructurados() {
+    var base = 'https://pixelin.com.ar/';
+    var lista = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      itemListElement: productos.map(function (p, k) {
+        return {
+          '@type': 'ListItem',
+          position: k + 1,
+          item: {
+            '@type': 'Product',
+            name: p.nombre,
+            description: p.descripcion,
+            image: base + principal(p).split('?')[0],
+            url: base + '#' + p.id,
+            category: p.categoria,
+            brand: { '@type': 'Brand', name: tienda.nombre },
+            offers: {
+              '@type': 'Offer',
+              price: p.precio,
+              priceCurrency: 'ARS',
+              availability: p.estado === 'sin-stock' ? 'https://schema.org/OutOfStock' : 'https://schema.org/MadeToOrder',
+              url: base + '#' + p.id
+            }
+          }
+        };
+      })
+    };
+    var s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.textContent = JSON.stringify(lista);
+    document.head.appendChild(s);
+  }
+
   /* ---------- Inicio ---------- */
-  document.title = tienda.nombre;
   $('nombre-tienda').textContent = tienda.nombre;
   $('buscar').addEventListener('input', function (e) { texto = e.target.value; dibujarCatalogo(); });
   $('buscar').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('productos').scrollIntoView(); });
+  $('ordenar').addEventListener('change', function (e) { orden = e.target.value; dibujarCatalogo(); });
+  $('limpiar-busqueda').addEventListener('click', function () {
+    texto = ''; $('buscar').value = ''; elegirFiltro('Todos');
+  });
   $('abrir-carrito').addEventListener('click', abrirPanel);
+  $('barra-celu').addEventListener('click', abrirPanel);
   $('aviso-ver').addEventListener('click', abrirPanel);
   $('cerrar-carrito').addEventListener('click', cerrarPanel);
   fondo.addEventListener('click', cerrarPanel);
@@ -557,5 +700,7 @@
   dibujarPreguntas();
   dibujarRedes();
   dibujarPie();
+  iniciarMedida();
+  datosEstructurados();
   abrirDesdeLink();
 })();

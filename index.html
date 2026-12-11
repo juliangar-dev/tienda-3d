@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pixelin</title>
+  <title>Pixelin | Objetos impresos en 3D hechos a pedido</title>
   <meta name="description" content="Objetos impresos en 3D, hechos a pedido en Buenos Aires. Regalos de Navidad, fidgets y más.">
   <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://pixelin.com.ar/">
 
   <!-- Vista previa al compartir el link -->
   <meta property="og:type" content="website">
@@ -14,14 +15,30 @@
   <meta property="og:image" content="https://pixelin.com.ar/img/compartir.jpg">
   <meta property="og:url" content="https://pixelin.com.ar/">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Pixelin">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "OnlineStore",
+    "name": "Pixelin",
+    "url": "https://pixelin.com.ar/",
+    "logo": "https://pixelin.com.ar/img/logo.svg",
+    "description": "Objetos impresos en 3D, hechos a pedido en Buenos Aires.",
+    "areaServed": "AR",
+    "currenciesAccepted": "ARS",
+    "paymentAccepted": "Mercado Pago, transferencia, efectivo"
+  }
+  </script>
 
-  <link rel="icon" href="img/favicon.svg?v=10" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.svg?v=11" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=10">
+  <link rel="stylesheet" href="css/estilos.css?v=11">
 </head>
 <body>
+  <a class="saltar" href="#productos">Ir a los productos</a>
   <div class="anuncio" id="anuncio" aria-live="polite"></div>
 
   <header class="barra">
@@ -70,6 +87,7 @@
     <li><strong id="beneficio-descuento"></strong><span>pagando con transferencia</span></li>
     <li><strong id="beneficio-envio"></strong><span id="beneficio-envio-texto"></span></li>
     <li><strong>Hecho a pedido</strong><span>producción estimada de 3 a 5 días hábiles</span></li>
+    <li><strong>Pagás al confirmar</strong><span>primero acordamos el total por WhatsApp</span></li>
   </ul>
 
   <main id="productos" class="seccion">
@@ -77,8 +95,22 @@
       <h2 id="titulo-productos">Productos</h2>
       <div id="filtros" class="filtros"></div>
     </div>
+    <div class="herramientas">
+      <p id="cantidad-resultados" class="cantidad-resultados" aria-live="polite"></p>
+      <label class="ordenar">
+        <span>Ordenar</span>
+        <select id="ordenar">
+          <option value="destacados">Destacados</option>
+          <option value="menor">Menor precio</option>
+          <option value="mayor">Mayor precio</option>
+        </select>
+      </label>
+    </div>
     <section id="catalogo" class="grilla"></section>
-    <p id="sin-resultados" class="sin-resultados" hidden>No encontramos productos con esa búsqueda.</p>
+    <div id="sin-resultados" class="sin-resultados" hidden>
+      <p>No encontramos productos con esa búsqueda.</p>
+      <button class="boton" id="limpiar-busqueda" type="button">Ver todos los productos</button>
+    </div>
   </main>
 
   <section class="seccion">
@@ -87,7 +119,7 @@
         <h2>¿Tenés una idea? La imprimimos.</h2>
         <p>Regalos con nombre, piezas de repuesto, souvenirs o lo que se te ocurra. Mandanos una foto o una idea y te pasamos el precio.</p>
       </div>
-      <a class="boton boton-blanco" id="a-medida-wpp" target="_blank" rel="noopener">Pedir presupuesto</a>
+      <button class="boton boton-blanco" id="a-medida-abrir" type="button">Pedir presupuesto</button>
     </div>
   </section>
 
@@ -124,16 +156,21 @@
         <ul>
           <li><a href="#como-comprar">Cómo comprar</a></li>
           <li><a href="#preguntas">Preguntas frecuentes</a></li>
-          <li><a id="pie-a-medida" target="_blank" rel="noopener">Pedidos a medida</a></li>
+          <li><a href="#" id="pie-a-medida">Pedidos a medida</a></li>
+          <li><a href="arrepentimiento.html">Botón de arrepentimiento</a></li>
         </ul>
       </div>
       <div>
         <h3>Contacto</h3>
         <div class="redes" id="redes"></div>
+        <h3 class="pie-pagos-titulo">Medios de pago</h3>
+        <ul class="pie-pagos" id="pie-pagos"></ul>
       </div>
     </div>
     <div class="pie-legal">
-      <a id="arrepentimiento" target="_blank" rel="noopener">Botón de arrepentimiento</a>
+      <a href="arrepentimiento.html" class="destacado">Botón de arrepentimiento</a>
+      <a href="terminos.html">Términos y condiciones</a>
+      <a href="privacidad.html">Privacidad</a>
       <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener">Defensa de las y los consumidores. Para reclamos ingresá acá</a>
       <span>Precios en pesos argentinos.</span>
     </div>
@@ -149,6 +186,37 @@
       </div>
       <div class="detalle-info" id="detalle-info"></div>
     </div>
+    <div class="relacionados" id="detalle-relacionados"></div>
+  </dialog>
+
+  <!-- Pedido a medida -->
+  <dialog id="dialogo-medida" class="detalle dialogo-medida" aria-labelledby="medida-titulo">
+    <button class="cerrar detalle-cerrar" id="cerrar-medida" aria-label="Cerrar" type="button">×</button>
+    <h2 id="medida-titulo">Pedir presupuesto</h2>
+    <p class="suave">Contanos qué necesitás y te respondemos con el precio y el plazo. Sin compromiso.</p>
+    <form class="formulario formulario-medida" id="form-medida" novalidate>
+      <label>¿Qué querés imprimir?
+        <textarea name="idea" placeholder="Ej: un repuesto para la perilla del horno, un llavero con logo, souvenirs para un cumple"></textarea>
+      </label>
+      <div class="dos-campos">
+        <label><span>Medida aproximada <small>(opcional)</small></span>
+          <input type="text" name="medida" placeholder="Ej: 8 cm de largo">
+        </label>
+        <label><span>Color <small>(opcional)</small></span>
+          <input type="text" name="color" placeholder="Ej: negro">
+        </label>
+      </div>
+      <div class="dos-campos">
+        <label><span>¿Para cuándo? <small>(opcional)</small></span>
+          <input type="text" name="cuando" placeholder="Ej: antes del 20/12">
+        </label>
+        <label><span>Tu nombre <small>(opcional)</small></span>
+          <input type="text" name="nombre" autocomplete="name">
+        </label>
+      </div>
+      <a class="boton boton-wpp apagado" id="enviar-medida" target="_blank" rel="noopener" aria-disabled="true">Enviar por WhatsApp</a>
+      <p class="falta" id="falta-medida">Contanos qué querés imprimir.</p>
+    </form>
   </dialog>
 
   <!-- Carrito -->
@@ -164,6 +232,7 @@
     </div>
     <div class="panel-cuerpo">
       <ul id="items" class="items"></ul>
+      <button type="button" id="vaciar-carrito" class="vaciar" hidden>Vaciar carrito</button>
       <form id="datos-pedido" class="datos" hidden>
         <label class="campo">
           <span>Tu nombre</span>
@@ -190,14 +259,21 @@
     </div>
   </aside>
 
+  <!-- Acceso al carrito en celulares -->
+  <button type="button" id="barra-celu" class="barra-celu" hidden>
+    <span id="barra-celu-cantidad"></span>
+    <strong id="barra-celu-total"></strong>
+    <span class="barra-celu-accion">Ver pedido</span>
+  </button>
+
   <div id="aviso" class="aviso" role="status" aria-live="polite">
     <span id="aviso-texto"></span>
     <button id="aviso-ver">Ver carrito</button>
   </div>
 
-  <script src="js/config.js?v=10"></script>
-  <script src="js/productos.js?v=10"></script>
-  <script src="js/carrito.js?v=10"></script>
-  <script src="js/app.js?v=10"></script>
+  <script src="js/config.js?v=11"></script>
+  <script src="js/productos.js?v=11"></script>
+  <script src="js/carrito.js?v=11"></script>
+  <script src="js/app.js?v=11"></script>
 </body>
 </html>
