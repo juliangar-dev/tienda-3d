@@ -23,3 +23,15 @@ test('los ids no se repiten', () => {
   const ids = window.PRODUCTOS.map(p => p.id);
   assert.strictEqual(new Set(ids).size, ids.length);
 });
+
+test('cada producto con render tiene la imagen de cada color y vista', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-');
+  for (const p of visibles.filter(p => p.render)) {
+    for (const c of p.colores) for (const v of p.render) {
+      const f = path.join(__dirname, '..', 'img', 'productos', p.id, slug(c.nombre) + '-' + v + '.jpg');
+      assert.ok(fs.existsSync(f), 'falta ' + f);
+    }
+  }
+});

@@ -45,6 +45,11 @@
   function esDibujo(src) { return src.indexOf('data:image/svg') === 0; }
   function imagenesDe(p, nombreColor) {
     var fotos = (p.fotos || p.imagenes || []).slice();
+    if (p.render && p.render.length) {
+      var base = 'img/productos/' + p.id + '/' + slug(nombreColor || primerColor(p)) + '-';
+      var renders = p.render.map(function (v) { return base + v + '.jpg'; });
+      return p.fotoPrincipal && fotos.length ? fotos.concat(renders) : renders.concat(fotos);
+    }
     var dibujo = p.dibujo && window.Ilustraciones ? window.Ilustraciones.url(p.dibujo, tonosDe(p, nombreColor || primerColor(p))) : null;
     if (!dibujo) return fotos;
     return p.fotoPrincipal && fotos.length ? fotos.concat(dibujo) : [dibujo].concat(fotos);
@@ -343,7 +348,7 @@
       lista = imagenesDe(p, color);
       var minisImg = minis.querySelectorAll('.miniatura img');
       lista.forEach(function (src, k) { if (minisImg[k]) minisImg[k].src = src; });
-      mostrar(esDibujo(lista[actual]) ? actual : lista.findIndex(esDibujo));
+      mostrar(actual < lista.length ? actual : 0);
     }
     deslizar(foto, function (dir) { if (varias) mostrar(actual + dir); });
     info.appendChild(el('h2', '', p.nombre));
@@ -398,7 +403,8 @@
       propias.slice(0, 3).forEach(function (x) { bloque.appendChild(tarjetaResena(x, false)); });
       info.appendChild(bloque);
     }
-    if (p.dibujo && !(p.fotos && p.fotos.length)) info.appendChild(el('p', 'credito', 'La imagen es una ilustración del producto. Pronto subimos fotos reales.'));
+    if (p.render && p.render.length) info.appendChild(el('p', 'credito', 'Imágenes generadas desde el modelo 3D real que se imprime. El tono puede variar un poco según la pantalla.'));
+    else if (p.dibujo && !(p.fotos && p.fotos.length)) info.appendChild(el('p', 'credito', 'La imagen es una ilustración del producto. Pronto subimos fotos reales.'));
     if (p.credito) info.appendChild(el('p', 'credito', 'Diseño original: ' + p.credito));
 
     var rel = $('detalle-relacionados');
@@ -823,7 +829,7 @@
             '@type': 'Product',
             name: p.nombre,
             description: p.descripcion,
-            image: base + ((p.fotos && p.fotos[0]) || 'img/compartir.jpg').split('?')[0],
+            image: base + ((p.fotos && p.fotos[0]) || (p.render ? principal(p) : 'img/compartir.jpg')).split('?')[0],
             url: base + '#' + p.id,
             category: p.categoria,
             brand: { '@type': 'Brand', name: tienda.nombre },

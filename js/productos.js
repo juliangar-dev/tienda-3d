@@ -35,8 +35,8 @@ window.PRODUCTOS = [
   // ---------- Navidad ----------
   {
     id: 'arbol-nordico',
-    nombre: 'Árbol nórdico en espiral',
-    descripcion: 'Arbolito minimalista con líneas en espiral. Queda lindo solo o en grupo, en la mesa o un estante.',
+    nombre: 'Árbol de Navidad facetado',
+    descripcion: 'Arbolito de capas facetadas, impreso en una sola pared. Queda lindo solo o en grupo, en la mesa o un estante.',
     precio: 7900,
     categoria: 'Navidad',
     etiqueta: 'Nuevo',
@@ -53,12 +53,14 @@ window.PRODUCTOS = [
     estado: 'disponible',
     visible: true,
     dibujo: 'arbol-nordico',
-    fuente: 'makerworld.com/models/1950737 (el autor permite vender impresiones)'
+    render: ['34', 'frente', 'arriba'],
+    credito: 'LangHjornArt (CC BY-SA 4.0)',
+    fuente: 'makerworld.com/models/1950737, LangHjornArt, CC BY-SA 4.0 (permite vender nombrando al autor)'
   },
   {
     id: 'set-arboles',
-    nombre: 'Set de 3 árboles nórdicos',
-    descripcion: 'Tres arbolitos en espiral de distintas alturas para armar un rincón navideño.',
+    nombre: 'Set de 3 árboles facetados',
+    descripcion: 'Tres arbolitos facetados de distintas alturas para armar un rincón navideño.',
     precio: 16900,
     categoria: 'Navidad',
     etiqueta: 'Navidad',
@@ -74,7 +76,9 @@ window.PRODUCTOS = [
     estado: 'disponible',
     visible: true,
     dibujo: 'set-arboles',
-    fuente: 'makerworld.com/models/1950737 (el autor permite vender impresiones)'
+    render: ['34', 'frente'],
+    credito: 'LangHjornArt (CC BY-SA 4.0)',
+    fuente: 'makerworld.com/models/1950737, LangHjornArt, CC BY-SA 4.0 (permite vender nombrando al autor)'
   },
   {
     id: 'posavasos',
@@ -157,7 +161,7 @@ window.PRODUCTOS = [
   {
     id: 'fidget-espiral',
     nombre: 'Cono espiral antiestrés',
-    descripcion: 'Anillos que giran y se deslizan en espiral. Se transforma en la mano y queda lindo en el escritorio.',
+    descripcion: 'Un cono en espiral que, con un giro, se abre en una hélice entrelazada y vuelve a su forma. Queda lindo en el escritorio.',
     precio: 6900,
     categoria: 'Fidgets',
     etiqueta: 'Nuevo',
@@ -167,13 +171,15 @@ window.PRODUCTOS = [
       { nombre: 'Celeste y blanco', usa: ['celeste', 'blanco'] },
       { nombre: 'Negro y gris claro', usa: ['negro', 'gris-claro'] },
       { nombre: 'Marrón claro', usa: ['marron-claro'] },
-      { nombre: 'Arcoíris', usa: ['arcoiris'] }
+      { nombre: 'Verde y blanco', usa: ['verde', 'blanco'] }
     ],
-    detalles: ['Material: PLA', 'Una sola pieza, sin armado', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
+    detalles: ['Material: PLA', 'Unos 7 cm de alto', 'Dos piezas que encastran: el centro gira dentro de la jaula', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
     estado: 'disponible',
     visible: true,
     dibujo: 'fidget-espiral',
-    fuente: 'makerworld.com/models/3072298 (el autor permite vender impresiones)'
+    render: ['34', 'arriba', 'piezas'],
+    credito: 'Nerdherderz (CC BY-ND 4.0)',
+    fuente: 'makerworld.com/models/3072298, Nerdherderz, CC BY-ND 4.0 (permite vender nombrando al autor, sin modificar el diseño)'
   },
   {
     id: 'twisty-fidget',
@@ -220,7 +226,7 @@ window.PRODUCTOS = [
   {
     id: 'fidget-hexagonal',
     nombre: 'Llavero hexágono antiestrés',
-    descripcion: 'Capas hexagonales que se empujan y giran. Va colgado en las llaves o la mochila.',
+    descripcion: 'Anillos hexagonales escalonados para pasar el dedo una y otra vez. Va colgado en las llaves o la mochila.',
     precio: 2900,
     categoria: 'Fidgets',
     etiqueta: '',
@@ -232,11 +238,13 @@ window.PRODUCTOS = [
       { nombre: 'Marrón claro', usa: ['marron-claro'] },
       { nombre: 'Naranja y negro', usa: ['naranja', 'negro'] }
     ],
-    detalles: ['Material: PLA', 'Incluye argolla', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
+    detalles: ['Material: PLA', 'Unos 5 x 4 cm', 'Incluye argolla', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
     estado: 'disponible',
     visible: true,
     dibujo: 'fidget-hexagonal',
-    fuente: 'makerworld.com/models/1066167 (el autor permite vender impresiones)'
+    render: ['34', 'arriba'],
+    credito: 'LangHjornArt (CC BY-SA 4.0)',
+    fuente: 'makerworld.com/models/1066167, LangHjornArt, CC BY-SA 4.0 (permite vender nombrando al autor)'
   },
 
   // ---------- Personalizados ----------

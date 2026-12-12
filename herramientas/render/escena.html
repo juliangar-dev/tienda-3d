@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#ecebe7}canvas{display:block}</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const ANCHO = 1200, ALTO = 900, FONDO = 0xecebe7;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(ANCHO, ALTO);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.VSMShadowMap;
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 0.92;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const escena = new THREE.Scene();
+escena.background = new THREE.Color(FONDO);
+const pmrem = new THREE.PMREMGenerator(renderer);
+escena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+escena.environmentIntensity = 0.55;
+
+const camara = new THREE.PerspectiveCamera(28, ANCHO / ALTO, 1, 5000);
+const sol = new THREE.DirectionalLight(0xfff6ea, 2.2);
+sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048);
+sol.shadow.radius = 14;
+sol.shadow.blurSamples = 24;
+sol.shadow.bias = -0.0004;
+escena.add(sol, sol.target);
+const relleno = new THREE.DirectionalLight(0xe8eefc, 0.6);
+escena.add(relleno);
+escena.add(new THREE.HemisphereLight(0xffffff, 0xd8d4cc, 0.5));
+
+const piso = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0.16 }));
+piso.rotation.x = -Math.PI / 2;
+piso.receiveShadow = true;
+escena.add(piso);
+
+const geometrias = {};
+async function cargar(modelo) {
+  if (geometrias[modelo]) return geometrias[modelo];
+  const meta = await (await fetch('mallas/' + modelo + '/meta.json')).json();
+  const piezas = [];
+  for (const p of meta.piezas) {
+    const buf = await (await fetch('mallas/' + modelo + '/' + p.archivo)).arrayBuffer();
+    let g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf), 3));
+    g = toCreasedNormals(g, THREE.MathUtils.degToRad(32));
+    g.rotateX(-Math.PI / 2); // 3MF tiene Z hacia arriba
+    piezas.push({ geo: g, extrusor: p.extrusor });
+  }
+  return (geometrias[modelo] = { meta, piezas });
+}
+
+// Material de PLA con líneas de capa y corte de color por altura (cambio de filamento).
+function material(c) {
+  const m = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(c.color),
+    roughness: c.acabado === 'silk' ? 0.28 : 0.62,
+    metalness: c.acabado === 'silk' ? 0.25 : 0.0,
+    clearcoat: c.acabado === 'silk' ? 0.6 : 0.0,
+    sheen: c.acabado === 'silk' ? 0 : 0.25,
+    side: THREE.DoubleSide
+  });
+  if (c.acabado === 'translucido') {
+    m.transmission = 0.55; m.thickness = 1.2; m.roughness = 0.35; m.ior = 1.5;
+  }
+  const arriba = new THREE.Color(c.arriba || c.color);
+  const corte = c.corte === undefined ? 1e9 : c.corte;
+  const capa = c.capa || 0.2;
+  m.onBeforeCompile = (s) => {
+    s.uniforms.uArriba = { value: arriba };
+    s.uniforms.uCorte = { value: corte };
+    s.uniforms.uCapa = { value: capa };
+    s.vertexShader = s.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying float vAltura;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAltura = (modelMatrix * vec4(transformed, 1.0)).y;');
+    s.fragmentShader = s.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vAltura;\nuniform vec3 uArriba;\nuniform float uCorte;\nuniform float uCapa;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        if (vAltura > uCorte) diffuseColor.rgb = uArriba;
+        float fase = fract(vAltura / uCapa);
+        float paso = fwidth(vAltura / uCapa);
+        float visible = clamp(1.0 - paso * 1.6, 0.0, 1.0);
+        float linea = smoothstep(0.0, 0.5, fase) * smoothstep(1.0, 0.5, fase);
+        diffuseColor.rgb *= 1.0 - 0.07 * visible * (1.0 - linea);`);
+  };
+  return m;
+}
+
+let grupo = null;
+window.renderizar = async function (cfg) {
+  const datos = await cargar(cfg.modelo);
+  if (grupo) { escena.remove(grupo); grupo.traverse(o => o.material && o.material.dispose()); }
+  grupo = new THREE.Group();
+  const copias = cfg.copias || [{ escala: 1, x: 0, z: 0, giro: 0 }];
+  for (const cp of copias) {
+    const sub = new THREE.Group();
+    datos.piezas.forEach((p, i) => {
+      const c = (cfg.piezas && cfg.piezas[i]) || cfg.piezas?.[0] || {};
+      const malla = new THREE.Mesh(p.geo, material(c));
+      malla.castShadow = true; malla.receiveShadow = true;
+      if (cfg.armar) {
+        p.geo.computeBoundingBox();
+        const cb = p.geo.boundingBox;
+        malla.position.set(-(cb.min.x + cb.max.x) / 2, -cb.min.y, -(cb.min.z + cb.max.z) / 2);
+      }
+      sub.add(malla);
+    });
+    sub.scale.setScalar(cp.escala);
+    sub.rotation.y = cp.giro || 0;
+    sub.position.set(cp.x || 0, 0, cp.z || 0);
+    grupo.add(sub);
+  }
+  if (cfg.giroModelo) grupo.rotation.y = cfg.giroModelo;
+  escena.add(grupo);
+
+  // Apoyar en el piso y centrar.
+  let caja = new THREE.Box3().setFromObject(grupo);
+  const centro = caja.getCenter(new THREE.Vector3());
+  grupo.position.x -= centro.x; grupo.position.z -= centro.z; grupo.position.y -= caja.min.y;
+  caja = new THREE.Box3().setFromObject(grupo);
+  const esfera = caja.getBoundingSphere(new THREE.Sphere());
+
+  // Cámara según la vista: se aleja o acerca hasta que el producto ocupa el mismo margen.
+  const az = THREE.MathUtils.degToRad(cfg.azimut ?? 30), el = THREE.MathUtils.degToRad(cfg.elevacion ?? 22);
+  const objetivo = caja.getCenter(new THREE.Vector3());
+  objetivo.y = caja.min.y + (caja.max.y - caja.min.y) * (cfg.alturaMira ?? 0.5);
+  const esquinas = [];
+  for (const x of [caja.min.x, caja.max.x]) for (const y of [caja.min.y, caja.max.y]) for (const z of [caja.min.z, caja.max.z]) esquinas.push(new THREE.Vector3(x, y, z));
+  const llenar = cfg.llenar ?? 0.74;
+  let dist = esfera.radius * 4;
+  for (let i = 0; i < 6; i++) {
+    camara.position.set(objetivo.x + dist * Math.cos(el) * Math.sin(az), objetivo.y + dist * Math.sin(el), objetivo.z + dist * Math.cos(el) * Math.cos(az));
+    camara.lookAt(objetivo);
+    camara.near = dist / 50; camara.far = dist * 20; camara.updateProjectionMatrix();
+    let ext = 0, minY = 1, maxY = -1;
+    for (const e of esquinas) {
+      const v = e.clone().project(camara);
+      ext = Math.max(ext, Math.abs(v.x));
+      minY = Math.min(minY, v.y); maxY = Math.max(maxY, v.y);
+    }
+    // Centrar verticalmente moviendo el punto de mira.
+    const desplaz = (maxY + minY) / 2;
+    objetivo.y += desplaz * (caja.max.y - caja.min.y) * 0.5;
+    ext = Math.max(ext, (maxY - minY) / 2);
+    dist *= ext / llenar;
+  }
+  camara.position.set(objetivo.x + dist * Math.cos(el) * Math.sin(az), objetivo.y + dist * Math.sin(el), objetivo.z + dist * Math.cos(el) * Math.cos(az));
+  camara.lookAt(objetivo);
+  camara.updateProjectionMatrix();
+
+  // Luz principal desde arriba a la izquierda, sombra suave hacia atrás a la derecha.
+  const r = esfera.radius;
+  sol.position.set(objetivo.x - r * 2.2, r * 4, objetivo.z + r * 2.4);
+  sol.target.position.copy(objetivo);
+  const cam = sol.shadow.camera;
+  cam.left = -r * 2; cam.right = r * 2; cam.top = r * 2; cam.bottom = -r * 2; cam.near = r * 0.5; cam.far = r * 12;
+  cam.updateProjectionMatrix();
+  relleno.position.set(objetivo.x + r * 3, r * 1.5, objetivo.z + r * 1);
+
+  renderer.render(escena, camara);
+  return renderer.domElement.toDataURL('image/jpeg', 0.9);
+};
+window.listo = true;
+</script>
+</body>
+</html>
