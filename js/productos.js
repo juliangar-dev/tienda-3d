@@ -16,18 +16,19 @@ var MULTICOLOR = 'conic-gradient(#ff5470, #ffb43a, #3fd18f, #3aa7ff, #9a5cff, #f
 window.FILAMENTOS = {
   'negro':        { nombre: 'Negro', muestra: '#151515', tonos: ['#1c1c1c'], stock: true },
   'blanco':       { nombre: 'Blanco', muestra: '#ffffff', tonos: ['#ffffff'], stock: true },
-  'rojo':         { nombre: 'Rojo mate', muestra: '#c4202f', tonos: ['#c4202f'], stock: true },
+  'rojo':         { nombre: 'Rojo (PLA mate Ruby Red)', muestra: '#b8343c', tonos: ['#b3303a'], stock: true },
   'celeste':      { nombre: 'Celeste', muestra: '#8cc6ea', tonos: ['#8cc6ea'], stock: true },
-  'marron-claro': { nombre: 'Marrón claro mate', muestra: '#c39a6b', tonos: ['#c39a6b'], stock: true },
+  'marron':       { nombre: 'Marrón (PLA mate Earth Brown)', muestra: '#7a5641', tonos: ['#7a5641'], stock: true },
   'gris-claro':   { nombre: 'Gris claro', muestra: '#c8c8c6', tonos: ['#c8c8c6'], stock: true },
   'gris-oscuro':  { nombre: 'Gris oscuro', muestra: '#4b4b4b', tonos: ['#4b4b4b'], stock: true },
+  'rojo-negro-silk': { nombre: 'Silk dual rojo y negro', muestra: 'linear-gradient(135deg, #c8333d 50%, #141414 50%)', tonos: ['#c8333d', '#1c1c1c'], acabado: 'dual', stock: true },
+  'transparente': { nombre: 'Transparente (PETG HS)', muestra: 'linear-gradient(135deg, #fbfdfe, #c9d6da)', tonos: ['#eef4f5'], acabado: 'translucido', material: 'PETG', stock: true },
   'verde':        { nombre: 'Verde', muestra: '#1f8a4c', tonos: ['#1f8a4c'], stock: false },
   'amarillo':     { nombre: 'Amarillo', muestra: '#f4c20d', tonos: ['#f4c20d'], stock: false },
   'naranja':      { nombre: 'Naranja', muestra: '#f07c1b', tonos: ['#f07c1b'], stock: false },
   'azul':         { nombre: 'Azul', muestra: '#1e4fb8', tonos: ['#1e4fb8'], stock: false },
   'rosa':         { nombre: 'Rosa', muestra: '#ff6fa8', tonos: ['#ff6fa8'], stock: false },
-  'dorado':       { nombre: 'Dorado silk', muestra: 'linear-gradient(135deg, #f3d27a, #b8892d)', tonos: ['#d6ab4c'], stock: false },
-  'rojo-negro-silk': { nombre: 'Rojo y negro silk', muestra: 'linear-gradient(135deg, #d2333f 50%, #141414 50%)', tonos: ['#d2333f', '#1c1c1c'], stock: false },
+  'dorado':       { nombre: 'Dorado silk', muestra: 'linear-gradient(135deg, #f3d27a, #b8892d)', tonos: ['#d6ab4c'], acabado: 'silk', stock: false },
   'arcoiris':     { nombre: 'Arcoíris', muestra: MULTICOLOR, tonos: ['#ff5470', '#ffb43a', '#3fd18f', '#3aa7ff', '#9a5cff'], stock: false }
 };
 
@@ -41,15 +42,18 @@ window.PRODUCTOS = [
     categoria: 'Navidad',
     etiqueta: 'Nuevo',
     colores: [
-      { nombre: 'Rojo mate', usa: ['rojo'] },
+      { nombre: 'Rojo', usa: ['rojo'] },
       { nombre: 'Blanco', usa: ['blanco'] },
+      { nombre: 'Transparente', usa: ['transparente'] },
       { nombre: 'Negro', usa: ['negro'] },
       { nombre: 'Gris claro', usa: ['gris-claro'] },
+      { nombre: 'Gris oscuro', usa: ['gris-oscuro'] },
+      { nombre: 'Rojo y negro brillante', usa: ['rojo-negro-silk'] },
       { nombre: 'Celeste', usa: ['celeste'] },
       { nombre: 'Verde', usa: ['verde'] },
-      { nombre: 'Dorado silk', usa: ['dorado'] }
+      { nombre: 'Dorado', usa: ['dorado'] }
     ],
-    detalles: ['Material: PLA', 'Unos 20 cm de alto', 'Una sola pieza, sin armado'],
+    detalles: ['Material: PLA (el transparente es PETG)', 'Unos 20 cm de alto', 'Una sola pieza, sin armado', 'En transparente queda ideal con una vela LED debajo (no incluida)'],
     estado: 'disponible',
     visible: true,
     dibujo: 'arbol-nordico',
@@ -67,12 +71,16 @@ window.PRODUCTOS = [
     colores: [
       { nombre: 'Negro', usa: ['negro'] },
       { nombre: 'Blanco', usa: ['blanco'] },
+      { nombre: 'Transparente', usa: ['transparente'] },
+      { nombre: 'Rojo', usa: ['rojo'] },
       { nombre: 'Gris claro', usa: ['gris-claro'] },
-      { nombre: 'Rojo mate', usa: ['rojo'] },
+      { nombre: 'Gris oscuro', usa: ['gris-oscuro'] },
+      { nombre: 'Rojo y negro brillante', usa: ['rojo-negro-silk'] },
+      { nombre: 'Celeste', usa: ['celeste'] },
       { nombre: 'Verde', usa: ['verde'] },
-      { nombre: 'Dorado silk', usa: ['dorado'] }
+      { nombre: 'Dorado', usa: ['dorado'] }
     ],
-    detalles: ['Material: PLA', 'Alturas: 14, 17 y 20 cm', 'Los tres del mismo color'],
+    detalles: ['Material: PLA (el transparente es PETG)', 'Alturas: 14, 17 y 20 cm', 'Los tres del mismo color', 'En transparente quedan ideales con velas LED debajo (no incluidas)'],
     estado: 'disponible',
     visible: true,
     dibujo: 'set-arboles',
@@ -91,9 +99,11 @@ window.PRODUCTOS = [
       { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
       { nombre: 'Negro y blanco', usa: ['negro', 'blanco'] },
       { nombre: 'Celeste y blanco', usa: ['celeste', 'blanco'] },
+      { nombre: 'Gris oscuro y blanco', usa: ['gris-oscuro', 'blanco'] },
+      { nombre: 'Transparente', usa: ['transparente'] },
       { nombre: 'Verde y blanco', usa: ['verde', 'blanco'] }
     ],
-    detalles: ['Material: PLA', 'Incluye 6 posavasos', 'Unos 10 cm de diámetro cada uno'],
+    detalles: ['Material: PLA (el transparente es PETG)', 'Incluye 6 posavasos', 'Unos 10 cm de diámetro cada uno'],
     estado: 'disponible',
     visible: true,
     dibujo: 'posavasos'
@@ -108,9 +118,10 @@ window.PRODUCTOS = [
     colores: [
       { nombre: 'Negro', usa: ['negro'] },
       { nombre: 'Blanco', usa: ['blanco'] },
-      { nombre: 'Rojo mate', usa: ['rojo'] },
-      { nombre: 'Marrón claro', usa: ['marron-claro'] },
-      { nombre: 'Dorado silk', usa: ['dorado'] }
+      { nombre: 'Rojo', usa: ['rojo'] },
+      { nombre: 'Gris oscuro', usa: ['gris-oscuro'] },
+      { nombre: 'Marrón', usa: ['marron'] },
+      { nombre: 'Dorado', usa: ['dorado'] }
     ],
     detalles: ['Material: PLA', 'Se calza en la esquina del marco, sin tornillos', 'Para marcos de puerta estándar'],
     estado: 'disponible',
@@ -128,6 +139,7 @@ window.PRODUCTOS = [
       { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
       { nombre: 'Celeste y blanco', usa: ['celeste', 'blanco'] },
       { nombre: 'Negro y blanco', usa: ['negro', 'blanco'] },
+      { nombre: 'Gris oscuro y blanco', usa: ['gris-oscuro', 'blanco'] },
       { nombre: 'Verde y blanco', usa: ['verde', 'blanco'] }
     ],
     detalles: ['Material: PLA', 'Unos 15 cm de alto cada uno', 'Se venden de a dos'],
@@ -145,14 +157,15 @@ window.PRODUCTOS = [
     categoria: 'Fidgets',
     etiqueta: '',
     colores: [
-      { nombre: 'Rojo mate', usa: ['rojo'] },
+      { nombre: 'Rojo y negro brillante', usa: ['rojo-negro-silk'] },
+      { nombre: 'Rojo', usa: ['rojo'] },
       { nombre: 'Negro', usa: ['negro'] },
       { nombre: 'Gris oscuro', usa: ['gris-oscuro'] },
+      { nombre: 'Blanco', usa: ['blanco'] },
       { nombre: 'Celeste', usa: ['celeste'] },
-      { nombre: 'Rojo y negro silk', usa: ['rojo-negro-silk'] },
-      { nombre: 'Dorado silk', usa: ['dorado'] }
+      { nombre: 'Dorado', usa: ['dorado'] }
     ],
-    detalles: ['Material: PLA', 'Medida: 17 cm de diámetro', 'Una sola pieza, sin armado', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
+    detalles: ['Material: PLA', 'Medida: 17 cm de diámetro', 'El rojo y negro brillante es un filamento silk de dos colores: cambia según de qué lado lo mires', 'Una sola pieza, sin armado', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
     estado: 'disponible',
     visible: true,
     dibujo: 'estrella',
@@ -169,38 +182,21 @@ window.PRODUCTOS = [
       { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
       { nombre: 'Negro y blanco', usa: ['negro', 'blanco'] },
       { nombre: 'Celeste y blanco', usa: ['celeste', 'blanco'] },
+      { nombre: 'Gris oscuro y blanco', usa: ['gris-oscuro', 'blanco'] },
       { nombre: 'Negro y gris claro', usa: ['negro', 'gris-claro'] },
-      { nombre: 'Marrón claro', usa: ['marron-claro'] },
+      { nombre: 'Rojo y negro', usa: ['rojo', 'negro'] },
+      { nombre: 'Marrón y blanco', usa: ['marron', 'blanco'] },
+      { nombre: 'Rojo y negro brillante', usa: ['rojo-negro-silk'] },
+      { nombre: 'Transparente y negro', usa: ['transparente', 'negro'] },
       { nombre: 'Verde y blanco', usa: ['verde', 'blanco'] }
     ],
-    detalles: ['Material: PLA', 'Unos 7 cm de alto', 'Dos piezas que encastran: el centro gira dentro de la jaula', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
+    detalles: ['Material: PLA (el transparente es PETG)', 'Unos 7 cm de alto', 'Dos piezas que encastran: el centro gira dentro de la jaula', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
     estado: 'disponible',
     visible: true,
     dibujo: 'fidget-espiral',
     render: ['34', 'arriba', 'piezas'],
     credito: 'Nerdherderz (CC BY-ND 4.0)',
     fuente: 'makerworld.com/models/3072298, Nerdherderz, CC BY-ND 4.0 (permite vender nombrando al autor, sin modificar el diseño)'
-  },
-  {
-    id: 'twisty-fidget',
-    nombre: 'Cápsula twist',
-    descripcion: 'Dos mitades que se enroscan y giran con un clic suave. Entra en el bolsillo.',
-    precio: 5900,
-    categoria: 'Fidgets',
-    etiqueta: '',
-    colores: [
-      { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
-      { nombre: 'Negro y blanco', usa: ['negro', 'blanco'] },
-      { nombre: 'Celeste y blanco', usa: ['celeste', 'blanco'] },
-      { nombre: 'Gris oscuro y gris claro', usa: ['gris-oscuro', 'gris-claro'] },
-      { nombre: 'Amarillo y negro', usa: ['amarillo', 'negro'] }
-    ],
-    detalles: ['Material: PLA', 'Tamaño de bolsillo', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
-    estado: 'disponible',
-    visible: true,
-    dibujo: 'twisty-fidget',
-    credito: '3D Printy (CC BY 4.0)',
-    fuente: '"Mix and Match Twisty Fidget" de 3D Printy, CC BY 4.0 (permite vender nombrando al autor)'
   },
   {
     id: 'serpiente',
@@ -212,9 +208,12 @@ window.PRODUCTOS = [
     colores: [
       { nombre: 'Negro', usa: ['negro'] },
       { nombre: 'Blanco', usa: ['blanco'] },
-      { nombre: 'Rojo mate', usa: ['rojo'] },
+      { nombre: 'Rojo', usa: ['rojo'] },
       { nombre: 'Celeste', usa: ['celeste'] },
       { nombre: 'Gris claro', usa: ['gris-claro'] },
+      { nombre: 'Gris oscuro', usa: ['gris-oscuro'] },
+      { nombre: 'Marrón', usa: ['marron'] },
+      { nombre: 'Rojo y negro brillante', usa: ['rojo-negro-silk'] },
       { nombre: 'Rosa', usa: ['rosa'] },
       { nombre: 'Arcoíris', usa: ['arcoiris'] }
     ],
@@ -234,8 +233,10 @@ window.PRODUCTOS = [
       { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
       { nombre: 'Negro y blanco', usa: ['negro', 'blanco'] },
       { nombre: 'Celeste y blanco', usa: ['celeste', 'blanco'] },
-      { nombre: 'Gris oscuro', usa: ['gris-oscuro'] },
-      { nombre: 'Marrón claro', usa: ['marron-claro'] },
+      { nombre: 'Gris oscuro y blanco', usa: ['gris-oscuro', 'blanco'] },
+      { nombre: 'Negro y gris claro', usa: ['negro', 'gris-claro'] },
+      { nombre: 'Rojo y negro brillante', usa: ['rojo-negro-silk'] },
+      { nombre: 'Marrón', usa: ['marron'] },
       { nombre: 'Naranja y negro', usa: ['naranja', 'negro'] }
     ],
     detalles: ['Material: PLA', 'Unos 5 x 4 cm', 'Incluye argolla', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
@@ -260,7 +261,8 @@ window.PRODUCTOS = [
       { nombre: 'Negro con letras blancas', usa: ['negro', 'blanco'] },
       { nombre: 'Rojo con letras blancas', usa: ['rojo', 'blanco'] },
       { nombre: 'Celeste con letras blancas', usa: ['celeste', 'blanco'] },
-      { nombre: 'Gris oscuro con letras blancas', usa: ['gris-oscuro', 'blanco'] }
+      { nombre: 'Gris oscuro con letras blancas', usa: ['gris-oscuro', 'blanco'] },
+      { nombre: 'Marrón con letras blancas', usa: ['marron', 'blanco'] }
     ],
     detalles: ['Material: PLA', 'Hasta 12 letras', 'Escribí el nombre en la nota del pedido', 'Incluye argolla'],
     estado: 'disponible',
@@ -279,7 +281,8 @@ window.PRODUCTOS = [
       { nombre: 'Blanco con letras negras', usa: ['blanco', 'negro'] },
       { nombre: 'Rojo con letras blancas', usa: ['rojo', 'blanco'] },
       { nombre: 'Celeste con letras blancas', usa: ['celeste', 'blanco'] },
-      { nombre: 'Marrón claro con letras blancas', usa: ['marron-claro', 'blanco'] }
+      { nombre: 'Gris oscuro con letras blancas', usa: ['gris-oscuro', 'blanco'] },
+      { nombre: 'Marrón con letras blancas', usa: ['marron', 'blanco'] }
     ],
     detalles: ['Material: PLA', 'Unos 15 cm de largo', 'Hasta 10 letras', 'Escribí el nombre en la nota del pedido'],
     estado: 'disponible',
@@ -300,7 +303,8 @@ window.PRODUCTOS = [
       { nombre: 'Blanco con letras negras', usa: ['blanco', 'negro'] },
       { nombre: 'Gris oscuro con letras blancas', usa: ['gris-oscuro', 'blanco'] },
       { nombre: 'Rojo con letras blancas', usa: ['rojo', 'blanco'] },
-      { nombre: 'Celeste con letras blancas', usa: ['celeste', 'blanco'] }
+      { nombre: 'Celeste con letras blancas', usa: ['celeste', 'blanco'] },
+      { nombre: 'Marrón con letras blancas', usa: ['marron', 'blanco'] }
     ],
     detalles: ['Material: PLA', 'Unos 15 cm de largo', 'Hasta 10 letras', 'Escribí el texto en la nota del pedido'],
     estado: 'disponible',

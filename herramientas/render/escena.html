@@ -67,29 +67,39 @@ async function cargar(modelo) {
 function material(c) {
   const m = new THREE.MeshPhysicalMaterial({
     color: new THREE.Color(c.color),
-    roughness: c.acabado === 'silk' ? 0.28 : 0.62,
-    metalness: c.acabado === 'silk' ? 0.25 : 0.0,
-    clearcoat: c.acabado === 'silk' ? 0.6 : 0.0,
-    sheen: c.acabado === 'silk' ? 0 : 0.25,
+    roughness: (c.acabado === 'silk' || c.acabado === 'dual') ? 0.26 : 0.62,
+    metalness: (c.acabado === 'silk' || c.acabado === 'dual') ? 0.3 : 0.0,
+    clearcoat: (c.acabado === 'silk' || c.acabado === 'dual') ? 0.7 : 0.0,
+    sheen: (c.acabado === 'silk' || c.acabado === 'dual') ? 0 : 0.25,
     side: THREE.DoubleSide
   });
   if (c.acabado === 'translucido') {
-    m.transmission = 0.55; m.thickness = 1.2; m.roughness = 0.35; m.ior = 1.5;
+    m.transmission = 0.92; m.thickness = 0.8; m.roughness = 0.22; m.ior = 1.57; m.sheen = 0;
+    m.attenuationColor = new THREE.Color('#dfeef0'); m.attenuationDistance = 6;
   }
   const arriba = new THREE.Color(c.arriba || c.color);
+  const dual = new THREE.Color(c.dual || c.color);
+  const usaDual = c.dual ? 1.0 : 0.0;
   const corte = c.corte === undefined ? 1e9 : c.corte;
   const capa = c.capa || 0.2;
   m.onBeforeCompile = (s) => {
     s.uniforms.uArriba = { value: arriba };
     s.uniforms.uCorte = { value: corte };
     s.uniforms.uCapa = { value: capa };
+    s.uniforms.uDual = { value: dual };
+    s.uniforms.uUsaDual = { value: usaDual };
     s.vertexShader = s.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying float vAltura;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAltura = (modelMatrix * vec4(transformed, 1.0)).y;');
+      .replace('#include <common>', '#include <common>\nvarying float vAltura;\nvarying vec3 vNormalMundo;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAltura = (modelMatrix * vec4(transformed, 1.0)).y;\nvNormalMundo = normalize(mat3(modelMatrix) * objectNormal);');
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying float vAltura;\nuniform vec3 uArriba;\nuniform float uCorte;\nuniform float uCapa;')
+      .replace('#include <common>', '#include <common>\nvarying float vAltura;\nvarying vec3 vNormalMundo;\nuniform vec3 uArriba;\nuniform float uCorte;\nuniform float uCapa;\nuniform vec3 uDual;\nuniform float uUsaDual;')
       .replace('#include <color_fragment>', `#include <color_fragment>
         if (vAltura > uCorte) diffuseColor.rgb = uArriba;
+        if (uUsaDual > 0.5) {
+          // Silk de dos colores: cada lado de la pieza muestra un color según hacia dónde mira.
+          float lado = smoothstep(-0.3, 0.3, dot(normalize(vNormalMundo.xz + vec2(1e-4)), normalize(vec2(-1.0, 0.55))));
+          diffuseColor.rgb = mix(uDual, diffuseColor.rgb, lado);
+        }
         float fase = fract(vAltura / uCapa);
         float paso = fwidth(vAltura / uCapa);
         float visible = clamp(1.0 - paso * 1.6, 0.0, 1.0);

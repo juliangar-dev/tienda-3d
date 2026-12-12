@@ -33,12 +33,15 @@ const CONFIG = {
 };
 
 function pintura(color, conf) {
-  const tonos = color.usa.map(id => FIL[id]);
-  const acabado = color.usa.some(id => /silk/.test(FIL[id].nombre.toLowerCase())) ? 'silk' : 'mate';
-  const t = tonos.map(f => f.tonos[0]);
-  if (conf.modo === 'piezas') return [{ color: t[0], acabado }, { color: t[1] || t[0], acabado }];
-  if (conf.modo === 'altura') return [{ color: t[0], arriba: t[1] || t[0], corte: conf.corte, acabado }];
-  return [{ color: t[0], acabado }];
+  // Cada filamento sabe su tono y su acabado (mate, silk, dual o translúcido).
+  const f = color.usa.map(id => FIL[id]);
+  const capa = x => ({ color: x.tonos[0], dual: x.acabado === 'dual' ? x.tonos[1] : undefined, acabado: x.acabado || 'mate' });
+  if (conf.modo === 'piezas') return [capa(f[0]), capa(f[1] || f[0])];
+  if (conf.modo === 'altura') {
+    const base = capa(f[0]);
+    return [Object.assign(base, { arriba: (f[1] || f[0]).tonos[0], corte: f[1] ? conf.corte : undefined })];
+  }
+  return [capa(f[0])];
 }
 
 (async () => {
