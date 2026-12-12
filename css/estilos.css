@@ -734,3 +734,15 @@ body.sin-scroll { overflow: hidden; }
 @media (max-width: 760px) {
   .detalle .bloque-color .colores { display: flex; }
 }
+
+/* ---------- Ilustraciones ---------- */
+.marca-ilustracion {
+  position: absolute; left: 10px; bottom: 10px; z-index: 1;
+  padding: 0.2rem 0.55rem; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85); color: var(--gris);
+  font-size: 0.72rem; font-weight: 500; pointer-events: none;
+}
+.tarjeta-imagen img, .detalle-foto img, .relacionado img, .item-img img { background: #ecebe7; }
+.campaña-fotos img { object-fit: contain; background: #ecebe7; }
+.tarjeta-imagen { background: #ecebe7; }
+.tarjeta-imagen img[src^="data:image/svg"], .relacionado img[src^="data:image/svg"], .item-img img[src^="data:image/svg"] { object-fit: contain; }

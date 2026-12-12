@@ -34,7 +34,23 @@
     img.src = src; img.alt = alt; img.loading = 'lazy';
     return img;
   }
-  function principal(p) { return p.imagenes[0]; }
+  // Imágenes: la ilustración pintada con el color elegido y, si hay, las fotos reales.
+  function tonosDe(p, nombreColor) {
+    var FILS = window.FILAMENTOS || {};
+    var c = p.colores.find(function (x) { return x.nombre === nombreColor; }) || p.colores[0];
+    var tonos = [];
+    (c.usa || []).forEach(function (id) { if (FILS[id]) tonos = tonos.concat(FILS[id].tonos || [FILS[id].muestra]); });
+    return tonos;
+  }
+  function esDibujo(src) { return src.indexOf('data:image/svg') === 0; }
+  function imagenesDe(p, nombreColor) {
+    var fotos = (p.fotos || p.imagenes || []).slice();
+    var dibujo = p.dibujo && window.Ilustraciones ? window.Ilustraciones.url(p.dibujo, tonosDe(p, nombreColor || primerColor(p))) : null;
+    if (!dibujo) return fotos;
+    return p.fotoPrincipal && fotos.length ? fotos.concat(dibujo) : [dibujo].concat(fotos);
+  }
+  function principal(p, nombreColor) { return imagenesDe(p, nombreColor)[0]; }
+  function marcaIlustracion() { return el('span', 'marca-ilustracion', 'Ilustración'); }
   function slug(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-'); }
 
   /* ---------- Barra de anuncios ---------- */
@@ -180,7 +196,7 @@
   function conStock(p) { return C.hayStock(p, FIL); }
 
   // tope: cuántas muestras mostrar (en la tarjeta se resumen con "+N").
-  function selectorColores(p, elegido, tope) {
+  function selectorColores(p, elegido, tope, alCambiar) {
     var cont = el('div', 'colores');
     var nombre = el('span', 'color-nombre', elegido.color);
     var lista = colores(p);
@@ -198,6 +214,7 @@
         nombre.textContent = c.nombre;
         cont.querySelectorAll('.muestra').forEach(function (x) { x.classList.remove('elegida'); });
         m.classList.add('elegida');
+        if (alCambiar) alCambiar(c.nombre);
       });
       cont.appendChild(m);
     });
@@ -245,9 +262,11 @@
 
     var marco = el('button', 'tarjeta-imagen');
     marco.setAttribute('aria-label', 'Ver ' + p.nombre);
-    marco.appendChild(imagen(principal(p), p.nombre));
+    var img = imagen(principal(p, elegido.color), p.nombre);
+    marco.appendChild(img);
     var et = etiquetaDe(p);
     if (et) marco.appendChild(et);
+    if (esDibujo(img.src)) marco.appendChild(marcaIlustracion());
     marco.addEventListener('click', function () { abrirDetalle(p); });
     card.appendChild(marco);
 
@@ -259,7 +278,7 @@
     card.appendChild(el('span', 'precio', C.formatoPrecio(p.precio)));
     var pt = precioTransferencia(p);
     if (pt) card.appendChild(pt);
-    card.appendChild(selectorColores(p, elegido, 5));
+    card.appendChild(selectorColores(p, elegido, 5, function (color) { img.src = principal(p, color); }));
     card.appendChild(botonAgregar(p, elegido));
     return card;
   }
@@ -270,11 +289,13 @@
     var foto = $('detalle-foto'), minis = $('detalle-miniaturas'), info = $('detalle-info');
     foto.innerHTML = ''; minis.innerHTML = ''; info.innerHTML = '';
     var actual = 0;
-    var varias = p.imagenes.length > 1;
+    var elegido = { color: primerColor(p) };
+    var lista = imagenesDe(p, elegido.color);
+    var varias = lista.length > 1;
     function mostrar(k) {
-      actual = (k + p.imagenes.length) % p.imagenes.length;
+      actual = (k + lista.length) % lista.length;
       foto.innerHTML = '';
-      var img = imagen(p.imagenes[actual], p.nombre + (varias ? ' (foto ' + (actual + 1) + ' de ' + p.imagenes.length + ')' : ''));
+      var img = imagen(lista[actual], p.nombre + (varias ? ' (imagen ' + (actual + 1) + ' de ' + lista.length + ')' : ''));
       img.loading = 'eager';
       foto.appendChild(img);
       var et = etiquetaDe(p);
@@ -283,8 +304,9 @@
       lupa.type = 'button';
       lupa.setAttribute('aria-label', 'Ver foto en pantalla completa');
       lupa.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8v6M8 11h6"/></svg>';
-      lupa.addEventListener('click', function (e) { e.stopPropagation(); abrirVisor(p, actual); });
+      lupa.addEventListener('click', function (e) { e.stopPropagation(); abrirVisor(lista, actual, p.nombre); });
       foto.appendChild(lupa);
+      if (esDibujo(lista[actual])) foto.appendChild(marcaIlustracion());
       if (varias) {
         ['anterior', 'siguiente'].forEach(function (lado) {
           var f = el('button', 'flecha flecha-' + lado, lado === 'anterior' ? '‹' : '›');
@@ -297,7 +319,7 @@
       minis.querySelectorAll('.miniatura').forEach(function (m, i) { m.classList.toggle('activa', i === actual); });
     }
     if (varias) {
-      p.imagenes.forEach(function (src, k) {
+      lista.forEach(function (src, k) {
         var b = el('button', 'miniatura');
         b.type = 'button';
         b.setAttribute('aria-label', 'Foto ' + (k + 1));
@@ -316,9 +338,14 @@
       foto.classList.add('con-zoom');
     };
     foto.onmouseleave = function () { foto.classList.remove('con-zoom'); };
-    foto.onclick = function () { abrirVisor(p, actual); };
+    foto.onclick = function () { abrirVisor(lista, actual, p.nombre); };
+    function cambiarColor(color) {
+      lista = imagenesDe(p, color);
+      var minisImg = minis.querySelectorAll('.miniatura img');
+      lista.forEach(function (src, k) { if (minisImg[k]) minisImg[k].src = src; });
+      mostrar(esDibujo(lista[actual]) ? actual : lista.findIndex(esDibujo));
+    }
     deslizar(foto, function (dir) { if (varias) mostrar(actual + dir); });
-    var elegido = { color: primerColor(p) };
     info.appendChild(el('h2', '', p.nombre));
     info.appendChild(el('span', 'precio', C.formatoPrecio(p.precio)));
     var pt = precioTransferencia(p);
@@ -331,7 +358,7 @@
     }
     var bloqueColor = el('div', 'bloque-color');
     bloqueColor.appendChild(el('span', 'rotulo', 'Color'));
-    bloqueColor.appendChild(selectorColores(p, elegido));
+    bloqueColor.appendChild(selectorColores(p, elegido, 0, cambiarColor));
     var ley = leyendaStock(p);
     if (ley) bloqueColor.appendChild(ley);
     info.appendChild(bloqueColor);
@@ -352,7 +379,7 @@
     [
       ['Producción', 'Se imprime a pedido, estimado 3 a 5 días hábiles.'],
       ['Entrega', 'Retiro sin costo, envío en CABA o a todo el país.'],
-      ['Arrepentimiento', p.categoria === 'Personalizados' ? 'No aplica a productos personalizados.' : '10 días corridos desde que lo recibís.']
+      ['Arrepentimiento', (p.categoria === 'Personalizados' || p.etiqueta === 'Personalizable') ? 'No aplica a productos personalizados.' : '10 días corridos desde que lo recibís.']
     ].forEach(function (par) {
       var li = el('li');
       li.appendChild(el('strong', '', par[0]));
@@ -371,6 +398,7 @@
       propias.slice(0, 3).forEach(function (x) { bloque.appendChild(tarjetaResena(x, false)); });
       info.appendChild(bloque);
     }
+    if (p.dibujo && !(p.fotos && p.fotos.length)) info.appendChild(el('p', 'credito', 'La imagen es una ilustración del producto. Pronto subimos fotos reales.'));
     if (p.credito) info.appendChild(el('p', 'credito', 'Diseño original: ' + p.credito));
 
     var rel = $('detalle-relacionados');
@@ -418,9 +446,9 @@
     $('visor-contador').textContent = visorFotos.length > 1 ? (visorK + 1) + ' / ' + visorFotos.length : '';
     visor.classList.toggle('una', visorFotos.length < 2);
   }
-  function abrirVisor(p, k) {
-    visorFotos = p.imagenes;
-    $('visor-img').alt = p.nombre;
+  function abrirVisor(lista, k, nombre) {
+    visorFotos = lista;
+    $('visor-img').alt = nombre;
     mostrarVisor(k);
     if (typeof visor.showModal === 'function') visor.showModal(); else visor.setAttribute('open', '');
   }
@@ -624,7 +652,7 @@
       if (!p) return;
       var li = el('li', 'item');
       var mini = el('div', 'item-img');
-      mini.appendChild(imagen(principal(p), ''));
+      mini.appendChild(imagen(principal(p, i.color), ''));
       li.appendChild(mini);
       var info = el('div', 'item-info');
       info.appendChild(el('strong', '', p.nombre));
@@ -795,7 +823,7 @@
             '@type': 'Product',
             name: p.nombre,
             description: p.descripcion,
-            image: base + principal(p).split('?')[0],
+            image: base + ((p.fotos && p.fotos[0]) || 'img/compartir.jpg').split('?')[0],
             url: base + '#' + p.id,
             category: p.categoria,
             brand: { '@type': 'Brand', name: tienda.nombre },

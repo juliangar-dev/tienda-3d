@@ -1,109 +1,145 @@
 // Catálogo. Para agregar un producto, copiá un bloque y cambiá los datos.
 // estado: 'disponible' | 'a-pedido' | 'sin-stock'
 // visible: false oculta el producto sin borrarlo.
-// etiqueta: texto corto sobre la foto (ej. 'Nuevo', 'Navidad'). Vacío: sin etiqueta.
+// etiqueta: texto corto sobre la imagen (ej. 'Nuevo', 'Navidad'). Vacío: sin etiqueta.
 // credito: solo si la licencia del diseño pide nombrar al autor (aparece en el detalle).
 // colores: { nombre, usa: [ids de FILAMENTOS] }. Si falta un filamento, el color aparece tachado.
-// Las fotos van en 4:3 (ej. 1000 x 750).
+// dibujo: ilustración de js/ilustraciones.js, se pinta con el color elegido.
+// fotos: fotos reales (4:3, ej. 1000 x 750). Cuando hay fotos, se muestran después del dibujo;
+//        con fotoPrincipal: true la primera foto pasa a ser la imagen principal.
+// fuente: de dónde sale el modelo y qué permite su licencia (no se muestra en la tienda).
 
 var MULTICOLOR = 'conic-gradient(#ff5470, #ffb43a, #3fd18f, #3aa7ff, #9a5cff, #ff5470)';
 
 // Filamentos. stock: true si lo tenés; false lo muestra tachado y no se puede elegir.
+// tonos: colores para pintar la ilustración.
 window.FILAMENTOS = {
-  'negro':        { nombre: 'Negro', muestra: '#151515', stock: true },
-  'blanco':       { nombre: 'Blanco', muestra: '#ffffff', stock: true },
-  'rojo':         { nombre: 'Rojo mate', muestra: '#c4202f', stock: true },
-  'celeste':      { nombre: 'Celeste', muestra: '#8cc6ea', stock: true },
-  'marron-claro': { nombre: 'Marrón claro mate', muestra: '#c39a6b', stock: true },
-  'gris-claro':   { nombre: 'Gris claro', muestra: '#c8c8c6', stock: true },
-  'gris-oscuro':  { nombre: 'Gris oscuro', muestra: '#4b4b4b', stock: true },
-  'verde':        { nombre: 'Verde', muestra: '#1f8a4c', stock: false },
-  'amarillo':     { nombre: 'Amarillo', muestra: '#f4c20d', stock: false },
-  'naranja':      { nombre: 'Naranja', muestra: '#f07c1b', stock: false },
-  'azul':         { nombre: 'Azul', muestra: '#1e4fb8', stock: false },
-  'rosa':         { nombre: 'Rosa', muestra: '#ff6fa8', stock: false },
-  'dorado':       { nombre: 'Dorado silk', muestra: 'linear-gradient(135deg, #f3d27a, #b8892d)', stock: false },
-  'rojo-negro-silk': { nombre: 'Rojo y negro silk', muestra: 'linear-gradient(135deg, #d2333f 50%, #141414 50%)', stock: false },
-  'arcoiris':     { nombre: 'Arcoíris', muestra: MULTICOLOR, stock: false }
+  'negro':        { nombre: 'Negro', muestra: '#151515', tonos: ['#1c1c1c'], stock: true },
+  'blanco':       { nombre: 'Blanco', muestra: '#ffffff', tonos: ['#ffffff'], stock: true },
+  'rojo':         { nombre: 'Rojo mate', muestra: '#c4202f', tonos: ['#c4202f'], stock: true },
+  'celeste':      { nombre: 'Celeste', muestra: '#8cc6ea', tonos: ['#8cc6ea'], stock: true },
+  'marron-claro': { nombre: 'Marrón claro mate', muestra: '#c39a6b', tonos: ['#c39a6b'], stock: true },
+  'gris-claro':   { nombre: 'Gris claro', muestra: '#c8c8c6', tonos: ['#c8c8c6'], stock: true },
+  'gris-oscuro':  { nombre: 'Gris oscuro', muestra: '#4b4b4b', tonos: ['#4b4b4b'], stock: true },
+  'verde':        { nombre: 'Verde', muestra: '#1f8a4c', tonos: ['#1f8a4c'], stock: false },
+  'amarillo':     { nombre: 'Amarillo', muestra: '#f4c20d', tonos: ['#f4c20d'], stock: false },
+  'naranja':      { nombre: 'Naranja', muestra: '#f07c1b', tonos: ['#f07c1b'], stock: false },
+  'azul':         { nombre: 'Azul', muestra: '#1e4fb8', tonos: ['#1e4fb8'], stock: false },
+  'rosa':         { nombre: 'Rosa', muestra: '#ff6fa8', tonos: ['#ff6fa8'], stock: false },
+  'dorado':       { nombre: 'Dorado silk', muestra: 'linear-gradient(135deg, #f3d27a, #b8892d)', tonos: ['#d6ab4c'], stock: false },
+  'rojo-negro-silk': { nombre: 'Rojo y negro silk', muestra: 'linear-gradient(135deg, #d2333f 50%, #141414 50%)', tonos: ['#d2333f', '#1c1c1c'], stock: false },
+  'arcoiris':     { nombre: 'Arcoíris', muestra: MULTICOLOR, tonos: ['#ff5470', '#ffb43a', '#3fd18f', '#3aa7ff', '#9a5cff'], stock: false }
 };
 
 window.PRODUCTOS = [
+  // ---------- Navidad ----------
+  {
+    id: 'arbol-nordico',
+    nombre: 'Árbol nórdico en espiral',
+    descripcion: 'Arbolito minimalista con líneas en espiral. Queda lindo solo o en grupo, en la mesa o un estante.',
+    precio: 7900,
+    categoria: 'Navidad',
+    etiqueta: 'Nuevo',
+    colores: [
+      { nombre: 'Rojo mate', usa: ['rojo'] },
+      { nombre: 'Blanco', usa: ['blanco'] },
+      { nombre: 'Negro', usa: ['negro'] },
+      { nombre: 'Gris claro', usa: ['gris-claro'] },
+      { nombre: 'Celeste', usa: ['celeste'] },
+      { nombre: 'Verde', usa: ['verde'] },
+      { nombre: 'Dorado silk', usa: ['dorado'] }
+    ],
+    detalles: ['Material: PLA', 'Unos 20 cm de alto', 'Una sola pieza, sin armado'],
+    estado: 'disponible',
+    visible: true,
+    dibujo: 'arbol-nordico',
+    fuente: 'makerworld.com/models/1950737 (el autor permite vender impresiones)'
+  },
+  {
+    id: 'set-arboles',
+    nombre: 'Set de 3 árboles nórdicos',
+    descripcion: 'Tres arbolitos en espiral de distintas alturas para armar un rincón navideño.',
+    precio: 16900,
+    categoria: 'Navidad',
+    etiqueta: 'Navidad',
+    colores: [
+      { nombre: 'Negro', usa: ['negro'] },
+      { nombre: 'Blanco', usa: ['blanco'] },
+      { nombre: 'Gris claro', usa: ['gris-claro'] },
+      { nombre: 'Rojo mate', usa: ['rojo'] },
+      { nombre: 'Verde', usa: ['verde'] },
+      { nombre: 'Dorado silk', usa: ['dorado'] }
+    ],
+    detalles: ['Material: PLA', 'Alturas: 14, 17 y 20 cm', 'Los tres del mismo color'],
+    estado: 'disponible',
+    visible: true,
+    dibujo: 'set-arboles',
+    fuente: 'makerworld.com/models/1950737 (el autor permite vender impresiones)'
+  },
   {
     id: 'posavasos',
     nombre: 'Posavasos copo de nieve x6',
-    descripcion: 'Set de 6 posavasos con copos en relieve y su soporte.',
+    descripcion: 'Set de 6 posavasos con copos en relieve, para la mesa de las fiestas.',
     precio: 14900,
     categoria: 'Navidad',
     etiqueta: 'Navidad',
     colores: [
       { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
+      { nombre: 'Negro y blanco', usa: ['negro', 'blanco'] },
       { nombre: 'Celeste y blanco', usa: ['celeste', 'blanco'] },
       { nombre: 'Verde y blanco', usa: ['verde', 'blanco'] }
     ],
-    detalles: ['Material: PLA', 'Incluye 6 posavasos y soporte', 'Unos 10 cm de diámetro cada uno'],
+    detalles: ['Material: PLA', 'Incluye 6 posavasos', 'Unos 10 cm de diámetro cada uno'],
     estado: 'disponible',
     visible: true,
-    imagenes: ['img/posavasos.jpg']
+    dibujo: 'posavasos'
   },
   {
     id: 'marco-puerta',
     nombre: 'Adorno navideño para puerta',
-    descripcion: 'Trineo, renos, árboles y estrellas que se calzan en el marco.',
+    descripcion: 'Trineo, renos, árboles y estrellas que se calzan en el marco de la puerta.',
     precio: 6900,
     categoria: 'Navidad',
     etiqueta: 'Navidad',
     colores: [
       { nombre: 'Negro', usa: ['negro'] },
       { nombre: 'Blanco', usa: ['blanco'] },
+      { nombre: 'Rojo mate', usa: ['rojo'] },
       { nombre: 'Marrón claro', usa: ['marron-claro'] },
       { nombre: 'Dorado silk', usa: ['dorado'] }
     ],
     detalles: ['Material: PLA', 'Se calza en la esquina del marco, sin tornillos', 'Para marcos de puerta estándar'],
     estado: 'disponible',
     visible: true,
-    imagenes: ['img/marco-puerta.jpg']
+    dibujo: 'marco-puerta'
   },
   {
     id: 'baston',
     nombre: 'Bastones de caramelo x2',
-    descripcion: 'Dos bastones rayados para el árbol, regalos o la mesa navideña.',
+    descripcion: 'Dos bastones rayados para el árbol, los regalos o la mesa navideña.',
     precio: 3500,
     categoria: 'Navidad',
     etiqueta: 'Navidad',
     colores: [
       { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
+      { nombre: 'Celeste y blanco', usa: ['celeste', 'blanco'] },
+      { nombre: 'Negro y blanco', usa: ['negro', 'blanco'] },
       { nombre: 'Verde y blanco', usa: ['verde', 'blanco'] }
     ],
     detalles: ['Material: PLA', 'Unos 15 cm de alto cada uno', 'Se venden de a dos'],
     estado: 'disponible',
     visible: true,
-    imagenes: ['img/baston.jpg']
+    dibujo: 'baston'
   },
-  {
-    id: 'llavero-nombre',
-    nombre: 'Llavero con tu nombre',
-    descripcion: 'Con el nombre o la palabra que quieras. Ideal para regalar.',
-    precio: 3900,
-    categoria: 'Personalizados',
-    etiqueta: 'Personalizable',
-    colores: [
-      { nombre: 'Blanco con letras negras', usa: ['blanco', 'negro'] },
-      { nombre: 'Negro con letras blancas', usa: ['negro', 'blanco'] },
-      { nombre: 'Rojo con letras blancas', usa: ['rojo', 'blanco'] },
-      { nombre: 'Celeste con letras blancas', usa: ['celeste', 'blanco'] }
-    ],
-    detalles: ['Material: PLA', 'Hasta 12 letras', 'Escribí el nombre en la nota del pedido', 'Incluye argolla'],
-    estado: 'disponible',
-    visible: true,
-    imagenes: ['img/llavero.svg?v=2']
-  },
+
+  // ---------- Fidgets ----------
   {
     id: 'estrella',
     nombre: 'Estrella antiestrés',
     descripcion: 'Capas que se estiran y giran alrededor de un eje central.',
     precio: 9900,
     categoria: 'Fidgets',
-    etiqueta: 'Nuevo',
+    etiqueta: '',
     colores: [
       { nombre: 'Rojo mate', usa: ['rojo'] },
       { nombre: 'Negro', usa: ['negro'] },
@@ -112,11 +148,53 @@ window.PRODUCTOS = [
       { nombre: 'Rojo y negro silk', usa: ['rojo-negro-silk'] },
       { nombre: 'Dorado silk', usa: ['dorado'] }
     ],
-    detalles: ['Material: PLA', 'Medida: 17 cm de diámetro', 'En la foto: rojo y negro silk', 'Una sola pieza, sin armado', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
+    detalles: ['Material: PLA', 'Medida: 17 cm de diámetro', 'Una sola pieza, sin armado', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
     estado: 'disponible',
     visible: true,
-    imagenes: ['img/estrella.jpg'],
+    dibujo: 'estrella',
     credito: 'BeninManc'
+  },
+  {
+    id: 'fidget-espiral',
+    nombre: 'Cono espiral antiestrés',
+    descripcion: 'Anillos que giran y se deslizan en espiral. Se transforma en la mano y queda lindo en el escritorio.',
+    precio: 6900,
+    categoria: 'Fidgets',
+    etiqueta: 'Nuevo',
+    colores: [
+      { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
+      { nombre: 'Negro y blanco', usa: ['negro', 'blanco'] },
+      { nombre: 'Celeste y blanco', usa: ['celeste', 'blanco'] },
+      { nombre: 'Negro y gris claro', usa: ['negro', 'gris-claro'] },
+      { nombre: 'Marrón claro', usa: ['marron-claro'] },
+      { nombre: 'Arcoíris', usa: ['arcoiris'] }
+    ],
+    detalles: ['Material: PLA', 'Una sola pieza, sin armado', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
+    estado: 'disponible',
+    visible: true,
+    dibujo: 'fidget-espiral',
+    fuente: 'makerworld.com/models/3072298 (el autor permite vender impresiones)'
+  },
+  {
+    id: 'twisty-fidget',
+    nombre: 'Cápsula twist',
+    descripcion: 'Dos mitades que se enroscan y giran con un clic suave. Entra en el bolsillo.',
+    precio: 5900,
+    categoria: 'Fidgets',
+    etiqueta: '',
+    colores: [
+      { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
+      { nombre: 'Negro y blanco', usa: ['negro', 'blanco'] },
+      { nombre: 'Celeste y blanco', usa: ['celeste', 'blanco'] },
+      { nombre: 'Gris oscuro y gris claro', usa: ['gris-oscuro', 'gris-claro'] },
+      { nombre: 'Amarillo y negro', usa: ['amarillo', 'negro'] }
+    ],
+    detalles: ['Material: PLA', 'Tamaño de bolsillo', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
+    estado: 'disponible',
+    visible: true,
+    dibujo: 'twisty-fidget',
+    credito: '3D Printy (CC BY 4.0)',
+    fuente: '"Mix and Match Twisty Fidget" de 3D Printy, CC BY 4.0 (permite vender nombrando al autor)'
   },
   {
     id: 'serpiente',
@@ -134,10 +212,92 @@ window.PRODUCTOS = [
       { nombre: 'Rosa', usa: ['rosa'] },
       { nombre: 'Arcoíris', usa: ['arcoiris'] }
     ],
-    detalles: ['Material: PLA', 'Unos 30 cm de largo', 'En la foto: arcoíris y rosa', 'Una sola pieza, articulada', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
+    detalles: ['Material: PLA', 'Unos 30 cm de largo', 'Una sola pieza, articulada', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
     estado: 'disponible',
     visible: true,
-    imagenes: ['img/serpiente.jpg']
+    dibujo: 'serpiente'
+  },
+  {
+    id: 'fidget-hexagonal',
+    nombre: 'Llavero hexágono antiestrés',
+    descripcion: 'Capas hexagonales que se empujan y giran. Va colgado en las llaves o la mochila.',
+    precio: 2900,
+    categoria: 'Fidgets',
+    etiqueta: '',
+    colores: [
+      { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
+      { nombre: 'Negro y blanco', usa: ['negro', 'blanco'] },
+      { nombre: 'Celeste y blanco', usa: ['celeste', 'blanco'] },
+      { nombre: 'Gris oscuro', usa: ['gris-oscuro'] },
+      { nombre: 'Marrón claro', usa: ['marron-claro'] },
+      { nombre: 'Naranja y negro', usa: ['naranja', 'negro'] }
+    ],
+    detalles: ['Material: PLA', 'Incluye argolla', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
+    estado: 'disponible',
+    visible: true,
+    dibujo: 'fidget-hexagonal',
+    fuente: 'makerworld.com/models/1066167 (el autor permite vender impresiones)'
+  },
+
+  // ---------- Personalizados ----------
+  {
+    id: 'llavero-nombre',
+    nombre: 'Llavero con tu nombre',
+    descripcion: 'Con el nombre o la palabra que quieras. Ideal para regalar.',
+    precio: 3900,
+    categoria: 'Personalizados',
+    etiqueta: 'Personalizable',
+    colores: [
+      { nombre: 'Blanco con letras negras', usa: ['blanco', 'negro'] },
+      { nombre: 'Negro con letras blancas', usa: ['negro', 'blanco'] },
+      { nombre: 'Rojo con letras blancas', usa: ['rojo', 'blanco'] },
+      { nombre: 'Celeste con letras blancas', usa: ['celeste', 'blanco'] },
+      { nombre: 'Gris oscuro con letras blancas', usa: ['gris-oscuro', 'blanco'] }
+    ],
+    detalles: ['Material: PLA', 'Hasta 12 letras', 'Escribí el nombre en la nota del pedido', 'Incluye argolla'],
+    estado: 'disponible',
+    visible: true,
+    dibujo: 'llavero-nombre'
+  },
+  {
+    id: 'senalador-nombre',
+    nombre: 'Señalador con nombre',
+    descripcion: 'Señalador para libros con el nombre que quieras. Un regalo chico que se usa todos los días.',
+    precio: 2900,
+    categoria: 'Personalizados',
+    etiqueta: 'Personalizable',
+    colores: [
+      { nombre: 'Negro con letras blancas', usa: ['negro', 'blanco'] },
+      { nombre: 'Blanco con letras negras', usa: ['blanco', 'negro'] },
+      { nombre: 'Rojo con letras blancas', usa: ['rojo', 'blanco'] },
+      { nombre: 'Celeste con letras blancas', usa: ['celeste', 'blanco'] },
+      { nombre: 'Marrón claro con letras blancas', usa: ['marron-claro', 'blanco'] }
+    ],
+    detalles: ['Material: PLA', 'Unos 15 cm de largo', 'Hasta 10 letras', 'Escribí el nombre en la nota del pedido'],
+    estado: 'disponible',
+    visible: true,
+    dibujo: 'senalador-nombre'
+  },
+
+  // ---------- Escritorio ----------
+  {
+    id: 'cartel-nombre',
+    nombre: 'Cartel con nombre para escritorio',
+    descripcion: 'Un bloque con tu nombre, el de tu equipo o tu canal para el escritorio o el setup.',
+    precio: 6500,
+    categoria: 'Escritorio',
+    etiqueta: 'Personalizable',
+    colores: [
+      { nombre: 'Negro con letras blancas', usa: ['negro', 'blanco'] },
+      { nombre: 'Blanco con letras negras', usa: ['blanco', 'negro'] },
+      { nombre: 'Gris oscuro con letras blancas', usa: ['gris-oscuro', 'blanco'] },
+      { nombre: 'Rojo con letras blancas', usa: ['rojo', 'blanco'] },
+      { nombre: 'Celeste con letras blancas', usa: ['celeste', 'blanco'] }
+    ],
+    detalles: ['Material: PLA', 'Unos 15 cm de largo', 'Hasta 10 letras', 'Escribí el texto en la nota del pedido'],
+    estado: 'disponible',
+    visible: true,
+    dibujo: 'cartel-nombre'
   },
   {
     // Revisar la licencia antes de mostrarlo.

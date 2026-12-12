@@ -16,6 +16,7 @@ Tienda web para vender piezas impresas en 3D: catálogo con categorías, detalle
 - Botón de arrepentimiento con formulario (Res. 424/2020), términos y condiciones y política de privacidad.
 - Datos estructurados (schema.org), sitemap y página 404.
 - Paleta de filamentos con stock: los colores que faltan se ven tachados y no se pueden elegir.
+- Ilustraciones propias de cada producto (`js/ilustraciones.js`) que se pintan con el color elegido, hasta tener fotos reales.
 - Galería con zoom, visor a pantalla completa y deslizar en el celular.
 - Opiniones de clientes (`js/resenas.js`); la sección aparece cuando hay al menos una.
 
@@ -44,6 +45,7 @@ css/estilos.css
 js/config.js      datos de la tienda
 js/productos.js   catálogo y filamentos
 js/resenas.js     opiniones de clientes
+js/ilustraciones.js  dibujos de los productos
 js/carrito.js     lógica del carrito (probada)
 js/app.js         dibuja la página
 js/pagina.js      formulario de arrepentimiento
