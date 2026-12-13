@@ -7,7 +7,7 @@ window.TIENDA = {
   // Mail de contacto (opcional, vacío para no mostrarlo).
   mail: '',
   // Usuario de Instagram sin @. Vacío: el ícono aparece como "próximamente".
-  instagram: '',
+  instagram: 'pixelin3d',
 
   // Promociones reales (se aplican solas en el carrito).
   promos: {

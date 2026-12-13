@@ -171,7 +171,9 @@ window.renderizar = async function (cfg) {
   escena.add(grupo);
   if (ambiente) { escena.remove(ambiente); ambiente = null; }
   piso.visible = !cfg.ambiente;
-  escena.background = new THREE.Color(cfg.ambiente ? 0xd9d2c7 : FONDO);
+  escena.background = new THREE.Color(cfg.ambiente ? 0xd9d2c7 : (cfg.fondo || FONDO));
+  piso.material.opacity = cfg.fondo ? 0.24 : 0.16;
+  renderer.toneMappingExposure = cfg.exposicion || 0.92;
   escena.environment = cfg.ambiente ? A.entornoAmbiente() : entornoEstudio;
 
   // Apoyar en el piso y centrar.

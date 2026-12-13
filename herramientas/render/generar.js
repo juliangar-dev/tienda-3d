@@ -95,6 +95,10 @@ const CONFIG = {
   }
 };
 
+function luz(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+}
 function pintura(color, conf) {
   // Cada filamento sabe su tono y su acabado (mate, silk, dual o translúcido).
   const f = color.usa.map(id => FIL[id]);
@@ -123,7 +127,12 @@ function pintura(color, conf) {
     for (const color of (process.env.PRIMERO ? prod.colores.filter(c => c.nombre === (prod.colorPortada || prod.colores[0].nombre)) : prod.colores)) {
       for (const [vista, v] of Object.entries(conf.vistas)) {
         if (process.env.VISTA && vista !== process.env.VISTA) continue;
-        const cfg = Object.assign({ modelo: conf.modelo, copias: conf.copias, piezas: pintura(color, conf) }, v);
+        const piezas = pintura(color, conf);
+        const claro = luz(piezas[0].color) > 0.7;
+        if (process.env.CLAROS && (!claro || v.ambiente)) continue;
+        // Los productos claros (blanco, transparente, gris claro) van sobre un gris más oscuro para que se distinga la forma.
+        const fondo = (claro && !v.ambiente) ? { fondo: '#c2bdb5', exposicion: 0.8 } : {};
+        const cfg = Object.assign({ modelo: conf.modelo, copias: conf.copias, piezas }, v, fondo);
         const url = await p.evaluate(c => window.renderizar(c), cfg);
         const archivo = path.join(TIENDA, 'img', 'productos', prod.id, slug(color.nombre) + '-' + vista + '.jpg');
         fs.writeFileSync(archivo, Buffer.from(url.split(',')[1], 'base64'));

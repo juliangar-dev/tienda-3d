@@ -35,7 +35,7 @@
     return img;
   }
   // Subir este número cuando se regeneran las imágenes, para que el navegador no muestre las viejas.
-  var VERSION_IMAGENES = 2;
+  var VERSION_IMAGENES = 3;
 
   // Imágenes: la ilustración pintada con el color elegido y, si hay, las fotos reales.
   function tonosDe(p, nombreColor) {
