@@ -196,14 +196,29 @@
   }
 
   var FIL = window.FILAMENTOS || {};
-  function colores(p) { return C.coloresDe(p, FIL); }
-  function primerColor(p) { var c = colores(p).find(function (x) { return x.disponible; }); return c ? c.nombre : p.colores[0].nombre; }
+  // El color de portada (el lógico para el objeto, ej. un árbol verde) va primero aunque no haya stock.
+  function colores(p) {
+    var lista = C.coloresDe(p, FIL);
+    if (!p.colorPortada) return lista;
+    var k = lista.findIndex(function (c) { return c.nombre === p.colorPortada; });
+    return k > 0 ? [lista[k]].concat(lista.slice(0, k), lista.slice(k + 1)) : lista;
+  }
+  function primerColor(p) {
+    if (p.colorPortada) return p.colorPortada;
+    var c = colores(p).find(function (x) { return x.disponible; });
+    return c ? c.nombre : p.colores[0].nombre;
+  }
+  function colorDisponible(p, nombre) {
+    var c = colores(p).find(function (x) { return x.nombre === nombre; });
+    return !!(c && c.disponible);
+  }
+  function textoColor(p, nombre) { return colorDisponible(p, nombre) ? nombre : nombre + ' (sin stock)'; }
   function conStock(p) { return C.hayStock(p, FIL); }
 
   // tope: cuántas muestras mostrar (en la tarjeta se resumen con "+N").
   function selectorColores(p, elegido, tope, alCambiar) {
     var cont = el('div', 'colores');
-    var nombre = el('span', 'color-nombre', elegido.color);
+    var nombre = el('span', 'color-nombre', textoColor(p, elegido.color));
     var lista = colores(p);
     var visibles = tope ? lista.slice(0, tope) : lista;
     visibles.forEach(function (c) {
@@ -212,11 +227,10 @@
       m.style.background = c.muestra;
       m.title = c.disponible ? c.nombre : c.nombre + ' (sin stock)';
       m.setAttribute('aria-label', m.title);
-      if (!c.disponible) { m.disabled = true; m.setAttribute('aria-disabled', 'true'); }
       m.addEventListener('click', function () {
-        if (!c.disponible) return;
         elegido.color = c.nombre;
-        nombre.textContent = c.nombre;
+        nombre.textContent = textoColor(p, c.nombre);
+        if (elegido.refrescar) elegido.refrescar();
         cont.querySelectorAll('.muestra').forEach(function (x) { x.classList.remove('elegida'); });
         m.classList.add('elegida');
         if (alCambiar) alCambiar(c.nombre);
@@ -244,8 +258,14 @@
 
   function botonAgregar(p, elegido) {
     var boton = el('button', 'boton boton-agregar', 'Agregar al carrito');
-    if (!conStock(p)) { boton.disabled = true; boton.textContent = 'Sin stock'; }
+    elegido.refrescar = function () {
+      var hay = colorDisponible(p, elegido.color);
+      boton.disabled = !hay;
+      boton.textContent = hay ? 'Agregar al carrito' : 'Sin stock en este color';
+    };
+    elegido.refrescar();
     boton.addEventListener('click', function () {
+      if (!colorDisponible(p, elegido.color)) return;
       carrito = C.agregar(carrito, p.id, elegido.color, 1);
       guardar();
       dibujarCarrito();

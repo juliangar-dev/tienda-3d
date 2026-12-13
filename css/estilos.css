@@ -656,7 +656,8 @@ body.sin-scroll { overflow: hidden; }
 
 /* ---------- Colores sin stock ---------- */
 .muestra { position: relative; overflow: hidden; }
-.muestra.agotada { cursor: not-allowed; opacity: 0.55; }
+.muestra.agotada { cursor: pointer; opacity: 0.6; }
+.muestra.agotada.elegida { opacity: 1; }
 .muestra.agotada::after {
   content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px;
   background: #555; transform: translateX(-50%) rotate(45deg); box-shadow: 0 0 0 1px #fff;

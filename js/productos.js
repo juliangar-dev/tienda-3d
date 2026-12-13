@@ -3,6 +3,7 @@
 // visible: false oculta el producto sin borrarlo.
 // etiqueta: texto corto sobre la imagen (ej. 'Nuevo', 'Navidad'). Vacío: sin etiqueta.
 // credito: solo si la licencia del diseño pide nombrar al autor (aparece en el detalle).
+// colorPortada: el color lógico del objeto (ej. árbol verde). Se muestra primero aunque no haya stock.
 // colores: { nombre, usa: [ids de FILAMENTOS] }. Si falta un filamento, el color aparece tachado.
 // dibujo: ilustración de js/ilustraciones.js, se pinta con el color elegido.
 // fotos: fotos reales (4:3, ej. 1000 x 750). Cuando hay fotos, se muestran después del dibujo;
@@ -41,6 +42,7 @@ window.PRODUCTOS = [
     precio: 7900,
     categoria: 'Navidad',
     etiqueta: 'Nuevo',
+    colorPortada: 'Verde',
     colores: [
       { nombre: 'Rojo', usa: ['rojo'] },
       { nombre: 'Blanco', usa: ['blanco'] },
@@ -68,6 +70,7 @@ window.PRODUCTOS = [
     precio: 16900,
     categoria: 'Navidad',
     etiqueta: 'Navidad',
+    colorPortada: 'Verde',
     colores: [
       { nombre: 'Negro', usa: ['negro'] },
       { nombre: 'Blanco', usa: ['blanco'] },
@@ -95,7 +98,9 @@ window.PRODUCTOS = [
     precio: 14900,
     categoria: 'Navidad',
     etiqueta: 'Navidad',
+    colorPortada: 'Blanco',
     colores: [
+      { nombre: 'Blanco', usa: ['blanco'] },
       { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
       { nombre: 'Negro y blanco', usa: ['negro', 'blanco'] },
       { nombre: 'Celeste y blanco', usa: ['celeste', 'blanco'] },
@@ -118,6 +123,7 @@ window.PRODUCTOS = [
     precio: 6900,
     categoria: 'Navidad',
     etiqueta: 'Navidad',
+    colorPortada: 'Negro',
     colores: [
       { nombre: 'Negro', usa: ['negro'] },
       { nombre: 'Blanco', usa: ['blanco'] },
@@ -141,6 +147,7 @@ window.PRODUCTOS = [
     precio: 3500,
     categoria: 'Navidad',
     etiqueta: 'Navidad',
+    colorPortada: 'Rojo y blanco',
     colores: [
       { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
       { nombre: 'Celeste y blanco', usa: ['celeste', 'blanco'] },
@@ -164,6 +171,7 @@ window.PRODUCTOS = [
     precio: 9900,
     categoria: 'Fidgets',
     etiqueta: '',
+    colorPortada: 'Dorado',
     colores: [
       { nombre: 'Rojo y negro brillante', usa: ['rojo-negro-silk'] },
       { nombre: 'Rojo', usa: ['rojo'] },
@@ -188,6 +196,7 @@ window.PRODUCTOS = [
     precio: 6900,
     categoria: 'Fidgets',
     etiqueta: 'Nuevo',
+    colorPortada: 'Rojo y blanco',
     colores: [
       { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
       { nombre: 'Negro y blanco', usa: ['negro', 'blanco'] },
@@ -215,6 +224,7 @@ window.PRODUCTOS = [
     precio: 4500,
     categoria: 'Fidgets',
     etiqueta: '',
+    colorPortada: 'Verde',
     colores: [
       { nombre: 'Negro', usa: ['negro'] },
       { nombre: 'Blanco', usa: ['blanco'] },
@@ -224,6 +234,7 @@ window.PRODUCTOS = [
       { nombre: 'Gris oscuro', usa: ['gris-oscuro'] },
       { nombre: 'Marrón', usa: ['marron'] },
       { nombre: 'Rojo y negro brillante', usa: ['rojo-negro-silk'] },
+      { nombre: 'Verde', usa: ['verde'] },
       { nombre: 'Rosa', usa: ['rosa'] },
       { nombre: 'Arcoíris', usa: ['arcoiris'] }
     ],
@@ -241,6 +252,7 @@ window.PRODUCTOS = [
     precio: 2900,
     categoria: 'Fidgets',
     etiqueta: '',
+    colorPortada: 'Rojo y blanco',
     colores: [
       { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
       { nombre: 'Negro y blanco', usa: ['negro', 'blanco'] },
