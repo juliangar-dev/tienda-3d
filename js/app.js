@@ -364,8 +364,6 @@
     var bloqueColor = el('div', 'bloque-color');
     bloqueColor.appendChild(el('span', 'rotulo', 'Color'));
     bloqueColor.appendChild(selectorColores(p, elegido, 0, cambiarColor));
-    var ley = leyendaStock(p);
-    if (ley) bloqueColor.appendChild(ley);
     info.appendChild(bloqueColor);
     info.appendChild(botonAgregar(p, elegido));
     var compartir = el('button', 'boton boton-compartir', 'Copiar link del producto');

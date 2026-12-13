@@ -57,7 +57,7 @@ window.PRODUCTOS = [
     estado: 'disponible',
     visible: true,
     dibujo: 'arbol-nordico',
-    render: ['34', 'frente', 'arriba'],
+    render: ['34', 'ambiente', 'frente', 'arriba'],
     credito: 'LangHjornArt (CC BY-SA 4.0)',
     fuente: 'makerworld.com/models/1950737, LangHjornArt, CC BY-SA 4.0 (permite vender nombrando al autor)'
   },
@@ -84,14 +84,14 @@ window.PRODUCTOS = [
     estado: 'disponible',
     visible: true,
     dibujo: 'set-arboles',
-    render: ['34', 'frente'],
+    render: ['34', 'ambiente', 'frente'],
     credito: 'LangHjornArt (CC BY-SA 4.0)',
     fuente: 'makerworld.com/models/1950737, LangHjornArt, CC BY-SA 4.0 (permite vender nombrando al autor)'
   },
   {
     id: 'posavasos',
-    nombre: 'Posavasos copo de nieve x6',
-    descripcion: 'Set de 6 posavasos con copos en relieve, para la mesa de las fiestas.',
+    nombre: 'Posavasos copos de nieve x6 con soporte',
+    descripcion: 'Seis posavasos, cada uno con un copo distinto, que se guardan parados en su soporte. Para la mesa de las fiestas.',
     precio: 14900,
     categoria: 'Navidad',
     etiqueta: 'Navidad',
@@ -103,15 +103,18 @@ window.PRODUCTOS = [
       { nombre: 'Transparente', usa: ['transparente'] },
       { nombre: 'Verde y blanco', usa: ['verde', 'blanco'] }
     ],
-    detalles: ['Material: PLA (el transparente es PETG)', 'Incluye 6 posavasos', 'Unos 10 cm de diámetro cada uno'],
+    detalles: ['Material: PLA (el transparente es PETG)', 'Incluye 6 posavasos y el soporte', 'Unos 10 cm cada uno', 'En dos colores, se alternan de a uno'],
     estado: 'disponible',
     visible: true,
-    dibujo: 'posavasos'
+    dibujo: 'posavasos',
+    credito: 'mimibot',
+    render: ['34', 'ambiente', 'plano'],
+    fuente: 'Schneeflocken-Untersetzer-Set de mimibot en MakerWorld. Licencia: Standard Digital File License (no permite vender sin autorización del autor)'
   },
   {
     id: 'marco-puerta',
-    nombre: 'Adorno navideño para puerta',
-    descripcion: 'Trineo, renos, árboles y estrellas que se calzan en el marco de la puerta.',
+    nombre: 'Adorno de puerta: Papá Noel en trineo',
+    descripcion: 'Papá Noel en su trineo con los renos, y los regalos cayendo por el costado. Se apoya en la esquina del marco de la puerta, sin pegar ni clavar.',
     precio: 6900,
     categoria: 'Navidad',
     etiqueta: 'Navidad',
@@ -123,15 +126,18 @@ window.PRODUCTOS = [
       { nombre: 'Marrón', usa: ['marron'] },
       { nombre: 'Dorado', usa: ['dorado'] }
     ],
-    detalles: ['Material: PLA', 'Se calza en la esquina del marco, sin tornillos', 'Para marcos de puerta estándar'],
+    detalles: ['Material: PLA', 'Unos 24 x 20 cm', 'Se apoya en la esquina superior del marco', 'Para marcos de puerta estándar'],
     estado: 'disponible',
     visible: true,
-    dibujo: 'marco-puerta'
+    dibujo: 'marco-puerta',
+    credito: 'Skotty1986',
+    render: ['frente', 'ambiente'],
+    fuente: 'Türrahmen Deko Weihnachtsmann de Skotty1986 en MakerWorld. Licencia: Standard Digital File License (no permite vender sin autorización del autor)'
   },
   {
     id: 'baston',
     nombre: 'Bastones de caramelo x2',
-    descripcion: 'Dos bastones rayados para el árbol, los regalos o la mesa navideña.',
+    descripcion: 'Dos bastones rayados que se arman encastrando una cinta roja y una blanca. Para el árbol, los regalos o la mesa navideña.',
     precio: 3500,
     categoria: 'Navidad',
     etiqueta: 'Navidad',
@@ -142,17 +148,19 @@ window.PRODUCTOS = [
       { nombre: 'Gris oscuro y blanco', usa: ['gris-oscuro', 'blanco'] },
       { nombre: 'Verde y blanco', usa: ['verde', 'blanco'] }
     ],
-    detalles: ['Material: PLA', 'Unos 15 cm de alto cada uno', 'Se venden de a dos'],
+    detalles: ['Material: PLA', 'Unos 9 cm de alto cada uno', 'Se venden de a dos'],
     estado: 'disponible',
     visible: true,
-    dibujo: 'baston'
+    dibujo: 'baston',
+    render: ['34', 'ambiente', 'frente'],
+    fuente: 'Christmas Candy Cane de sammy en MakerWorld, CC0 (dominio público)'
   },
 
   // ---------- Fidgets ----------
   {
     id: 'estrella',
-    nombre: 'Estrella antiestrés',
-    descripcion: 'Capas que se estiran y giran alrededor de un eje central.',
+    nombre: 'Estrella giratoria antiestrés',
+    descripcion: 'Una estrella de puntas que gira sobre su eje y se expande en la mano. Hace un ruidito que engancha.',
     precio: 9900,
     categoria: 'Fidgets',
     etiqueta: '',
@@ -165,11 +173,13 @@ window.PRODUCTOS = [
       { nombre: 'Celeste', usa: ['celeste'] },
       { nombre: 'Dorado', usa: ['dorado'] }
     ],
-    detalles: ['Material: PLA', 'Medida: 17 cm de diámetro', 'El rojo y negro brillante es un filamento silk de dos colores: cambia según de qué lado lo mires', 'Una sola pieza, sin armado', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
+    detalles: ['Material: PLA', 'Unos 9 cm de ancho y 8 cm de alto', 'Una sola pieza, sale lista para usar', 'El rojo y negro brillante es un filamento silk de dos colores: cambia según de qué lado lo mires', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
     estado: 'disponible',
     visible: true,
     dibujo: 'estrella',
-    credito: 'BeninManc'
+    credito: 'Big-D-SyneS (CC BY-SA 4.0)',
+    render: ['34', 'ambiente', 'arriba'],
+    fuente: 'makerworld.com/models/1665158, Big-D-SyneS, CC BY-SA 4.0 (permite vender nombrando al autor)'
   },
   {
     id: 'fidget-espiral',
@@ -194,7 +204,7 @@ window.PRODUCTOS = [
     estado: 'disponible',
     visible: true,
     dibujo: 'fidget-espiral',
-    render: ['34', 'arriba', 'piezas'],
+    render: ['34', 'ambiente', 'arriba', 'piezas'],
     credito: 'Nerdherderz (CC BY-ND 4.0)',
     fuente: 'makerworld.com/models/3072298, Nerdherderz, CC BY-ND 4.0 (permite vender nombrando al autor, sin modificar el diseño)'
   },
@@ -217,10 +227,12 @@ window.PRODUCTOS = [
       { nombre: 'Rosa', usa: ['rosa'] },
       { nombre: 'Arcoíris', usa: ['arcoiris'] }
     ],
-    detalles: ['Material: PLA', 'Unos 30 cm de largo', 'Una sola pieza, articulada', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
+    detalles: ['Material: PLA', 'Unos 19 x 17 cm enroscada', 'Una sola pieza, articulada', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
     estado: 'disponible',
     visible: true,
-    dibujo: 'serpiente'
+    dibujo: 'serpiente',
+    render: ['34', 'ambiente', 'arriba'],
+    fuente: 'makerworld.com/models/2524565, Austin’s Lab, CC0 (dominio público)'
   },
   {
     id: 'fidget-hexagonal',
@@ -243,7 +255,7 @@ window.PRODUCTOS = [
     estado: 'disponible',
     visible: true,
     dibujo: 'fidget-hexagonal',
-    render: ['34', 'arriba'],
+    render: ['34', 'ambiente', 'arriba'],
     credito: 'LangHjornArt (CC BY-SA 4.0)',
     fuente: 'makerworld.com/models/1066167, LangHjornArt, CC BY-SA 4.0 (permite vender nombrando al autor)'
   },
@@ -266,7 +278,7 @@ window.PRODUCTOS = [
     ],
     detalles: ['Material: PLA', 'Hasta 12 letras', 'Escribí el nombre en la nota del pedido', 'Incluye argolla'],
     estado: 'disponible',
-    visible: true,
+    visible: false,
     dibujo: 'llavero-nombre'
   },
   {
@@ -286,7 +298,7 @@ window.PRODUCTOS = [
     ],
     detalles: ['Material: PLA', 'Unos 15 cm de largo', 'Hasta 10 letras', 'Escribí el nombre en la nota del pedido'],
     estado: 'disponible',
-    visible: true,
+    visible: false,
     dibujo: 'senalador-nombre'
   },
 
@@ -308,7 +320,7 @@ window.PRODUCTOS = [
     ],
     detalles: ['Material: PLA', 'Unos 15 cm de largo', 'Hasta 10 letras', 'Escribí el texto en la nota del pedido'],
     estado: 'disponible',
-    visible: true,
+    visible: false,
     dibujo: 'cartel-nombre'
   },
   {

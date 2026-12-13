@@ -47,6 +47,124 @@ piso.rotation.x = -Math.PI / 2;
 piso.receiveShadow = true;
 escena.add(piso);
 
+// ---------- Ambientes reales ----------
+function texturaMadera(base, veta) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+  const g = c.getContext('2d');
+  g.fillStyle = base; g.fillRect(0, 0, 1024, 1024);
+  let semilla = 7; const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 520; i++) {
+    const y = azar() * 1024, alto = 0.6 + azar() * 2.4, onda = azar() * 30;
+    g.strokeStyle = veta; g.globalAlpha = 0.05 + azar() * 0.13; g.lineWidth = alto;
+    g.beginPath();
+    for (let x = 0; x <= 1024; x += 16) g.lineTo(x, y + Math.sin(x / 140 + onda) * 6 + Math.sin(x / 37 + i) * 1.2);
+    g.stroke();
+  }
+  // tablas
+  g.globalAlpha = 0.22; g.strokeStyle = '#3b2716'; g.lineWidth = 2;
+  for (let y = 0; y <= 1024; y += 256) { g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke(); }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+  return t;
+}
+function texturaPared() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#ebe5dc'; g.fillRect(0, 0, 512, 512);
+  const img = g.getImageData(0, 0, 512, 512);
+  for (let i = 0; i < img.data.length; i += 4) { const n = (Math.random() - 0.5) * 7; img.data[i] += n; img.data[i + 1] += n; img.data[i + 2] += n; }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 6);
+  return t;
+}
+const MAT = {};
+function mats() {
+  if (MAT.madera) return MAT;
+  MAT.madera = new THREE.MeshStandardMaterial({ map: texturaMadera('#b58456', '#5a3a1f'), roughness: 0.55 });
+  MAT.madera.map.repeat.set(1.4, 0.7);
+  MAT.pared = new THREE.MeshStandardMaterial({ map: texturaPared(), roughness: 0.95 });
+  MAT.marco = new THREE.MeshStandardMaterial({ color: 0xf4f2ee, roughness: 0.45 });
+  MAT.ceramica = new THREE.MeshPhysicalMaterial({ color: 0xf1ede6, roughness: 0.25, clearcoat: 0.8 });
+  MAT.cafe = new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.15 });
+  MAT.libro1 = new THREE.MeshStandardMaterial({ color: 0x2f4a3f, roughness: 0.8 });
+  MAT.libro2 = new THREE.MeshStandardMaterial({ color: 0xc9b79c, roughness: 0.8 });
+  MAT.libro3 = new THREE.MeshStandardMaterial({ color: 0x7b2f2a, roughness: 0.8 });
+  MAT.hojas = new THREE.MeshStandardMaterial({ color: 0xf7f5ef, roughness: 0.9 });
+  MAT.cuaderno = new THREE.MeshStandardMaterial({ color: 0x2c2c2c, roughness: 0.7 });
+  MAT.lapiz = new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.5 });
+  MAT.maceta = new THREE.MeshStandardMaterial({ color: 0xd8cfc2, roughness: 0.85 });
+  MAT.planta = new THREE.MeshStandardMaterial({ color: 0x4f6b3d, roughness: 0.7, side: THREE.DoubleSide });
+  return MAT;
+}
+function sombras(o) { o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; }
+const PROPS = {
+  taza() {
+    const M = mats(), g = new THREE.Group();
+    const perfil = [[0, 0], [38, 0], [41, 4], [41, 95], [38, 95], [38, 6], [0, 6]].map(p => new THREE.Vector2(p[0], p[1]));
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(perfil, 64), M.ceramica));
+    const asa = new THREE.Mesh(new THREE.TorusGeometry(22, 5.5, 16, 40, Math.PI * 1.2), M.ceramica);
+    asa.position.set(44, 50, 0); asa.rotation.z = -Math.PI * 0.6; g.add(asa);
+    const cafe = new THREE.Mesh(new THREE.CircleGeometry(38, 48), M.cafe); cafe.rotation.x = -Math.PI / 2; cafe.position.y = 82; g.add(cafe);
+    return sombras(g);
+  },
+  libros() {
+    const M = mats(), g = new THREE.Group();
+    [[230, 32, 160, M.libro1, 0], [215, 26, 150, M.libro2, 0.06], [205, 22, 140, M.libro3, -0.04]].reduce((y, [w, h, d, m, giro]) => {
+      const tapa = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+      tapa.position.y = y + h / 2; tapa.rotation.y = giro; g.add(tapa);
+      const hojas = new THREE.Mesh(new THREE.BoxGeometry(w - 6, h - 5, d - 3), M.hojas);
+      hojas.position.set(0, y + h / 2, 2); hojas.rotation.y = giro; g.add(hojas);
+      return y + h;
+    }, 0);
+    return sombras(g);
+  },
+  cuaderno() {
+    const M = mats(), g = new THREE.Group();
+    const c = new THREE.Mesh(new THREE.BoxGeometry(148, 9, 210), M.cuaderno); c.position.y = 4.5; g.add(c);
+    const lapiz = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 150, 6), M.lapiz);
+    lapiz.rotation.z = Math.PI / 2; lapiz.rotation.y = 0.35; lapiz.position.set(10, 13, 40); g.add(lapiz);
+    return sombras(g);
+  },
+  planta() {
+    const M = mats(), g = new THREE.Group();
+    const maceta = new THREE.Mesh(new THREE.CylinderGeometry(55, 42, 110, 48), M.maceta); maceta.position.y = 55; g.add(maceta);
+    for (let i = 0; i < 14; i++) {
+      const hoja = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 8), M.planta);
+      hoja.scale.set(16, 70 + (i % 4) * 18, 5);
+      const a = i / 14 * Math.PI * 2;
+      hoja.position.set(Math.cos(a) * 18, 150 + (i % 3) * 18, Math.sin(a) * 18);
+      hoja.rotation.set(Math.sin(a) * 0.5, a, Math.cos(a) * 0.5);
+      g.add(hoja);
+    }
+    return sombras(g);
+  }
+};
+let ambiente = null;
+function armarAmbiente(tipo, props) {
+  const M = mats(), g = new THREE.Group();
+  if (tipo === 'puerta') {
+    const pared = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), M.pared); pared.position.set(0, 0, -25); g.add(pared);
+    // Marco de puerta: lateral derecho y dintel; la esquina queda en (0, 0).
+    const dintel = new THREE.Mesh(new THREE.BoxGeometry(1400, 70, 22), M.marco); dintel.position.set(-700 + 70, -35, -14); g.add(dintel);
+    const lateral = new THREE.Mesh(new THREE.BoxGeometry(70, 1400, 22), M.marco); lateral.position.set(35, -700, -14); g.add(lateral);
+    const hueco = new THREE.Mesh(new THREE.PlaneGeometry(1300, 1300), new THREE.MeshStandardMaterial({ color: 0xd9d2c7, roughness: 0.9 }));
+    hueco.position.set(-650, -720, -24); g.add(hueco);
+  } else {
+    const ancho = 1600, fondo = tipo === 'estante' ? 260 : 700;
+    const tabla = new THREE.Mesh(new THREE.BoxGeometry(ancho, 32, fondo), M.madera);
+    tabla.position.set(0, -16, -fondo / 2 + 140); g.add(tabla);
+    const pared = new THREE.Mesh(new THREE.PlaneGeometry(5000, 3000), M.pared);
+    pared.position.set(0, 600, -fondo + 140 - (tipo === 'estante' ? 2 : 260)); g.add(pared);
+  }
+  for (const pr of props || []) {
+    const o = PROPS[pr.tipo]();
+    o.position.set(pr.x || 0, pr.y || 0, pr.z || 0); o.rotation.y = pr.giro || 0;
+    g.add(o);
+  }
+  sombras(g);
+  return g;
+}
+
 const geometrias = {};
 async function cargar(modelo) {
   if (geometrias[modelo]) return geometrias[modelo];
@@ -117,7 +235,9 @@ window.renderizar = async function (cfg) {
   const copias = cfg.copias || [{ escala: 1, x: 0, z: 0, giro: 0 }];
   for (const cp of copias) {
     const sub = new THREE.Group();
+    const mallas = [];
     datos.piezas.forEach((p, i) => {
+      if (cfg.solo && !cfg.solo.includes(i)) return;
       const c = (cfg.piezas && cfg.piezas[i]) || cfg.piezas?.[0] || {};
       const malla = new THREE.Mesh(p.geo, material(c));
       malla.castShadow = true; malla.receiveShadow = true;
@@ -127,20 +247,58 @@ window.renderizar = async function (cfg) {
         malla.position.set(-(cb.min.x + cb.max.x) / 2, -cb.min.y, -(cb.min.z + cb.max.z) / 2);
       }
       sub.add(malla);
+      mallas[i] = malla;
     });
+    if (cfg.colocar) {
+      // Encastra piezas en una de referencia (ej. posavasos parados en las ranuras del soporte).
+      const ref = mallas[cfg.colocar.ref];
+      const rb = new THREE.Box3().setFromObject(ref);
+      for (const c of cfg.colocar.piezas) {
+        const m = mallas[c.pieza]; if (!m) continue;
+        m.rotation.x = THREE.MathUtils.degToRad(c.rotX || 0);
+        m.updateMatrixWorld(true);
+        const b = new THREE.Box3().setFromObject(m);
+        m.position.x += (rb.min.x + rb.max.x) / 2 - (b.min.x + b.max.x) / 2;
+        m.position.z += (rb.max.z - c.y) - (b.min.z + b.max.z) / 2;
+        m.position.y += rb.min.y + (c.base || 0) - b.min.y;
+      }
+    }
+    if (cfg.grilla) {
+      // Ordena las piezas visibles en filas y columnas, centradas en su celda.
+      const visibles = mallas.filter(Boolean);
+      visibles.forEach((m, k) => {
+        const b = new THREE.Box3().setFromObject(m);
+        const col = k % cfg.grilla.columnas, fila = Math.floor(k / cfg.grilla.columnas);
+        m.position.x += col * cfg.grilla.paso - (b.min.x + b.max.x) / 2;
+        m.position.z += fila * cfg.grilla.paso - (b.min.z + b.max.z) / 2;
+      });
+    }
+    if (cfg.parado) sub.rotation.x = Math.PI / 2;
     sub.scale.setScalar(cp.escala);
     sub.rotation.y = cp.giro || 0;
+    if (cfg.parado) { sub.rotation.order = 'YXZ'; }
     sub.position.set(cp.x || 0, 0, cp.z || 0);
     grupo.add(sub);
   }
   if (cfg.giroModelo) grupo.rotation.y = cfg.giroModelo;
+  if (cfg.invertir) grupo.rotation.z = Math.PI; // piezas planas paradas que vienen dadas vuelta
   escena.add(grupo);
+  if (ambiente) { escena.remove(ambiente); ambiente = null; }
+  piso.visible = !cfg.ambiente;
+  escena.background = new THREE.Color(cfg.ambiente ? 0xd9d2c7 : FONDO);
 
   // Apoyar en el piso y centrar.
   let caja = new THREE.Box3().setFromObject(grupo);
   const centro = caja.getCenter(new THREE.Vector3());
   grupo.position.x -= centro.x; grupo.position.z -= centro.z; grupo.position.y -= caja.min.y;
+  if (cfg.ambiente) {
+    // El producto se ubica en el ambiente; la cámara encuadra producto + contexto.
+    if (cfg.posicion) { grupo.position.x += cfg.posicion[0]; grupo.position.y += cfg.posicion[1]; grupo.position.z += cfg.posicion[2]; }
+    ambiente = armarAmbiente(cfg.ambiente, cfg.props);
+    escena.add(ambiente);
+  }
   caja = new THREE.Box3().setFromObject(grupo);
+  if (cfg.encuadre) caja.union(new THREE.Box3(new THREE.Vector3(...cfg.encuadre[0]), new THREE.Vector3(...cfg.encuadre[1])));
   const esfera = caja.getBoundingSphere(new THREE.Sphere());
 
   // Cámara según la vista: se aleja o acerca hasta que el producto ocupa el mismo margen.
@@ -155,6 +313,7 @@ window.renderizar = async function (cfg) {
     camara.position.set(objetivo.x + dist * Math.cos(el) * Math.sin(az), objetivo.y + dist * Math.sin(el), objetivo.z + dist * Math.cos(el) * Math.cos(az));
     camara.lookAt(objetivo);
     camara.near = dist / 50; camara.far = dist * 20; camara.updateProjectionMatrix();
+    camara.updateMatrixWorld(true); // sin esto, project() usa la posición del render anterior
     let ext = 0, minY = 1, maxY = -1;
     for (const e of esquinas) {
       const v = e.clone().project(camara);
@@ -179,6 +338,10 @@ window.renderizar = async function (cfg) {
   cam.left = -r * 2; cam.right = r * 2; cam.top = r * 2; cam.bottom = -r * 2; cam.near = r * 0.5; cam.far = r * 12;
   cam.updateProjectionMatrix();
   relleno.position.set(objetivo.x + r * 3, r * 1.5, objetivo.z + r * 1);
+  sol.color.set(cfg.ambiente ? 0xffe9cf : 0xfff6ea);
+  sol.intensity = cfg.ambiente ? 2.6 : 2.2;
+  escena.environmentIntensity = cfg.ambiente ? 0.45 : 0.55;
+  if (cfg.ambiente === 'puerta') { sol.position.set(objetivo.x - r * 2, r * 2.5, objetivo.z + r * 3); }
 
   renderer.render(escena, camara);
   return renderer.domElement.toDataURL('image/jpeg', 0.9);
