@@ -34,6 +34,9 @@
     img.src = src; img.alt = alt; img.loading = 'lazy';
     return img;
   }
+  // Subir este número cuando se regeneran las imágenes, para que el navegador no muestre las viejas.
+  var VERSION_IMAGENES = 2;
+
   // Imágenes: la ilustración pintada con el color elegido y, si hay, las fotos reales.
   function tonosDe(p, nombreColor) {
     var FILS = window.FILAMENTOS || {};
@@ -47,7 +50,7 @@
     var fotos = (p.fotos || p.imagenes || []).slice();
     if (p.render && p.render.length) {
       var base = 'img/productos/' + p.id + '/' + slug(nombreColor || primerColor(p)) + '-';
-      var renders = p.render.map(function (v) { return base + v + '.jpg'; });
+      var renders = p.render.map(function (v) { return base + v + '.jpg?v=' + VERSION_IMAGENES; });
       return p.fotoPrincipal && fotos.length ? fotos.concat(renders) : renders.concat(fotos);
     }
     var dibujo = p.dibujo && window.Ilustraciones ? window.Ilustraciones.url(p.dibujo, tonosDe(p, nombreColor || primerColor(p))) : null;

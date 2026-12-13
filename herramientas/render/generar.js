@@ -13,14 +13,16 @@ const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').repla
 
 // Cómo se pinta y se mira cada producto.
 const RANURAS = [13.8, 24.8, 35.8, 46.8, 57.8, 66.8];
-const MESA = (props, encuadre, extra) => Object.assign({ ambiente: 'mesa', props, encuadre, elevacion: 14, azimut: 18, llenar: 0.62 }, extra || {});
-const ESTANTE = (props, encuadre, extra) => Object.assign({ ambiente: 'estante', props, encuadre, elevacion: 9, azimut: 12, llenar: 0.66 }, extra || {});
+// Fotos en ambiente: cámara cerca, producto en foco y el resto desenfocado, como una foto real.
+const MESA = (props, extra) => Object.assign({ ambiente: 'mesa', props, elevacion: 11, azimut: 24, llenar: 0.42 }, extra || {});
+const ESCRITORIO = (props, extra) => Object.assign({ ambiente: 'escritorio', props, elevacion: 12, azimut: 24, llenar: 0.38 }, extra || {});
+const ESTANTE = (props, extra) => Object.assign({ ambiente: 'estante', props, elevacion: 6, azimut: 18, llenar: 0.5 }, extra || {});
 const CONFIG = {
   'arbol-nordico': {
     modelo: 'arbol-nordico', modo: 'una',
     vistas: {
       '34': { elevacion: 20, azimut: 30, llenar: 0.84 },
-      ambiente: ESTANTE([{ tipo: 'libros', x: 205, z: -30, giro: 0.08 }, { tipo: 'planta', x: -215, z: -50 }], [[-200, 0, -60], [250, 230, 60]]),
+      ambiente: ESTANTE([{ tipo: 'librosParados', x: 110, z: -70 }, { tipo: 'planta', x: -200, z: -50 }]),
       frente: { elevacion: 6, azimut: 0, llenar: 0.84 },
       arriba: { elevacion: 58, azimut: 15, llenar: 0.98 }
     }
@@ -30,7 +32,7 @@ const CONFIG = {
     copias: [{ escala: 0.72, x: -150, z: 20 }, { escala: 1, x: 0, z: -20 }, { escala: 0.86, x: 150, z: 10 }],
     vistas: {
       '34': { elevacion: 16, azimut: 20, llenar: 0.86 },
-      ambiente: ESTANTE([{ tipo: 'libros', x: 380, z: -30, giro: -0.06 }], [[-240, 0, -60], [330, 200, 60]], { llenar: 0.72 }),
+      ambiente: ESTANTE([{ tipo: 'librosParados', x: 260, z: -70 }, { tipo: 'planta', x: -330, z: -50 }], { llenar: 0.6 }),
       frente: { elevacion: 5, azimut: 0, llenar: 0.88 }
     }
   },
@@ -38,7 +40,7 @@ const CONFIG = {
     modelo: 'fidget-espiral', modo: 'piezas',
     vistas: {
       '34': { elevacion: 18, azimut: 30, armar: true, llenar: 0.84 },
-      ambiente: MESA([{ tipo: 'cuaderno', x: 125, z: -40, giro: -0.25 }, { tipo: 'taza', x: -110, z: -80 }], [[-100, 0, -80], [110, 90, 45]], { armar: true, llenar: 0.66 }),
+      ambiente: ESCRITORIO([{ tipo: 'laptop', x: 120, z: -280, giro: -0.15 }, { tipo: 'taza', x: -150, z: -80 }, { tipo: 'cuaderno', x: 190, z: 40, giro: -0.3 }], { armar: true }),
       arriba: { elevacion: 62, azimut: 30, armar: true, llenar: 0.98 },
       piezas: { elevacion: 20, azimut: 0, llenar: 0.84 }
     }
@@ -47,7 +49,7 @@ const CONFIG = {
     modelo: 'fidget-hexagonal', modo: 'altura', corte: 6,
     vistas: {
       '34': { elevacion: 48, azimut: 30, giroModelo: 0.5, llenar: 0.8 },
-      ambiente: MESA([{ tipo: 'cuaderno', x: 150, z: -110, giro: -0.15 }, { tipo: 'taza', x: -120, z: -120 }], [[-90, 0, -90], [110, 30, 45]], { giroModelo: 0.5, elevacion: 26, azimut: 22, llenar: 0.68 }),
+      ambiente: MESA([{ tipo: 'llaves', x: 55, z: 15, giro: 0.6 }, { tipo: 'taza', x: -130, z: -150 }], { giroModelo: 0.5, elevacion: 22, llenar: 0.42 }),
       arriba: { elevacion: 88, azimut: 0, llenar: 0.78 }
     }
   },
@@ -55,7 +57,7 @@ const CONFIG = {
     modelo: 'estrella', modo: 'una',
     vistas: {
       '34': { elevacion: 22, azimut: 25, llenar: 0.84 },
-      ambiente: MESA([{ tipo: 'cuaderno', x: 140, z: -50, giro: -0.2 }, { tipo: 'taza', x: -125, z: -90 }], [[-120, 0, -90], [130, 95, 50]], { llenar: 0.66 }),
+      ambiente: ESCRITORIO([{ tipo: 'laptop', x: 150, z: -300, giro: -0.2 }, { tipo: 'taza', x: -170, z: -90 }, { tipo: 'cuaderno', x: 200, z: 30, giro: -0.3 }]),
       arriba: { elevacion: 70, azimut: 10, llenar: 0.9 }
     }
   },
@@ -63,7 +65,7 @@ const CONFIG = {
     modelo: 'serpiente', modo: 'una',
     vistas: {
       '34': { elevacion: 42, azimut: 20, llenar: 0.84 },
-      ambiente: MESA([{ tipo: 'taza', x: 165, z: -100 }], [[-100, 0, -95], [150, 60, 90]], { elevacion: 28, llenar: 0.68 }),
+      ambiente: ESCRITORIO([{ tipo: 'cuaderno', x: 210, z: -40, giro: -0.25 }, { tipo: 'taza', x: -170, z: -150 }], { elevacion: 24, llenar: 0.5 }),
       arriba: { elevacion: 86, azimut: 0, llenar: 0.86 }
     }
   },
@@ -72,7 +74,7 @@ const CONFIG = {
     copias: [{ escala: 1, x: -15, z: 0, giro: 0 }, { escala: 1, x: 15, z: 0, giro: Math.PI }],
     vistas: {
       '34': { armar: true, parado: true, elevacion: 12, azimut: 22, llenar: 0.84 },
-      ambiente: MESA([{ tipo: 'taza', x: -125, z: -60 }], [[-120, 0, -70], [75, 40, 55]], { armar: true, elevacion: 34, llenar: 0.68 }),
+      ambiente: MESA([{ tipo: 'regalo', x: -190, z: -260, giro: 0.4 }, { tipo: 'taza', x: 140, z: -150 }], { armar: true, elevacion: 20, llenar: 0.5 }),
       frente: { armar: true, parado: true, elevacion: 4, azimut: 0, llenar: 0.84 }
     }
   },
@@ -80,7 +82,7 @@ const CONFIG = {
     modelo: 'posavasos', modo: 'alternar',
     vistas: {
       '34': { colocar: { ref: 6, piezas: RANURAS.map((y, i) => ({ pieza: i, rotX: 90, y, base: 3 })) }, elevacion: 22, azimut: 35, llenar: 0.84 },
-      ambiente: MESA([{ tipo: 'taza', x: -150, z: -40 }], [[-160, 0, -90], [120, 120, 60]], { colocar: { ref: 6, piezas: RANURAS.map((y, i) => ({ pieza: i, rotX: 90, y, base: 3 })) }, azimut: 25 }),
+      ambiente: MESA([{ tipo: 'taza', x: -120, z: -90 }, { tipo: 'plato', x: 150, z: -40 }], { colocar: { ref: 6, piezas: RANURAS.map((y, i) => ({ pieza: i, rotX: 90, y, base: 3 })) } }),
       plano: { solo: [0, 1, 2, 3, 4, 5], grilla: { columnas: 3, paso: 112 }, elevacion: 86, azimut: 0, llenar: 0.9 }
     }
   },
@@ -88,7 +90,7 @@ const CONFIG = {
     modelo: 'marco-puerta', modo: 'una',
     vistas: {
       frente: { parado: true, invertir: true, elevacion: 4, azimut: 0, llenar: 0.86 },
-      ambiente: { parado: true, invertir: true, ambiente: 'puerta', posicion: [-20, -77, -14], elevacion: -4, azimut: 10, llenar: 0.74, encuadre: [[-320, -260, -20], [170, 140, 10]] }
+      ambiente: { parado: true, invertir: true, ambiente: 'puerta', posicion: [-20, -77, 9], elevacion: -8, azimut: 22, llenar: 0.84, encuadre: [[-330, -330, -100], [170, 160, 20]] }
     }
   }
 };
@@ -118,8 +120,9 @@ function pintura(color, conf) {
     if (!conf || (solo.length && !solo.includes(prod.id))) continue;
     const dir = TIENDA + '/img/productos/' + prod.id;
     fs.mkdirSync(dir, { recursive: true });
-    for (const color of (process.env.PRIMERO ? prod.colores.slice(0, 1) : prod.colores)) {
+    for (const color of (process.env.PRIMERO ? prod.colores.filter(c => c.nombre === (prod.colorPortada || prod.colores[0].nombre)) : prod.colores)) {
       for (const [vista, v] of Object.entries(conf.vistas)) {
+        if (process.env.VISTA && vista !== process.env.VISTA) continue;
         const cfg = Object.assign({ modelo: conf.modelo, copias: conf.copias, piezas: pintura(color, conf) }, v);
         const url = await p.evaluate(c => window.renderizar(c), cfg);
         const archivo = path.join(TIENDA, 'img', 'productos', prod.id, slug(color.nombre) + '-' + vista + '.jpg');
