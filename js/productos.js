@@ -213,6 +213,8 @@ window.PRODUCTOS = [
     estado: 'disponible',
     visible: true,
     dibujo: 'set-arboles',
+    fotos: ['img/productos/set-arboles/escena-1.jpg', 'img/productos/set-arboles/escena-2.jpg'],
+    fotoPrincipal: true,
     render: ['34', 'ambiente', 'frente'],
     credito: 'LangHjornArt (CC BY-SA 4.0)',
     fuente: 'makerworld.com/models/1950737, LangHjornArt, CC BY-SA 4.0 (permite vender nombrando al autor)'
