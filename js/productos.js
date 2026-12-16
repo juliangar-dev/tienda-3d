@@ -124,6 +124,8 @@ window.PRODUCTOS = [
     detalles: ['Material: PLA', 'Unos 9,5 cm de diámetro y 12 cm de alto', '10 niveles de laberinto encastrados', 'En el centro entra un billete enrollado o algo chico', 'Es una pieza grande: lleva unos días de impresión'],
     estado: 'disponible',
     visible: true,
+    fotos: ['img/productos/laberinto-regalo/escena-1.jpg', 'img/productos/laberinto-regalo/escena-2.jpg'],
+    fotoPrincipal: true,
     render: ['34', 'abierto', 'piezas'],
     fuente: 'MakerWorld, archivo Ultimatelabyrinth-10.3mf (laberinto de 10 niveles). Licencia del autor: revisar en la página antes de vender'
   },
