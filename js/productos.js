@@ -267,6 +267,8 @@ window.PRODUCTOS = [
     visible: true,
     dibujo: 'marco-puerta',
     credito: 'Skotty1986',
+    fotos: ['img/productos/marco-puerta/escena-1.jpg', 'img/productos/marco-puerta/escena-2.jpg'],
+    fotoPrincipal: true,
     render: ['frente', 'ambiente'],
     fuente: 'Türrahmen Deko Weihnachtsmann de Skotty1986 en MakerWorld. Licencia: Standard Digital File License (no permite vender sin autorización del autor)'
   },
