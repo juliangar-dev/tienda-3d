@@ -183,6 +183,8 @@ window.PRODUCTOS = [
     estado: 'disponible',
     visible: true,
     dibujo: 'arbol-nordico',
+    fotos: ['img/productos/arbol-nordico/escena-1.jpg', 'img/productos/arbol-nordico/escena-2.jpg'],
+    fotoPrincipal: true,
     render: ['34', 'ambiente', 'frente', 'arriba'],
     credito: 'LangHjornArt (CC BY-SA 4.0)',
     fuente: 'makerworld.com/models/1950737, LangHjornArt, CC BY-SA 4.0 (permite vender nombrando al autor)'
