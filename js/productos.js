@@ -241,6 +241,8 @@ window.PRODUCTOS = [
     visible: true,
     dibujo: 'posavasos',
     credito: 'mimibot',
+    fotos: ['img/productos/posavasos/escena-1.jpg', 'img/productos/posavasos/escena-2.jpg'],
+    fotoPrincipal: true,
     render: ['34', 'ambiente', 'plano'],
     fuente: 'Schneeflocken-Untersetzer-Set de mimibot en MakerWorld. Licencia: Standard Digital File License (no permite vender sin autorización del autor)'
   },
