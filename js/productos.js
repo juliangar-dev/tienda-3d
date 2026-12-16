@@ -318,6 +318,8 @@ window.PRODUCTOS = [
     visible: true,
     dibujo: 'estrella',
     credito: 'Big-D-SyneS (CC BY-SA 4.0)',
+    fotos: ['img/productos/estrella/escena-1.jpg', 'img/productos/estrella/escena-2.jpg'],
+    fotoPrincipal: true,
     render: ['34', 'ambiente', 'arriba'],
     fuente: 'makerworld.com/models/1665158, Big-D-SyneS, CC BY-SA 4.0 (permite vender nombrando al autor)'
   },
