@@ -124,6 +124,7 @@
     if (t.descuentoCupon > 0) {
       lineas.push('Cupón ' + t.cupon.codigo + ' (' + t.cupon.porcentaje + '%): -' + formatoPrecio(t.descuentoCupon));
     }
+    if (envioAConfirmar(datos, tienda, t)) lineas.push('Envío: a confirmar');
     lineas.push('Total: ' + formatoPrecio(t.total));
     if (datos) {
       lineas.push('');
@@ -136,13 +137,15 @@
     return lineas.join('\n');
   }
 
-  // Nombre y apellido: al menos dos palabras, para reconocer a quien escribe.
-  function nombreCompleto(nombre) {
-    return String(nombre || '').trim().split(/\s+/).filter(function (w) { return /\p{L}/u.test(w); }).length >= 2;
+  function pedidoCompleto(datos) {
+    return !!(datos && datos.nombre && datos.nombre.trim() && datos.entrega && datos.pago);
   }
 
-  function pedidoCompleto(datos) {
-    return !!(datos && nombreCompleto(datos.nombre) && datos.entrega && datos.pago);
+  // Envío con costo a confirmar: eligió un envío (no retiro) y no le toca gratis.
+  function envioAConfirmar(datos, tienda, t) {
+    if (!datos || !datos.entrega || (t && t.envioGratis)) return false;
+    var op = ((tienda && tienda.entregas) || []).find(function (e) { return e.nombre === datos.entrega; });
+    return !!(op && op.id !== 'retiro');
   }
 
   // Lee un mensaje de pedido y lo compara con los precios reales.
@@ -292,7 +295,7 @@
     cupon: cupon,
     mensajePedido: mensajePedido,
     pedidoCompleto: pedidoCompleto,
-    nombreCompleto: nombreCompleto,
+    envioAConfirmar: envioAConfirmar,
     verificarMensaje: verificarMensaje,
     linkWhatsApp: linkWhatsApp,
     ordenar: ordenar,

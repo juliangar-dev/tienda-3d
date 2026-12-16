@@ -476,6 +476,8 @@ section[id], main[id] { scroll-margin-top: 80px; }
 .resumen { display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 0.5rem; }
 .resumen p { display: flex; justify-content: space-between; margin: 0; font-size: 0.95rem; }
 .resumen .descuento { color: var(--verde); font-weight: 600; }
+.resumen .envio-pendiente span:last-child { color: var(--gris); }
+.resumen .nota-envio { margin: 0.2rem 0 0; font-size: 0.82rem; color: var(--gris); line-height: 1.4; }
 .resumen .total { align-items: baseline; margin-top: 0.25rem; font-size: 1rem; }
 .resumen .total strong { font-family: var(--titulo); font-weight: 800; font-size: 1.6rem; }
 .falta { margin: 0 0 0.75rem; font-size: 0.85rem; color: var(--gris); min-height: 1.2em; }

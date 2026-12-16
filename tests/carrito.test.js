@@ -67,8 +67,7 @@ test('el mensaje suma nombre, entrega y pago', () => {
 });
 
 test('el pedido necesita nombre, entrega y pago', () => {
-  assert.strictEqual(C.pedidoCompleto({ nombre: 'Ana Gómez', entrega: 'Retiro', pago: 'Transferencia' }), true);
-  assert.strictEqual(C.pedidoCompleto({ nombre: 'Ana', entrega: 'Retiro', pago: 'Transferencia' }), false, 'falta el apellido');
+  assert.strictEqual(C.pedidoCompleto({ nombre: 'Ana', entrega: 'Retiro', pago: 'Transferencia' }), true);
   assert.strictEqual(C.pedidoCompleto({ nombre: '  ', entrega: 'Retiro', pago: 'Transferencia' }), false);
   assert.strictEqual(C.pedidoCompleto({ nombre: 'Ana Gómez', entrega: '', pago: 'Transferencia' }), false);
 });
@@ -209,10 +208,16 @@ test('cupón: el mensaje lo muestra y la verificación lo acepta', () => {
   assert.ok(!C.verificarMensaje(trucho, productos, tienda).ok);
 });
 
-test('nombre y apellido: al menos dos palabras con letras', () => {
-  assert.strictEqual(C.nombreCompleto('Juan Pérez'), true);
-  assert.strictEqual(C.nombreCompleto('  María   de la Paz '), true);
-  assert.strictEqual(C.nombreCompleto('Juan'), false);
-  assert.strictEqual(C.nombreCompleto('Juan 22'), false);
-  assert.strictEqual(C.nombreCompleto(''), false);
+test('envío con costo a confirmar: se aclara en el mensaje, salvo retiro o envío gratis', () => {
+  const t = { nombre: 'Tienda 3D', entregas: [{ id: 'retiro', nombre: 'Retiro' }, { id: 'envio-caba', nombre: 'Envío en CABA' }],
+    promos: { envioGratis: { desde: 25000, entrega: 'Envío en CABA' } } };
+  const poco = [{ id: 'a', color: 'Rojo', cantidad: 1 }];
+  const mucho = [{ id: 'a', color: 'Rojo', cantidad: 3 }];
+  const m1 = C.mensajePedido(poco, productos, t, { nombre: 'Ana', entrega: 'Envío en CABA', pago: 'Transferencia' });
+  assert.match(m1, /Envío: a confirmar/);
+  const m2 = C.mensajePedido(mucho, productos, t, { nombre: 'Ana', entrega: 'Envío en CABA', pago: 'Transferencia' });
+  assert.doesNotMatch(m2, /a confirmar/);
+  const m3 = C.mensajePedido(poco, productos, t, { nombre: 'Ana', entrega: 'Retiro', pago: 'Transferencia' });
+  assert.doesNotMatch(m3, /a confirmar/);
+  assert.strictEqual(C.verificarMensaje(m1, productos, t).ok, true, 'el verificador acepta la línea nueva');
 });

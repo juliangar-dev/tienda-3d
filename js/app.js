@@ -695,8 +695,13 @@
     if (t.descuento > 0) resumen.appendChild(fila('descuento', 'Descuento por transferencia', '−' + C.formatoPrecio(t.descuento)));
     if (t.descuentoCupon > 0) resumen.appendChild(fila('descuento', 'Código ' + t.cupon.codigo, '−' + C.formatoPrecio(t.descuentoCupon)));
 
+    var aConfirmar = C.envioAConfirmar(datos, tienda, t);
+    var entrega = tienda.entregas.find(function (e) { return e.nombre === datos.entrega; });
     if (t.envioGratis) resumen.appendChild(fila('descuento', 'Envío', 'Gratis'));
-    resumen.appendChild(fila('total', 'Total', el('strong', '', C.formatoPrecio(t.total))));
+    else if (aConfirmar) resumen.appendChild(fila('envio-pendiente', 'Envío', 'A confirmar'));
+    else if (entrega && entrega.id === 'retiro') resumen.appendChild(fila('', 'Retiro', 'Sin costo'));
+    resumen.appendChild(fila('total', aConfirmar ? 'Total sin envío' : 'Total', el('strong', '', C.formatoPrecio(t.total))));
+    if (aConfirmar) resumen.appendChild(el('p', 'nota-envio', 'El costo del envío depende de la zona. Te lo pasamos por WhatsApp antes de confirmar el pedido.'));
 
     // Barra de envío gratis
     var barra = $('progreso-envio');
@@ -712,7 +717,7 @@
     // Botón de envío
     var enviar = $('enviar-pedido'), falta = $('falta');
     if (carrito.length === 0) falta.textContent = '';
-    else if (!C.nombreCompleto(datos.nombre)) falta.textContent = 'Completá tu nombre y apellido para enviar el pedido.';
+    else if (!datos.nombre || !datos.nombre.trim()) falta.textContent = 'Completá tu nombre para enviar el pedido.';
     else if (!datos.entrega) falta.textContent = 'Elegí cómo lo recibís.';
     else if (!datos.pago) falta.textContent = 'Elegí cómo pagás.';
     else falta.textContent = 'Se abre WhatsApp con el pedido listo para enviar.';
