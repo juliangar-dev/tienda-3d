@@ -55,6 +55,8 @@ window.PRODUCTOS = [
     detalles: ['Material: PLA', 'Unos 38 cm de largo; la estrella mide 17 cm', 'Se arma en segundos: el palo se enrosca a la estrella', 'La tarjeta queda guardada adentro y se saca cuando quieras', 'Funciona con tarjetas con pago sin contacto (el símbolo de ondas). La tarjeta no está incluida'],
     estado: 'disponible',
     visible: true,
+    fotos: ['img/productos/varita-tarjeta/escena-1.jpg', 'img/productos/varita-tarjeta/escena-2.jpg'],
+    fotoPrincipal: true,
     render: ['34', 'ambiente', 'piezas'],
     fuente: 'makerworld.com/models/2282000 (Magic credit card wand V2). MakerWorld Exclusive License: no permite vender sin autorización del autor'
   },
