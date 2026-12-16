@@ -17,7 +17,8 @@
 
   function buscar(id) { return productos.find(function (p) { return p.id === id; }); }
   var carrito = leer('carrito', []).filter(function (i) { return buscar(i.id); });
-  var datos = leer('datos-pedido', { nombre: '', entrega: '', pago: '', nota: '' });
+  var datos = leer('datos-pedido', { nombre: '', entrega: '', pago: '', cupon: '' });
+  delete datos.nota;
   var filtro = 'Todos';
   var orden = 'destacados';
   var texto = '';
@@ -562,11 +563,24 @@
   }
 
   /* ---------- Formulario del pedido ---------- */
+  function pagoPermitido(op, entrega) { return !op.soloCon || op.soloCon === entrega; }
+
+  function actualizarPagos() {
+    // Efectivo solo si retira: si cambia la entrega, se desactiva y se avisa por qué.
+    tienda.pagos.forEach(function (op) {
+      var input = $('opciones-pago').querySelector('input[value="' + op.nombre + '"]');
+      if (!input) return;
+      var ok = pagoPermitido(op, datos.entrega);
+      input.disabled = !ok;
+      input.closest('.opcion').classList.toggle('deshabilitada', !ok);
+      if (!ok && input.checked) { input.checked = false; datos.pago = ''; escribir('datos-pedido', datos); }
+    });
+  }
+
   function armarFormulario() {
     var form = $('datos-pedido');
     form.nombre.value = datos.nombre || '';
-    form.nota.value = datos.nota || '';
-    form.cupon.value = datos.cupon || '';
+    if (!tienda.pagos.some(function (op) { return op.nombre === datos.pago; })) datos.pago = '';
 
     tienda.entregas.forEach(function (op) {
       var label = el('label', 'opcion');
@@ -584,32 +598,86 @@
       $('opciones-entrega').appendChild(label);
     });
 
-    tienda.pagos.forEach(function (nombre) {
+    tienda.pagos.forEach(function (op) {
       var label = el('label', 'opcion');
       var input = el('input');
-      input.type = 'radio'; input.name = 'pago'; input.value = nombre;
-      input.checked = datos.pago === nombre;
+      input.type = 'radio'; input.name = 'pago'; input.value = op.nombre;
+      input.checked = datos.pago === op.nombre;
       label.appendChild(input);
-      var t = el('span', '', nombre);
-      if (nombre === 'Transferencia' && promos.descuentoTransferencia) {
-        t.appendChild(el('span', 'extra', ' −' + promos.descuentoTransferencia + '%'));
+      var t = el('span');
+      t.appendChild(el('strong', '', op.nombre + ' '));
+      if (op.nombre === 'Transferencia' && promos.descuentoTransferencia) {
+        t.appendChild(el('span', 'extra', promos.descuentoTransferencia + '% OFF'));
       }
+      t.appendChild(el('small', '', op.detalle));
       label.appendChild(t);
       $('opciones-pago').appendChild(label);
     });
+    actualizarPagos();
 
-    form.addEventListener('input', function () {
-      datos = {
-        nombre: form.nombre.value,
-        entrega: (form.querySelector('input[name="entrega"]:checked') || {}).value || '',
-        pago: (form.querySelector('input[name="pago"]:checked') || {}).value || '',
-        nota: form.nota.value,
-        cupon: form.cupon.value
-      };
+    form.addEventListener('input', function (e) {
+      if (e.target.id === 'cupon-input') return;   // el código se aplica recién con "Aplicar"
+      datos.nombre = form.nombre.value;
+      datos.entrega = (form.querySelector('input[name="entrega"]:checked') || {}).value || '';
+      datos.pago = (form.querySelector('input[name="pago"]:checked') || {}).value || '';
+      actualizarPagos();
       escribir('datos-pedido', datos);
       dibujarResumen();
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
+    armarCupon();
+  }
+
+  /* ---------- Código de descuento: oculto detrás de un enlace, se aplica con el botón ---------- */
+  function armarCupon() {
+    var abrir = $('cupon-abrir'), caja = $('cupon-form'), input = $('cupon-input'), estado = $('estado-cupon');
+
+    function mostrarEstado(texto, tipo) {
+      estado.textContent = texto;
+      estado.className = 'estado-cupon' + (tipo ? ' ' + tipo : '');
+      input.setAttribute('aria-invalid', tipo === 'error' ? 'true' : 'false');
+    }
+    function aplicar() {
+      var escrito = input.value.trim();
+      if (!escrito) { mostrarEstado('Escribí el código.', 'error'); input.focus(); return; }
+      var cp = C.cupon(escrito, promos);
+      if (!cp) { mostrarEstado('Ese código no es válido. Revisá cómo está escrito.', 'error'); return; }
+      datos.cupon = cp.codigo;
+      escribir('datos-pedido', datos);
+      input.value = ''; mostrarEstado('');
+      dibujarCupon(); dibujarResumen();
+    }
+    abrir.addEventListener('click', function () {
+      var abierto = abrir.getAttribute('aria-expanded') === 'true';
+      abrir.setAttribute('aria-expanded', String(!abierto));
+      caja.hidden = abierto;
+      if (!abierto) input.focus();
+    });
+    $('cupon-aplicar').addEventListener('click', aplicar);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); aplicar(); } });
+    input.addEventListener('input', function () { if (estado.textContent) mostrarEstado(''); });
+    $('cupon-quitar').addEventListener('click', function () {
+      datos.cupon = '';
+      escribir('datos-pedido', datos);
+      dibujarCupon(); dibujarResumen();
+      abrir.focus();
+    });
+    dibujarCupon();
+  }
+
+  function dibujarCupon() {
+    var cp = C.cupon(datos.cupon, promos);
+    if (datos.cupon && !cp) { datos.cupon = ''; escribir('datos-pedido', datos); }
+    $('cupon-aplicado').hidden = !cp;
+    $('cupon-abrir').hidden = !!cp;
+    if (cp) {
+      $('cupon-form').hidden = true;
+      $('cupon-abrir').setAttribute('aria-expanded', 'false');
+      var txt = $('cupon-aplicado-texto'); txt.innerHTML = '';
+      txt.appendChild(document.createTextNode('Código '));
+      txt.appendChild(el('strong', '', cp.codigo));
+      txt.appendChild(document.createTextNode(' aplicado: ' + cp.porcentaje + '% OFF'));
+    }
   }
 
   function fila(clase, izq, der) {
@@ -625,17 +693,8 @@
     resumen.innerHTML = '';
     if (t.descuento > 0 || t.descuentoCupon > 0) resumen.appendChild(fila('', 'Subtotal', C.formatoPrecio(t.subtotal)));
     if (t.descuento > 0) resumen.appendChild(fila('descuento', 'Descuento por transferencia', '−' + C.formatoPrecio(t.descuento)));
-    if (t.descuentoCupon > 0) resumen.appendChild(fila('descuento', 'Cupón ' + t.cupon.codigo, '−' + C.formatoPrecio(t.descuentoCupon)));
+    if (t.descuentoCupon > 0) resumen.appendChild(fila('descuento', 'Código ' + t.cupon.codigo, '−' + C.formatoPrecio(t.descuentoCupon)));
 
-    // Estado del cupón debajo del campo
-    var estado = $('estado-cupon');
-    if (estado) {
-      var escrito = (datos.cupon || '').trim();
-      estado.className = 'estado-cupon';
-      if (!escrito) estado.textContent = '';
-      else if (t.cupon) { estado.textContent = '✓ Cupón aplicado: ' + t.cupon.porcentaje + '% OFF'; estado.classList.add('ok'); }
-      else { estado.textContent = 'Ese código no existe. Revisá cómo está escrito.'; estado.classList.add('error'); }
-    }
     if (t.envioGratis) resumen.appendChild(fila('descuento', 'Envío', 'Gratis'));
     resumen.appendChild(fila('total', 'Total', el('strong', '', C.formatoPrecio(t.total))));
 
@@ -653,7 +712,7 @@
     // Botón de envío
     var enviar = $('enviar-pedido'), falta = $('falta');
     if (carrito.length === 0) falta.textContent = '';
-    else if (!datos.nombre || !datos.nombre.trim()) falta.textContent = 'Completá tu nombre para enviar el pedido.';
+    else if (!C.nombreCompleto(datos.nombre)) falta.textContent = 'Completá tu nombre y apellido para enviar el pedido.';
     else if (!datos.entrega) falta.textContent = 'Elegí cómo lo recibís.';
     else if (!datos.pago) falta.textContent = 'Elegí cómo pagás.';
     else falta.textContent = 'Se abre WhatsApp con el pedido listo para enviar.';
@@ -801,7 +860,7 @@
       li.appendChild(a);
       ul.appendChild(li);
     });
-    tienda.pagos.forEach(function (nombre) { $('pie-pagos').appendChild(el('li', '', nombre)); });
+    tienda.pagos.forEach(function (op) { $('pie-pagos').appendChild(el('li', '', op.nombre)); });
     if (tienda.mail) {
       var m = el('a', 'red');
       m.href = 'mailto:' + tienda.mail;

@@ -444,10 +444,25 @@ section[id], main[id] { scroll-margin-top: 80px; }
 .campo > span, .campo legend { font-weight: 600; font-size: 0.95rem; padding: 0; margin-bottom: 0.45rem; }
 .campo input[type="text"] { padding: 0.75rem 0.9rem; border: 1px solid var(--linea); border-radius: 12px; font: inherit; }
 .campo input[type="text"]:focus { outline: none; border-color: var(--tinta); }
-.campo input[name="cupon"] { text-transform: uppercase; letter-spacing: 0.04em; }
-.estado-cupon { font-size: 0.85rem; min-height: 1.1em; }
-.estado-cupon.ok { color: #1f7a3d; font-weight: 600; }
+.opcion.deshabilitada { opacity: 0.45; cursor: not-allowed; }
+/* Código de descuento: enlace discreto que despliega el campo; se aplica con el botón */
+.cupon { display: flex; flex-direction: column; gap: 0.5rem; }
+.cupon [hidden] { display: none !important; }
+.cupon-abrir { align-self: flex-start; background: none; border: none; padding: 0.15rem 0; font: inherit; font-size: 0.92rem; color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cupon-etiqueta { font-weight: 600; font-size: 0.95rem; }
+.cupon-form { display: flex; flex-direction: column; gap: 0.45rem; }
+.cupon-fila { display: flex; gap: 0.5rem; }
+.cupon-fila input { flex: 1; min-width: 0; padding: 0.7rem 0.9rem; border: 1px solid var(--linea); border-radius: 12px; font: inherit; text-transform: uppercase; letter-spacing: 0.04em; }
+.cupon-fila input:focus { outline: none; border-color: var(--tinta); }
+.cupon-fila input[aria-invalid="true"] { border-color: #b3261e; }
+.cupon-aplicar { padding: 0 1.1rem; border: 1px solid var(--tinta); border-radius: 12px; background: var(--tinta); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.cupon-aplicar:hover { opacity: 0.88; }
+.estado-cupon { font-size: 0.85rem; }
+.estado-cupon:empty { display: none; }
 .estado-cupon.error { color: #b3261e; }
+.cupon-aplicado { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.6rem 0.9rem; border: 1px dashed var(--verde); border-radius: 12px; color: var(--verde); font-size: 0.92rem; }
+.cupon-quitar { background: none; border: none; padding: 0; font: inherit; font-size: 0.88rem; color: var(--gris); text-decoration: underline; cursor: pointer; }
+.cupon-abrir:focus-visible, .cupon-aplicar:focus-visible, .cupon-quitar:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
 .opciones { display: flex; flex-direction: column; gap: 0.5rem; }
 .opciones-fila { flex-direction: row; flex-wrap: wrap; }
 .opcion { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.75rem 0.9rem; border: 1px solid var(--linea); border-radius: 12px; cursor: pointer; }

@@ -108,7 +108,7 @@
     return 'PX-' + h.toString(36).toUpperCase().padStart(6, '0').slice(-6);
   }
 
-  // datos (opcional): { nombre, entrega, pago, nota }
+  // datos (opcional): { nombre, entrega, pago, cupon }
   function mensajePedido(carrito, productos, tienda, datos) {
     var t = totales(carrito, productos, datos, tienda.promos);
     var lineas = ['Hola! Quiero hacer este pedido en ' + tienda.nombre + ':', ''];
@@ -130,15 +130,19 @@
       if (datos.nombre) lineas.push('Nombre: ' + datos.nombre);
       if (datos.entrega) lineas.push('Entrega: ' + datos.entrega + (t.envioGratis ? ' (envío gratis)' : ''));
       if (datos.pago) lineas.push('Pago: ' + datos.pago);
-      if (datos.nota) lineas.push('Nota: ' + datos.nota);
     }
     lineas.push('');
     lineas.push('Código: ' + codigoPedido(carrito, t.total));
     return lineas.join('\n');
   }
 
+  // Nombre y apellido: al menos dos palabras, para reconocer a quien escribe.
+  function nombreCompleto(nombre) {
+    return String(nombre || '').trim().split(/\s+/).filter(function (w) { return /\p{L}/u.test(w); }).length >= 2;
+  }
+
   function pedidoCompleto(datos) {
-    return !!(datos && datos.nombre && datos.nombre.trim() && datos.entrega && datos.pago);
+    return !!(datos && nombreCompleto(datos.nombre) && datos.entrega && datos.pago);
   }
 
   // Lee un mensaje de pedido y lo compara con los precios reales.
@@ -288,6 +292,7 @@
     cupon: cupon,
     mensajePedido: mensajePedido,
     pedidoCompleto: pedidoCompleto,
+    nombreCompleto: nombreCompleto,
     verificarMensaje: verificarMensaje,
     linkWhatsApp: linkWhatsApp,
     ordenar: ordenar,

@@ -31,11 +31,11 @@
   }
   </script>
 
-  <link rel="icon" href="img/favicon.svg?v=22" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.svg?v=23" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=22">
+  <link rel="stylesheet" href="css/estilos.css?v=23">
 </head>
 <body>
   <a class="saltar" href="#productos">Ir a los productos</a>
@@ -253,8 +253,8 @@
       <button type="button" id="vaciar-carrito" class="vaciar" hidden>Vaciar carrito</button>
       <form id="datos-pedido" class="datos" hidden>
         <label class="campo">
-          <span>Tu nombre</span>
-          <input type="text" name="nombre" autocomplete="name" placeholder="Nombre y apellido">
+          <span>Nombre y apellido</span>
+          <input type="text" name="nombre" autocomplete="name" autocapitalize="words">
         </label>
         <fieldset class="campo">
           <legend>¿Cómo lo recibís?</legend>
@@ -262,17 +262,23 @@
         </fieldset>
         <fieldset class="campo">
           <legend>¿Cómo pagás?</legend>
-          <div id="opciones-pago" class="opciones opciones-fila"></div>
+          <div id="opciones-pago" class="opciones"></div>
         </fieldset>
-        <label class="campo">
-          <span>Nota (opcional)</span>
-          <input type="text" name="nota" placeholder="Ej: es para regalo">
-        </label>
-        <label class="campo">
-          <span>Código de descuento (opcional)</span>
-          <input type="text" name="cupon" placeholder="Ej: GRACIAS10" autocomplete="off" autocapitalize="characters" spellcheck="false">
-          <small class="estado-cupon" id="estado-cupon" aria-live="polite"></small>
-        </label>
+        <div class="cupon" id="cupon">
+          <button type="button" class="cupon-abrir" id="cupon-abrir" aria-expanded="false" aria-controls="cupon-form">¿Tenés un código de descuento?</button>
+          <div class="cupon-form" id="cupon-form" hidden>
+            <label for="cupon-input" class="cupon-etiqueta">Código de descuento</label>
+            <div class="cupon-fila">
+              <input type="text" id="cupon-input" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="estado-cupon">
+              <button type="button" class="cupon-aplicar" id="cupon-aplicar">Aplicar</button>
+            </div>
+            <small class="estado-cupon" id="estado-cupon" aria-live="polite"></small>
+          </div>
+          <div class="cupon-aplicado" id="cupon-aplicado" hidden>
+            <span id="cupon-aplicado-texto"></span>
+            <button type="button" class="cupon-quitar" id="cupon-quitar">Quitar</button>
+          </div>
+        </div>
       </form>
     </div>
     <div class="panel-pie">
@@ -294,11 +300,11 @@
     <button id="aviso-ver">Ver carrito</button>
   </div>
 
-  <script src="js/config.js?v=22"></script>
-  <script src="js/productos.js?v=22"></script>
-  <script src="js/resenas.js?v=22"></script>
-  <script src="js/carrito.js?v=22"></script>
-  <script src="js/ilustraciones.js?v=22"></script>
-  <script src="js/app.js?v=22"></script>
+  <script src="js/config.js?v=23"></script>
+  <script src="js/productos.js?v=23"></script>
+  <script src="js/resenas.js?v=23"></script>
+  <script src="js/carrito.js?v=23"></script>
+  <script src="js/ilustraciones.js?v=23"></script>
+  <script src="js/app.js?v=23"></script>
 </body>
 </html>

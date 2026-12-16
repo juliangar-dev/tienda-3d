@@ -67,9 +67,10 @@ test('el mensaje suma nombre, entrega y pago', () => {
 });
 
 test('el pedido necesita nombre, entrega y pago', () => {
-  assert.strictEqual(C.pedidoCompleto({ nombre: 'Ana', entrega: 'Retiro', pago: 'Transferencia' }), true);
+  assert.strictEqual(C.pedidoCompleto({ nombre: 'Ana Gómez', entrega: 'Retiro', pago: 'Transferencia' }), true);
+  assert.strictEqual(C.pedidoCompleto({ nombre: 'Ana', entrega: 'Retiro', pago: 'Transferencia' }), false, 'falta el apellido');
   assert.strictEqual(C.pedidoCompleto({ nombre: '  ', entrega: 'Retiro', pago: 'Transferencia' }), false);
-  assert.strictEqual(C.pedidoCompleto({ nombre: 'Ana', entrega: '', pago: 'Transferencia' }), false);
+  assert.strictEqual(C.pedidoCompleto({ nombre: 'Ana Gómez', entrega: '', pago: 'Transferencia' }), false);
 });
 
 const tiendaPromo = {
@@ -206,4 +207,12 @@ test('cupón: el mensaje lo muestra y la verificación lo acepta', () => {
   assert.ok(v.ok, v.errores.join(' '));
   const trucho = msg.replace('GRACIAS10', 'GRATIS50');
   assert.ok(!C.verificarMensaje(trucho, productos, tienda).ok);
+});
+
+test('nombre y apellido: al menos dos palabras con letras', () => {
+  assert.strictEqual(C.nombreCompleto('Juan Pérez'), true);
+  assert.strictEqual(C.nombreCompleto('  María   de la Paz '), true);
+  assert.strictEqual(C.nombreCompleto('Juan'), false);
+  assert.strictEqual(C.nombreCompleto('Juan 22'), false);
+  assert.strictEqual(C.nombreCompleto(''), false);
 });
