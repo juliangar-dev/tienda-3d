@@ -405,6 +405,8 @@ window.PRODUCTOS = [
     estado: 'disponible',
     visible: true,
     dibujo: 'fidget-hexagonal',
+    fotos: ['img/productos/fidget-hexagonal/escena-1.jpg', 'img/productos/fidget-hexagonal/escena-2.jpg'],
+    fotoPrincipal: true,
     render: ['34', 'ambiente', 'arriba'],
     credito: 'LangHjornArt (CC BY-SA 4.0)',
     fuente: 'makerworld.com/models/1066167, LangHjornArt, CC BY-SA 4.0 (permite vender nombrando al autor)'
