@@ -289,6 +289,8 @@ window.PRODUCTOS = [
     estado: 'disponible',
     visible: true,
     dibujo: 'baston',
+    fotos: ['img/productos/baston/escena-1.jpg', 'img/productos/baston/escena-2.jpg'],
+    fotoPrincipal: true,
     render: ['34', 'ambiente', 'frente'],
     fuente: 'Christmas Candy Cane de sammy en MakerWorld, CC0 (dominio público)'
   },
