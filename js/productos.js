@@ -88,7 +88,7 @@ window.PRODUCTOS = [
     precio: 4900,
     categoria: 'Fidgets',
     etiqueta: 'Nuevo',
-    colorPortada: 'Dorado',
+    colorPortada: 'Rojo y negro brillante',
     colores: [
       { nombre: 'Rojo y negro brillante', usa: ['rojo-negro-silk'] },
       { nombre: 'Negro', usa: ['negro'] },
