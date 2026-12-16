@@ -34,6 +34,120 @@ window.FILAMENTOS = {
 };
 
 window.PRODUCTOS = [
+  // ---------- Nuevos ----------
+  {
+    id: 'varita-tarjeta',
+    nombre: 'Varita mágica para pagar con tarjeta',
+    descripcion: 'Metés tu tarjeta adentro de la estrella, enroscás el palo y pagás acercando la varita al posnet. Funciona con cualquier tarjeta que tenga pago sin contacto.',
+    precio: 14900,
+    categoria: 'Regalos',
+    etiqueta: 'Nuevo',
+    colorPortada: 'Estrella celeste y palo marrón',
+    colores: [
+      { nombre: 'Estrella celeste y palo marrón', usa: ['celeste', 'marron'] },
+      { nombre: 'Estrella roja y palo negro', usa: ['rojo', 'negro'] },
+      { nombre: 'Estrella blanca y palo celeste', usa: ['blanco', 'celeste'] },
+      { nombre: 'Estrella negra y palo gris', usa: ['negro', 'gris-oscuro'] },
+      { nombre: 'Estrella rojo y negro brillante', usa: ['rojo-negro-silk', 'negro'] },
+      { nombre: 'Estrella dorada y palo marrón', usa: ['dorado', 'marron'] },
+      { nombre: 'Estrella rosa y palo blanco', usa: ['rosa', 'blanco'] }
+    ],
+    detalles: ['Material: PLA', 'Unos 38 cm de largo; la estrella mide 17 cm', 'Se arma en segundos: el palo se enrosca a la estrella', 'La tarjeta queda guardada adentro y se saca cuando quieras', 'Funciona con tarjetas con pago sin contacto (el símbolo de ondas). La tarjeta no está incluida'],
+    estado: 'disponible',
+    visible: true,
+    render: ['34', 'ambiente', 'piezas'],
+    fuente: 'makerworld.com/models/2282000 (Magic credit card wand V2). MakerWorld Exclusive License: no permite vender sin autorización del autor'
+  },
+  {
+    id: 'dino-balance',
+    nombre: 'Juego Dino Balance',
+    descripcion: 'Juego de equilibrio para toda la familia: por turnos, cada uno apoya un dinosaurio sobre la base que se hamaca. El que hace caer alguno, se lo queda. Gana el que termina con menos.',
+    precio: 19900,
+    categoria: 'Juegos',
+    etiqueta: 'Nuevo',
+    colorPortada: 'Colores surtidos',
+    colores: [
+      { nombre: 'Colores surtidos', usa: ['negro', 'rojo', 'celeste', 'blanco', 'marron'] },
+      { nombre: 'Base negra y dinos blancos', usa: ['negro', 'blanco', 'blanco', 'blanco', 'blanco'] },
+      { nombre: 'Colores vivos', usa: ['blanco', 'verde', 'amarillo', 'naranja', 'azul'] }
+    ],
+    detalles: ['Material: PLA', 'Incluye la base (12 cm) y 10 dinosaurios de 5 especies, de unos 4 a 5 cm', 'Para 2 o más jugadores, desde 6 años', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
+    estado: 'disponible',
+    visible: true,
+    render: ['34', 'ambiente', 'piezas'],
+    fuente: 'makerworld.com/models/1590791 (Dino Balance Game), Engineer’s Mind. Licencia del autor: revisar en la página antes de vender'
+  },
+  {
+    id: 'huevo-dragon',
+    nombre: 'Huevo de dragón antiestrés',
+    descripcion: 'Un huevo de escamas que se retuerce y se abre en espiral con un giro. Entra en el bolsillo y no hay forma de dejarlo quieto.',
+    precio: 4900,
+    categoria: 'Fidgets',
+    etiqueta: 'Nuevo',
+    colorPortada: 'Rojo y negro brillante',
+    colores: [
+      { nombre: 'Rojo y negro brillante', usa: ['rojo-negro-silk'] },
+      { nombre: 'Negro', usa: ['negro'] },
+      { nombre: 'Blanco', usa: ['blanco'] },
+      { nombre: 'Rojo', usa: ['rojo'] },
+      { nombre: 'Celeste', usa: ['celeste'] },
+      { nombre: 'Gris oscuro', usa: ['gris-oscuro'] },
+      { nombre: 'Dorado', usa: ['dorado'] }
+    ],
+    detalles: ['Material: PLA', 'Unos 3,3 cm de ancho y 3,8 cm de alto', 'Una sola pieza, sale lista para usar', 'El rojo y negro brillante es un filamento silk de dos colores: cambia según de qué lado lo mires', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
+    estado: 'disponible',
+    visible: true,
+    render: ['34', 'ambiente', 'arriba'],
+    fuente: 'makerworld.com/models/2614414 (Twisty Micro Dragon Egg Fidget). Licencia del autor: revisar en la página antes de vender'
+  },
+  {
+    id: 'laberinto-regalo',
+    nombre: 'Caja laberinto para regalar plata',
+    descripcion: 'Diez laberintos, uno adentro del otro. Guardás un billete enrollado o una sorpresa chica en el centro y, para sacarla, hay que resolverlos todos. El regalo es la plata y el desafío.',
+    precio: 59900,
+    categoria: 'Regalos',
+    etiqueta: 'Nuevo',
+    colorPortada: 'Celeste',
+    colores: [
+      { nombre: 'Celeste', usa: ['celeste'] },
+      { nombre: 'Negro', usa: ['negro'] },
+      { nombre: 'Blanco', usa: ['blanco'] },
+      { nombre: 'Rojo', usa: ['rojo'] },
+      { nombre: 'Gris oscuro', usa: ['gris-oscuro'] },
+      { nombre: 'Marrón', usa: ['marron'] },
+      { nombre: 'Dorado', usa: ['dorado'] }
+    ],
+    detalles: ['Material: PLA', 'Unos 9,5 cm de diámetro y 12 cm de alto', '10 niveles de laberinto encastrados', 'En el centro entra un billete enrollado o algo chico', 'Es una pieza grande: lleva unos días de impresión'],
+    estado: 'disponible',
+    visible: true,
+    render: ['34', 'abierto', 'piezas'],
+    fuente: 'MakerWorld, archivo Ultimatelabyrinth-10.3mf (laberinto de 10 niveles). Licencia del autor: revisar en la página antes de vender'
+  },
+  {
+    id: 'rosa-eterna',
+    nombre: 'Rosa eterna',
+    descripcion: 'Una rosa que no se marchita, con todos sus pétalos en capas. Para dejar en una cajita, sumar a un regalo o decorar un rincón.',
+    precio: 4500,
+    categoria: 'Regalos',
+    etiqueta: 'Nuevo',
+    colorPortada: 'Roja',
+    colores: [
+      { nombre: 'Roja', usa: ['rojo'] },
+      { nombre: 'Blanca', usa: ['blanco'] },
+      { nombre: 'Negra', usa: ['negro'] },
+      { nombre: 'Celeste', usa: ['celeste'] },
+      { nombre: 'Rojo y negro brillante', usa: ['rojo-negro-silk'] },
+      { nombre: 'Transparente', usa: ['transparente'] },
+      { nombre: 'Rosa', usa: ['rosa'] },
+      { nombre: 'Dorada', usa: ['dorado'] }
+    ],
+    detalles: ['Material: PLA (la transparente es PETG)', 'Unos 5,6 cm de diámetro', 'Es la flor sola, sin tallo'],
+    estado: 'disponible',
+    visible: true,
+    render: ['34', 'ambiente', 'ramo'],
+    fuente: 'MakerWorld, archivo Rose_profile_modifier.3mf. Licencia del autor: revisar en la página antes de vender'
+  },
+
   // ---------- Navidad ----------
   {
     id: 'arbol-nordico',

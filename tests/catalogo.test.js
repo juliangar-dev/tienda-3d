@@ -6,9 +6,9 @@ const I = require('../js/ilustraciones.js');
 const C = require('../js/carrito.js');
 const visibles = window.PRODUCTOS.filter(p => p.visible !== false);
 
-test('cada producto visible tiene ilustración o foto', () => {
+test('cada producto visible tiene ilustración, render o foto', () => {
   for (const p of visibles) {
-    assert.ok(p.dibujo ? I.svg(p.dibujo, ['#c4202f', '#ffffff']).startsWith('<svg') : (p.fotos || p.imagenes || []).length, p.id);
+    assert.ok(p.render ? p.render.length : p.dibujo ? I.svg(p.dibujo, ['#c4202f', '#ffffff']).startsWith('<svg') : (p.fotos || p.imagenes || []).length, p.id);
   }
 });
 
