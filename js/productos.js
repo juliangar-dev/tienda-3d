@@ -347,6 +347,8 @@ window.PRODUCTOS = [
     estado: 'disponible',
     visible: true,
     dibujo: 'fidget-espiral',
+    fotos: ['img/productos/fidget-espiral/escena-1.jpg', 'img/productos/fidget-espiral/escena-2.jpg'],
+    fotoPrincipal: true,
     render: ['34', 'ambiente', 'arriba', 'piezas'],
     credito: 'Nerdherderz (CC BY-ND 4.0)',
     fuente: 'makerworld.com/models/3072298, Nerdherderz, CC BY-ND 4.0 (permite vender nombrando al autor, sin modificar el diseño)'
