@@ -74,6 +74,8 @@ window.PRODUCTOS = [
     detalles: ['Material: PLA', 'Incluye la base (12 cm) y 10 dinosaurios de 5 especies, de unos 4 a 5 cm', 'Para 2 o más jugadores, desde 6 años', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
     estado: 'disponible',
     visible: true,
+    fotos: ['img/productos/dino-balance/escena-1.jpg', 'img/productos/dino-balance/escena-2.jpg'],
+    fotoPrincipal: true,
     render: ['34', 'ambiente', 'piezas'],
     fuente: 'makerworld.com/models/1590791 (Dino Balance Game), Engineer’s Mind. Licencia del autor: revisar en la página antes de vender'
   },
@@ -84,7 +86,7 @@ window.PRODUCTOS = [
     precio: 4900,
     categoria: 'Fidgets',
     etiqueta: 'Nuevo',
-    colorPortada: 'Rojo y negro brillante',
+    colorPortada: 'Dorado',
     colores: [
       { nombre: 'Rojo y negro brillante', usa: ['rojo-negro-silk'] },
       { nombre: 'Negro', usa: ['negro'] },
@@ -97,6 +99,8 @@ window.PRODUCTOS = [
     detalles: ['Material: PLA', 'Unos 3,3 cm de ancho y 3,8 cm de alto', 'Una sola pieza, sale lista para usar', 'El rojo y negro brillante es un filamento silk de dos colores: cambia según de qué lado lo mires', 'Contiene piezas pequeñas: no apto para menores de 3 años'],
     estado: 'disponible',
     visible: true,
+    fotos: ['img/productos/huevo-dragon/escena-1.jpg', 'img/productos/huevo-dragon/escena-2.jpg'],
+    fotoPrincipal: true,
     render: ['34', 'ambiente', 'arriba'],
     fuente: 'makerworld.com/models/2614414 (Twisty Micro Dragon Egg Fidget). Licencia del autor: revisar en la página antes de vender'
   },
@@ -144,6 +148,8 @@ window.PRODUCTOS = [
     detalles: ['Material: PLA (la transparente es PETG)', 'Unos 5,6 cm de diámetro', 'Es la flor sola, sin tallo'],
     estado: 'disponible',
     visible: true,
+    fotos: ['img/productos/rosa-eterna/escena-1.jpg', 'img/productos/rosa-eterna/escena-2.jpg'],
+    fotoPrincipal: true,
     render: ['34', 'ambiente', 'ramo'],
     fuente: 'MakerWorld, archivo Rose_profile_modifier.3mf. Licencia del autor: revisar en la página antes de vender'
   },

@@ -47,18 +47,19 @@
     return tonos;
   }
   function esDibujo(src) { return src.indexOf('data:image/svg') === 0; }
-  function imagenesDe(p, nombreColor) {
+  // delColor: true cuando el cliente eligió un color, para mostrar ese color primero aunque haya foto de portada.
+  function imagenesDe(p, nombreColor, delColor) {
     var fotos = (p.fotos || p.imagenes || []).slice();
     if (p.render && p.render.length) {
       var base = 'img/productos/' + p.id + '/' + slug(nombreColor || primerColor(p)) + '-';
       var renders = p.render.map(function (v) { return base + v + '.jpg?v=' + VERSION_IMAGENES; });
-      return p.fotoPrincipal && fotos.length ? fotos.concat(renders) : renders.concat(fotos);
+      return p.fotoPrincipal && fotos.length && !delColor ? fotos.concat(renders) : renders.concat(fotos);
     }
     var dibujo = p.dibujo && window.Ilustraciones ? window.Ilustraciones.url(p.dibujo, tonosDe(p, nombreColor || primerColor(p))) : null;
     if (!dibujo) return fotos;
     return p.fotoPrincipal && fotos.length ? fotos.concat(dibujo) : [dibujo].concat(fotos);
   }
-  function principal(p, nombreColor) { return imagenesDe(p, nombreColor)[0]; }
+  function principal(p, nombreColor, delColor) { return imagenesDe(p, nombreColor, delColor)[0]; }
   function marcaIlustracion() { return el('span', 'marca-ilustracion', 'Ilustración'); }
   function slug(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-'); }
 
@@ -307,7 +308,7 @@
     card.appendChild(el('span', 'precio', C.formatoPrecio(p.precio)));
     var pt = precioTransferencia(p);
     if (pt) card.appendChild(pt);
-    card.appendChild(selectorColores(p, elegido, 5, function (color) { img.src = principal(p, color); }));
+    card.appendChild(selectorColores(p, elegido, 5, function (color) { img.src = principal(p, color, true); }));
     card.appendChild(botonAgregar(p, elegido));
     return card;
   }
@@ -372,7 +373,9 @@
       lista = imagenesDe(p, color);
       var minisImg = minis.querySelectorAll('.miniatura img');
       lista.forEach(function (src, k) { if (minisImg[k]) minisImg[k].src = src; });
-      mostrar(actual < lista.length ? actual : 0);
+      // si estaba viendo la foto de portada, salta a la primera imagen del color elegido
+      var nFotos = p.fotoPrincipal && p.render ? (p.fotos || []).length : 0;
+      mostrar(actual < nFotos ? nFotos : (actual < lista.length ? actual : 0));
     }
     deslizar(foto, function (dir) { if (varias) mostrar(actual + dir); });
     info.appendChild(el('h2', '', p.nombre));
@@ -754,7 +757,7 @@
       if (!p) return;
       var li = el('li', 'item');
       var mini = el('div', 'item-img');
-      mini.appendChild(imagen(principal(p, i.color), ''));
+      mini.appendChild(imagen(principal(p, i.color, true), ''));
       li.appendChild(mini);
       var info = el('div', 'item-info');
       info.appendChild(el('strong', '', p.nombre));
