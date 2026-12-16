@@ -378,6 +378,8 @@ window.PRODUCTOS = [
     estado: 'disponible',
     visible: true,
     dibujo: 'serpiente',
+    fotos: ['img/productos/serpiente/escena-1.jpg', 'img/productos/serpiente/escena-2.jpg'],
+    fotoPrincipal: true,
     render: ['34', 'ambiente', 'arriba'],
     fuente: 'makerworld.com/models/2524565, Austin’s Lab, CC0 (dominio público)'
   },
