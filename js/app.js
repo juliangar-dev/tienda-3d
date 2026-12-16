@@ -566,6 +566,7 @@
     var form = $('datos-pedido');
     form.nombre.value = datos.nombre || '';
     form.nota.value = datos.nota || '';
+    form.cupon.value = datos.cupon || '';
 
     tienda.entregas.forEach(function (op) {
       var label = el('label', 'opcion');
@@ -602,7 +603,8 @@
         nombre: form.nombre.value,
         entrega: (form.querySelector('input[name="entrega"]:checked') || {}).value || '',
         pago: (form.querySelector('input[name="pago"]:checked') || {}).value || '',
-        nota: form.nota.value
+        nota: form.nota.value,
+        cupon: form.cupon.value
       };
       escribir('datos-pedido', datos);
       dibujarResumen();
@@ -621,9 +623,18 @@
     var t = C.totales(carrito, productos, datos, promos);
     var resumen = $('resumen');
     resumen.innerHTML = '';
-    if (t.descuento > 0) {
-      resumen.appendChild(fila('', 'Subtotal', C.formatoPrecio(t.subtotal)));
-      resumen.appendChild(fila('descuento', 'Descuento por transferencia', '−' + C.formatoPrecio(t.descuento)));
+    if (t.descuento > 0 || t.descuentoCupon > 0) resumen.appendChild(fila('', 'Subtotal', C.formatoPrecio(t.subtotal)));
+    if (t.descuento > 0) resumen.appendChild(fila('descuento', 'Descuento por transferencia', '−' + C.formatoPrecio(t.descuento)));
+    if (t.descuentoCupon > 0) resumen.appendChild(fila('descuento', 'Cupón ' + t.cupon.codigo, '−' + C.formatoPrecio(t.descuentoCupon)));
+
+    // Estado del cupón debajo del campo
+    var estado = $('estado-cupon');
+    if (estado) {
+      var escrito = (datos.cupon || '').trim();
+      estado.className = 'estado-cupon';
+      if (!escrito) estado.textContent = '';
+      else if (t.cupon) { estado.textContent = '✓ Cupón aplicado: ' + t.cupon.porcentaje + '% OFF'; estado.classList.add('ok'); }
+      else { estado.textContent = 'Ese código no existe. Revisá cómo está escrito.'; estado.classList.add('error'); }
     }
     if (t.envioGratis) resumen.appendChild(fila('descuento', 'Envío', 'Gratis'));
     resumen.appendChild(fila('total', 'Total', el('strong', '', C.formatoPrecio(t.total))));

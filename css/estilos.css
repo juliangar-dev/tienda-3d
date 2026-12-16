@@ -444,6 +444,10 @@ section[id], main[id] { scroll-margin-top: 80px; }
 .campo > span, .campo legend { font-weight: 600; font-size: 0.95rem; padding: 0; margin-bottom: 0.45rem; }
 .campo input[type="text"] { padding: 0.75rem 0.9rem; border: 1px solid var(--linea); border-radius: 12px; font: inherit; }
 .campo input[type="text"]:focus { outline: none; border-color: var(--tinta); }
+.campo input[name="cupon"] { text-transform: uppercase; letter-spacing: 0.04em; }
+.estado-cupon { font-size: 0.85rem; min-height: 1.1em; }
+.estado-cupon.ok { color: #1f7a3d; font-weight: 600; }
+.estado-cupon.error { color: #b3261e; }
 .opciones { display: flex; flex-direction: column; gap: 0.5rem; }
 .opciones-fila { flex-direction: row; flex-wrap: wrap; }
 .opcion { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.75rem 0.9rem; border: 1px solid var(--linea); border-radius: 12px; cursor: pointer; }

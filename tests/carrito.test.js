@@ -170,3 +170,40 @@ test('coloresDe pone primero los disponibles y hayStock mira todos', () => {
   assert.strictEqual(C.hayStock(p, filamentos), true);
   assert.strictEqual(C.hayStock({ colores: [{ nombre: 'Verde', usa: ['verde'] }] }, filamentos), false);
 });
+
+// ---------- Cupones ----------
+test('cupón: reconoce el código sin importar mayúsculas ni espacios', () => {
+  const promos = { cupones: { GRACIAS10: 10 } };
+  assert.deepStrictEqual(C.cupon(' gracias10 ', promos), { codigo: 'GRACIAS10', porcentaje: 10 });
+  assert.strictEqual(C.cupon('NOEXISTE', promos), null);
+  assert.strictEqual(C.cupon('', promos), null);
+  assert.strictEqual(C.cupon('GRACIAS10', {}), null);
+});
+
+test('cupón: descuenta sobre el total y se suma al de transferencia', () => {
+  const productos = [{ id: 'a', nombre: 'A', precio: 10000 }];
+  const carrito = [{ id: 'a', color: 'Negro', cantidad: 1 }];
+  const promos = { descuentoTransferencia: 10, cupones: { GRACIAS10: 10 } };
+  const solo = C.totales(carrito, productos, { pago: 'Mercado Pago', cupon: 'gracias10' }, promos);
+  assert.strictEqual(solo.descuentoCupon, 1000);
+  assert.strictEqual(solo.total, 9000);
+  const ambos = C.totales(carrito, productos, { pago: 'Transferencia', cupon: 'GRACIAS10' }, promos);
+  assert.strictEqual(ambos.descuento, 1000);
+  assert.strictEqual(ambos.descuentoCupon, 900);
+  assert.strictEqual(ambos.total, 8100);
+  const invalido = C.totales(carrito, productos, { pago: 'Mercado Pago', cupon: 'TRUCHO' }, promos);
+  assert.strictEqual(invalido.total, 10000);
+});
+
+test('cupón: el mensaje lo muestra y la verificación lo acepta', () => {
+  const productos = [{ id: 'a', nombre: 'Árbol', precio: 7900 }];
+  const tienda = { nombre: 'Pixelin', promos: { descuentoTransferencia: 10, cupones: { GRACIAS10: 10 } } };
+  const carrito = [{ id: 'a', color: 'Verde', cantidad: 2 }];
+  const datos = { nombre: 'Ana', entrega: 'Retiro', pago: 'Transferencia', cupon: 'GRACIAS10' };
+  const msg = C.mensajePedido(carrito, productos, tienda, datos);
+  assert.match(msg, /Cupón GRACIAS10 \(10%\): -\$/);
+  const v = C.verificarMensaje(msg, productos, tienda);
+  assert.ok(v.ok, v.errores.join(' '));
+  const trucho = msg.replace('GRACIAS10', 'GRATIS50');
+  assert.ok(!C.verificarMensaje(trucho, productos, tienda).ok);
+});

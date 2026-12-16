@@ -48,8 +48,18 @@
     return Math.round(precio * (1 - pct / 100) / 10) * 10;
   }
 
-  // Subtotal, descuento, total y si corresponde envío gratis.
-  // datos: { pago, entrega }  promos: { descuentoTransferencia, envioGratis: { desde, entrega } }
+  // Cupón de descuento: devuelve { codigo, porcentaje } si existe, o null.
+  // promos.cupones: { GRACIAS10: 10 }  (el código no distingue mayúsculas ni espacios)
+  function cupon(codigo, promos) {
+    var c = String(codigo || '').trim().toUpperCase().replace(/\s+/g, '');
+    var lista = (promos && promos.cupones) || {};
+    if (!c || !Object.prototype.hasOwnProperty.call(lista, c)) return null;
+    return { codigo: c, porcentaje: Number(lista[c]) };
+  }
+
+  // Subtotal, descuentos, total y si corresponde envío gratis.
+  // datos: { pago, entrega, cupon }  promos: { descuentoTransferencia, envioGratis: { desde, entrega }, cupones }
+  // El cupón se aplica sobre el total después del descuento por transferencia (redondeado a $10).
   function totales(carrito, productos, datos, promos) {
     var subtotal = total(carrito, productos);
     var conDescuento = datos && promos && datos.pago === 'Transferencia' && promos.descuentoTransferencia;
@@ -60,10 +70,20 @@
         return p ? s + precioTransferencia(p.precio, promos) * i.cantidad : s;
       }, 0);
     }
+    var descuentoTransferencia = subtotal - final;
+    var cp = cupon(datos && datos.cupon, promos);
+    var descuentoCupon = 0;
+    if (cp && final > 0) {
+      var conCupon = Math.round(final * (1 - cp.porcentaje / 100) / 10) * 10;
+      descuentoCupon = final - conCupon;
+      final = conCupon;
+    }
     var eg = promos && promos.envioGratis;
     return {
       subtotal: subtotal,
-      descuento: subtotal - final,
+      descuento: descuentoTransferencia,
+      cupon: cp,
+      descuentoCupon: descuentoCupon,
       total: final,
       envioGratis: !!(eg && subtotal >= eg.desde && datos && datos.entrega === eg.entrega),
       faltaEnvioGratis: eg ? Math.max(0, eg.desde - subtotal) : 0
@@ -99,9 +119,10 @@
         formatoPrecio(p.precio * i.cantidad));
     });
     lineas.push('');
-    if (t.descuento > 0) {
-      lineas.push('Subtotal: ' + formatoPrecio(t.subtotal));
-      lineas.push('Descuento por transferencia: -' + formatoPrecio(t.descuento));
+    if (t.descuento > 0 || t.descuentoCupon > 0) lineas.push('Subtotal: ' + formatoPrecio(t.subtotal));
+    if (t.descuento > 0) lineas.push('Descuento por transferencia: -' + formatoPrecio(t.descuento));
+    if (t.descuentoCupon > 0) {
+      lineas.push('Cupón ' + t.cupon.codigo + ' (' + t.cupon.porcentaje + '%): -' + formatoPrecio(t.descuentoCupon));
     }
     lineas.push('Total: ' + formatoPrecio(t.total));
     if (datos) {
@@ -149,6 +170,11 @@
       if (pg) datos.pago = pg[1];
       var en = linea.match(/^Entrega:\s*(.+?)(\s*\(envío gratis\))?$/);
       if (en) datos.entrega = en[1];
+      var cu = linea.match(/^Cupón\s+([A-Z0-9]+)/);
+      if (cu) {
+        if (cupon(cu[1], tienda.promos)) datos.cupon = cu[1];
+        else errores.push('El cupón ' + cu[1] + ' no existe.');
+      }
       var c = linea.match(/^Código:\s*(PX-[A-Z0-9]+)/);
       if (c) codigoDicho = c[1];
     });
@@ -259,6 +285,7 @@
     precioTransferencia: precioTransferencia,
     formatoPrecio: formatoPrecio,
     codigoPedido: codigoPedido,
+    cupon: cupon,
     mensajePedido: mensajePedido,
     pedidoCompleto: pedidoCompleto,
     verificarMensaje: verificarMensaje,

@@ -12,7 +12,8 @@ window.TIENDA = {
   // Promociones reales (se aplican solas en el carrito).
   promos: {
     descuentoTransferencia: 10,                                   // % de descuento pagando con transferencia
-    envioGratis: { desde: 25000, entrega: 'Envío en CABA' }      // envío gratis desde ese monto
+    envioGratis: { desde: 25000, entrega: 'Envío en CABA' },     // envío gratis desde ese monto
+    cupones: { GRACIAS10: 10 }                                    // código: % de descuento (tarjeta de agradecimiento)
   },
 
   // Cuenta regresiva de la portada. Último día para pedir y que llegue a tiempo.
