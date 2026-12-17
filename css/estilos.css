@@ -782,3 +782,4 @@ body.sin-scroll { overflow: hidden; }
   body:has(.aviso.visible) .barra-celu:not([hidden]) { display: none; }
   body:has(.aviso.visible) .aviso { bottom: 24px; }
 }
+.entrega-estimada { margin: 0.25rem 0 0.75rem; font-size: 0.9rem; color: var(--gris); }

@@ -409,6 +409,8 @@
     bloqueColor.appendChild(el('span', 'rotulo', 'Color'));
     bloqueColor.appendChild(selectorColores(p, elegido, 0, cambiarColor));
     info.appendChild(bloqueColor);
+    var plazo = p.produccion || [3, 5];
+    info.appendChild(el('p', 'entrega-estimada', C.textoEntrega(new Date(), plazo[0], plazo[1])));
     info.appendChild(botonAgregar(p, elegido));
     var compartir = el('button', 'boton boton-compartir', 'Copiar link del producto');
     compartir.addEventListener('click', function () {

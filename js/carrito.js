@@ -282,7 +282,30 @@
     return 'https://wa.me/' + limpio + '?text=' + encodeURIComponent(mensaje);
   }
 
+  // Fecha en que queda listo un pedido hecho en 'desde', sumando n días hábiles
+  // (sin sábados, domingos ni feriados 'AAAA-MM-DD').
+  var FERIADOS = ['2026-12-08', '2026-12-25', '2027-01-01', '2027-02-15', '2027-02-16', '2027-03-24', '2027-04-02'];
+  function sumarHabiles(desde, n, feriados) {
+    feriados = feriados || FERIADOS;
+    var d = new Date(desde.getFullYear(), desde.getMonth(), desde.getDate());
+    var clave = function (x) { return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+    while (n > 0) {
+      d.setDate(d.getDate() + 1);
+      var dia = d.getDay();
+      if (dia !== 0 && dia !== 6 && feriados.indexOf(clave(d)) === -1) n--;
+    }
+    return d;
+  }
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  function fechaCorta(d) { return DIAS[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1); }
+  // "Pedí hoy y está listo entre el lunes 21/12 y el miércoles 23/12"
+  function textoEntrega(hoy, min, max, feriados) {
+    return 'Pedí hoy y está listo entre el ' + fechaCorta(sumarHabiles(hoy, min, feriados)) + ' y el ' + fechaCorta(sumarHabiles(hoy, max, feriados)) + '.';
+  }
+
   var api = {
+    sumarHabiles: sumarHabiles,
+    textoEntrega: textoEntrega,
     agregar: agregar,
     cambiarCantidad: cambiarCantidad,
     quitar: quitar,
