@@ -63,12 +63,21 @@
   function marcaIlustracion() { return el('span', 'marca-ilustracion', 'Ilustración'); }
   function slug(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-'); }
 
+  /* ---------- Campaña vigente ---------- */
+  // Acepta una lista (campañas) o una sola (campaña); devuelve la primera que no venció.
+  function campañaActual(ahora) {
+    var lista = tienda.campañas || (tienda.campaña ? [tienda.campaña] : []);
+    ahora = ahora || new Date();
+    return lista.find(function (c) { return new Date(c.hasta) > ahora && (!c.desde || new Date(c.desde) <= ahora); }) || null;
+  }
+
   /* ---------- Barra de anuncios ---------- */
   function iniciarAnuncios() {
     var mensajes = [];
     if (promos.descuentoTransferencia) mensajes.push(promos.descuentoTransferencia + '% OFF pagando con transferencia');
     if (promos.envioGratis) mensajes.push('Envío gratis en CABA en compras desde ' + C.formatoPrecio(promos.envioGratis.desde));
-    if (tienda.campaña) mensajes.push(tienda.campaña.texto);
+    var vigente = campañaActual();
+    if (vigente) mensajes.push(vigente.texto);
     var i = 0;
     function mostrar() {
       var barra = $('anuncio');
@@ -110,7 +119,7 @@
 
   /* ---------- Campaña y cuenta regresiva ---------- */
   function iniciarCampaña() {
-    var camp = tienda.campaña;
+    var camp = campañaActual();
     var hasta = camp ? new Date(camp.hasta) : null;
     if (!camp || !(hasta > new Date())) { $('campaña').hidden = true; return; }
 
@@ -208,8 +217,10 @@
     var k = lista.findIndex(function (c) { return c.nombre === p.colorPortada; });
     return k > 0 ? [lista[k]].concat(lista.slice(0, k), lista.slice(k + 1)) : lista;
   }
+  // Elegido de entrada: el de portada si hay stock; si no, el primero que se pueda comprar ya
+  // (la foto de portada se sigue viendo igual).
   function primerColor(p) {
-    if (p.colorPortada) return p.colorPortada;
+    if (p.colorPortada && colorDisponible(p, p.colorPortada)) return p.colorPortada;
     var c = colores(p).find(function (x) { return x.disponible; });
     return c ? c.nombre : p.colores[0].nombre;
   }

@@ -16,13 +16,22 @@ window.TIENDA = {
     cupones: { GRACIAS10: 10 }                                    // código: % de descuento (tarjeta de agradecimiento)
   },
 
-  // Cuenta regresiva de la portada. Último día para pedir y que llegue a tiempo.
-  campaña: {
-    titulo: 'Regalos para Navidad',
-    texto: 'Pedidos hasta el 18 de diciembre para entregar antes de Navidad.',
-    hasta: '2026-12-18T23:59:00-03:00',
-    categoria: 'Navidad'
-  },
+  // Cuenta regresiva de la portada. Se muestra la primera campaña que no venció
+  // ("hasta" = último momento para pedir y que llegue a tiempo). Cuando vencen todas, no se muestra nada.
+  campañas: [
+    {
+      titulo: 'Regalos para Navidad',
+      texto: 'Pedidos hasta el 18 de diciembre para entregar antes de Navidad.',
+      hasta: '2026-12-18T23:59:00-03:00',
+      categoria: 'Navidad'
+    },
+    {
+      titulo: 'Regalos para Reyes',
+      texto: 'Pedidos hasta el 28 de diciembre para entregar antes del 6 de enero.',
+      hasta: '2026-12-28T23:59:00-03:00',
+      categoria: 'Todos'
+    }
+  ],
 
   // Formas de entrega que el cliente elige en el carrito.
   entregas: [
