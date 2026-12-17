@@ -285,7 +285,7 @@
       carrito = C.agregar(carrito, p.id, elegido.color, 1);
       guardar();
       dibujarCarrito();
-      confirmar(boton, p);
+      confirmar(boton, p, elegido.color);
     });
     return boton;
   }
@@ -559,7 +559,7 @@
 
   /* ---------- Respuesta al agregar ---------- */
   var tiempoAviso;
-  function confirmar(boton, p) {
+  function confirmar(boton, p, color) {
     boton.textContent = '✓ Agregado';
     boton.classList.add('listo');
     setTimeout(function () { boton.textContent = 'Agregar al carrito'; boton.classList.remove('listo'); }, 1300);
@@ -570,7 +570,7 @@
     contador.classList.add('salto');
 
     var aviso = $('aviso');
-    $('aviso-texto').textContent = 'Agregaste ' + p.nombre;
+    $('aviso-texto').textContent = 'Agregaste ' + p.nombre + (color && p.colores.length > 1 ? ' · ' + color : '');
     aviso.classList.add('visible');
     clearTimeout(tiempoAviso);
     tiempoAviso = setTimeout(function () { aviso.classList.remove('visible'); }, 2800);
@@ -720,7 +720,9 @@
     // Barra de envío gratis
     var barra = $('progreso-envio');
     var eg = promos.envioGratis;
-    barra.hidden = !eg || carrito.length === 0;
+    // Solo tiene sentido si no eligió otra forma de entrega (el envío gratis es en CABA).
+    var otraEntrega = eg && datos.entrega && datos.entrega !== eg.entrega;
+    barra.hidden = !eg || carrito.length === 0 || otraEntrega;
     if (eg && carrito.length) {
       $('progreso-texto').textContent = t.faltaEnvioGratis > 0
         ? 'Te faltan ' + C.formatoPrecio(t.faltaEnvioGratis) + ' para el envío gratis en CABA.'

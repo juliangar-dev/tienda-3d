@@ -511,15 +511,20 @@ section[id], main[id] { scroll-margin-top: 80px; }
   .campaña-texto { border-radius: 20px; }
   .campaña-fotos { display: none; }
   .cuenta div { min-width: 56px; }
-  .beneficios { display: flex; overflow-x: auto; gap: 0.5rem; scrollbar-width: none; }
-  .beneficios li { flex: 0 0 auto; padding: 0.7rem 1rem; }
+  .beneficios { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .beneficios li { padding: 0.7rem 0.85rem; }
+  .beneficios strong { font-size: 0.95rem; }
+  .beneficios span { font-size: 0.8rem; }
   .tarjeta .boton-agregar { font-size: 0.9rem; padding: 0.6rem 0.5rem; }
   .precio-transferencia span { display: none; }
   .precio-transferencia::after { content: "con transf."; font-weight: 400; }
   .grilla { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 0.75rem; }
   .precio { font-size: 1.2rem; }
   .colores { display: none; }
-  .detalle-grilla { grid-template-columns: 1fr; }
+  .detalle-grilla { grid-template-columns: minmax(0, 1fr); }
+  .detalle-grilla > * { min-width: 0; }
+  .miniaturas { overflow-x: auto; scrollbar-width: none; }
+  .pie { padding-bottom: 6rem; }
   .aviso { width: calc(100% - 32px); justify-content: space-between; }
 }
 @media (prefers-reduced-motion: reduce) {
