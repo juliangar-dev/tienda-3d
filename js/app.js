@@ -6,6 +6,15 @@
   var C = window.Carrito;
   var $ = function (id) { return document.getElementById(id); };
 
+  // En el sitio publicado, la dirección del producto abierto es /p/<id>/: así el link que se copia
+  // de la barra o se comparte desde el navegador muestra la foto y el precio del producto.
+  // Para eso las rutas relativas tienen que salir siempre de la raíz.
+  var enLinea = /^https?:$/.test(location.protocol);
+  if (enLinea && !document.querySelector('base')) {
+    var base = document.createElement('base'); base.href = '/';
+    document.head.insertBefore(base, document.head.firstChild);
+  }
+
   /* ---------- Guardado en el navegador ---------- */
   function leer(clave, porDefecto) {
     try { return JSON.parse(localStorage.getItem(clave)) || porDefecto; }
@@ -468,7 +477,8 @@
       });
       rel.appendChild(fila);
     }
-    if (location.hash !== '#' + p.id) history.replaceState(null, '', location.pathname + '#' + p.id);
+    var destino = enLinea ? '/p/' + p.id + '/' : location.pathname + '#' + p.id;
+    if (location.pathname + location.hash !== destino) history.replaceState(null, '', destino);
 
     if (dialogo.open) return;
     if (typeof dialogo.showModal === 'function') dialogo.showModal();
@@ -480,7 +490,8 @@
   }
   dialogo.addEventListener('close', function () {
     document.title = tituloTienda;
-    if (location.hash && buscar(location.hash.slice(1))) history.replaceState(null, '', location.pathname);
+    if (/^\/p\//.test(location.pathname)) history.replaceState(null, '', '/');
+    else if (location.hash && buscar(location.hash.slice(1))) history.replaceState(null, '', location.pathname);
   });
   function abrirDesdeLink() {
     var p = buscar(location.hash.slice(1));
