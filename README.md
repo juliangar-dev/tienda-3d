@@ -25,6 +25,14 @@ Tienda web para vender piezas impresas en 3D: catálogo con categorías, detalle
 1. Editá `js/config.js` con el nombre de la tienda y el número de WhatsApp.
 2. Cargá los productos en `js/productos.js`.
 3. Abrí `index.html` en el navegador, o publicala con GitHub Pages.
+4. Después de cambiar productos, imágenes o `index.html`, regenerá las miniaturas y las páginas de producto:
+
+```
+python3 herramientas/miniaturas.py
+node herramientas/paginas-producto.js
+```
+
+Cada producto tiene su página en `p/<id>/` (título, descripción y vista previa propias al compartir el link), y la grilla usa las miniaturas WebP de `img/productos/<id>/chica/`.
 
 ## Pruebas
 
@@ -50,6 +58,8 @@ js/carrito.js     lógica del carrito (probada)
 js/app.js         dibuja la página
 js/pagina.js      formulario de arrepentimiento
 tests/            pruebas automáticas
+p/<id>/           página de cada producto (generada)
+herramientas/     scripts para miniaturas y páginas de producto
 ```
 
 ## Créditos de diseños

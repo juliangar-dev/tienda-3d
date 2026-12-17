@@ -87,6 +87,7 @@ img { display: block; max-width: 100%; }
 }
 .buscador svg { width: 18px; height: 18px; fill: none; stroke: var(--gris); stroke-width: 2; stroke-linecap: round; flex-shrink: 0; }
 .buscador input { border: none; background: none; font: inherit; width: 100%; outline: none; }
+.buscador:focus-within { outline: 2px solid var(--tinta); outline-offset: 2px; }
 .menu { display: flex; gap: 1.5rem; margin-left: auto; }
 .menu a { text-decoration: none; font-weight: 500; color: var(--gris); white-space: nowrap; }
 .menu a:hover { color: var(--tinta); }
