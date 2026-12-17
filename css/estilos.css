@@ -774,3 +774,11 @@ body.sin-scroll { overflow: hidden; }
 .campaña-fotos img { object-fit: contain; background: #ecebe7; }
 .tarjeta-imagen { background: #ecebe7; }
 .tarjeta-imagen img[src^="data:image/svg"], .relacionado img[src^="data:image/svg"], .item-img img[src^="data:image/svg"] { object-fit: contain; }
+
+/* ---------- Celular: botones más fáciles de tocar y menos cosas tapando ---------- */
+@media (max-width: 760px) {
+  .bloque-color .muestra { width: 36px; height: 36px; }
+  .mini { min-width: 36px; min-height: 36px; }
+  body:has(.aviso.visible) .barra-celu:not([hidden]) { display: none; }
+  body:has(.aviso.visible) .aviso { bottom: 24px; }
+}
