@@ -238,6 +238,20 @@
     return copia;
   }
 
+  // Manda al final (sin cambiar su orden) los productos de las categorías indicadas,
+  // por ejemplo los de Navidad cuando ya pasó la fecha.
+  function alFinal(productos, categorias) {
+    if (!categorias || !categorias.length) return productos.slice();
+    var fuera = function (p) { return categorias.indexOf(p.categoria) !== -1; };
+    return productos.filter(function (p) { return !fuera(p); }).concat(productos.filter(fuera));
+  }
+  function fueraDeTemporada(temporadas, ahora) {
+    ahora = ahora || new Date();
+    return (temporadas || []).filter(function (t) {
+      return (!t.desde || new Date(t.desde) <= ahora) && (!t.hasta || new Date(t.hasta) > ahora);
+    }).map(function (t) { return t.categoria; });
+  }
+
   // Productos de la misma categoría primero, después el resto. Nunca incluye el actual.
   function relacionados(productos, actual, cuantos) {
     var otros = productos.filter(function (p) { return p.id !== actual.id; });
@@ -322,6 +336,8 @@
     verificarMensaje: verificarMensaje,
     linkWhatsApp: linkWhatsApp,
     ordenar: ordenar,
+    alFinal: alFinal,
+    fueraDeTemporada: fueraDeTemporada,
     colorDisponible: colorDisponible,
     muestraColor: muestraColor,
     coloresDe: coloresDe,

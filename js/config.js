@@ -16,6 +16,11 @@ window.TIENDA = {
     cupones: { GRACIAS10: 10 }                                    // código: % de descuento (tarjeta de agradecimiento)
   },
 
+  // Fuera de temporada: entre estas fechas, los productos de la categoría van al final de la lista.
+  fueraDeTemporada: [
+    { categoria: 'Navidad', desde: '2026-12-26T00:00:00-03:00', hasta: '2027-11-01T00:00:00-03:00' }
+  ],
+
   // Cuenta regresiva de la portada. Se muestra la primera campaña que no venció
   // ("hasta" = último momento para pedir y que llegue a tiempo). Cuando vencen todas, no se muestra nada.
   campañas: [

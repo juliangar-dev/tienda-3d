@@ -226,7 +226,9 @@
       var okTexto = !q || slug(p.nombre + ' ' + p.descripcion + ' ' + p.categoria).indexOf(q) !== -1;
       return okCat && okTexto;
     });
-    C.ordenar(lista, orden).forEach(function (p) { cont.appendChild(tarjeta(p)); });
+    var ordenada = C.ordenar(lista, orden);
+    if (orden === 'destacados') ordenada = C.alFinal(ordenada, C.fueraDeTemporada(tienda.fueraDeTemporada));
+    ordenada.forEach(function (p) { cont.appendChild(tarjeta(p)); });
     $('sin-resultados').hidden = lista.length > 0;
     $('cantidad-resultados').textContent = lista.length === 1 ? '1 producto' : lista.length + ' productos';
     $('titulo-productos').textContent = filtro === 'Todos' ? 'Productos' : filtro;
@@ -748,6 +750,11 @@
     else if (entrega && entrega.id === 'retiro') resumen.appendChild(fila('', 'Retiro', 'Sin costo'));
     resumen.appendChild(fila('total', aConfirmar ? 'Total sin envío' : 'Total', el('strong', '', C.formatoPrecio(t.total))));
     if (aConfirmar) resumen.appendChild(el('p', 'nota-envio', 'El costo del envío depende de la zona. Te lo pasamos por WhatsApp antes de confirmar el pedido.'));
+    // Cuándo estaría listo: manda el producto que más tarda.
+    if (carrito.length) {
+      var plazo = carrito.reduce(function (m, i) { var p = buscar(i.id); var x = (p && p.produccion) || [3, 5]; return [Math.max(m[0], x[0]), Math.max(m[1], x[1])]; }, [0, 0]);
+      resumen.appendChild(el('p', 'entrega-estimada', C.textoEntrega(new Date(), plazo[0], plazo[1]).replace('Pedí hoy y está listo', 'Si lo pedís hoy, está listo')));
+    }
 
     // Barra de envío gratis
     var barra = $('progreso-envio');
