@@ -57,6 +57,7 @@ window.PRODUCTOS = [
     visible: true,
     fotos: ['img/productos/varita-tarjeta/escena-1.jpg', 'img/productos/varita-tarjeta/escena-2.jpg'],
     fotoPrincipal: true,
+    encuadre: '80% 50%',
     render: ['34', 'ambiente', 'piezas'],
     fuente: 'makerworld.com/models/2282000 (Magic credit card wand V2). MakerWorld Exclusive License: no permite vender sin autorización del autor'
   },

@@ -32,6 +32,8 @@ python3 herramientas/miniaturas.py
 node herramientas/paginas-producto.js
 ```
 
+Para revisar la tienda en un navegador real (portada y todos los productos, en celular y compu), con la tienda servida en el puerto 8790: `node herramientas/revisar.js`.
+
 Cada producto tiene su página en `p/<id>/` (título, descripción y vista previa propias al compartir el link), y la grilla usa las miniaturas WebP de `img/productos/<id>/chica/`.
 
 ## Pruebas

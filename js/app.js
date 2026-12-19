@@ -132,7 +132,14 @@
   function iniciarCampaña() {
     var camp = campañaActual();
     var hasta = camp ? new Date(camp.hasta) : null;
-    if (!camp || !(hasta > new Date())) { $('campaña').hidden = true; return; }
+    // Sin campaña vigente: portada fija, sin cuenta regresiva ni nieve.
+    if (!camp) {
+      camp = tienda.portada || { titulo: 'Objetos impresos en 3D', texto: 'Fidgets, juegos y regalos hechos a pedido, en el color que elijas.', categoria: 'Todos', boton: 'Ver productos' };
+      hasta = null;
+      $('cuenta').hidden = true;
+      document.querySelector('#campaña .nieve').hidden = true;
+    }
+    if (camp.boton) $('campaña-boton').textContent = camp.boton;
 
     $('campaña-titulo').textContent = camp.titulo;
     $('campaña-bajada').textContent = camp.texto;
@@ -143,8 +150,13 @@
 
     var fotos = productos.filter(function (p) { return p.categoria === camp.categoria; }).slice(0, 2);
     if (fotos.length < 2) fotos = productos.slice(0, 2);
-    fotos.forEach(function (p) { $('campaña-fotos').appendChild(imagen(chica(principal(p)), p.nombre)); });
+    fotos.forEach(function (p) {
+      var im = imagen(principal(p), p.nombre);
+      if (p.encuadre) im.style.objectPosition = p.encuadre; // qué parte de la foto se ve si hay que recortarla
+      $('campaña-fotos').appendChild(im);
+    });
 
+    if (!hasta) return;
     var cuenta = $('cuenta');
     var partes = [['días', 86400], ['horas', 3600], ['min', 60], ['seg', 1]];
     var cajas = partes.map(function (par) {

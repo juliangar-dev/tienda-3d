@@ -777,7 +777,7 @@ body.sin-scroll { overflow: hidden; }
   font-size: 0.72rem; font-weight: 500; pointer-events: none;
 }
 .tarjeta-imagen img, .detalle-foto img, .relacionado img, .item-img img { background: #ecebe7; }
-.campaña-fotos img { object-fit: contain; background: #ecebe7; }
+.campaña-fotos img { object-fit: cover; background: #ecebe7; }
 .tarjeta-imagen { background: #ecebe7; }
 .tarjeta-imagen img[src^="data:image/svg"], .relacionado img[src^="data:image/svg"], .item-img img[src^="data:image/svg"] { object-fit: contain; }
 
