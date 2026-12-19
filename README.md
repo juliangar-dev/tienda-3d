@@ -9,12 +9,15 @@ Tienda web para vender piezas impresas en 3D: catálogo con categorías, detalle
 - El cliente completa su nombre, cómo recibe el pedido y cómo paga.
 - Arma el mensaje del pedido con el detalle, el total y esos datos, y lo abre en WhatsApp.
 - Los productos se pueden ocultar sin borrarlos (`visible: false`).
-- Promociones reales configurables: descuento por transferencia, envío gratis desde un monto y cuenta regresiva de campaña.
+- Promociones reales configurables: descuento por transferencia, envío gratis desde un monto y campañas con cuenta regresiva que se suceden solas por fecha (por ejemplo Navidad y después Reyes).
+- Fecha estimada de entrega en cada producto y en el carrito, contando días hábiles y feriados.
+- Temporadas: fuera de fecha, los productos de una categoría (por ejemplo Navidad) pasan al final, y las etiquetas como "Nuevo" vencen solas.
 - Cada pedido lleva un código; `verificar.html` compara el mensaje recibido con los precios reales y detecta si fue modificado.
 - Ordenar por precio, link propio para cada producto y productos relacionados en el detalle.
 - Formulario de pedido a medida que arma el mensaje de presupuesto.
 - Botón de arrepentimiento con formulario (Res. 424/2020), términos y condiciones y política de privacidad.
-- Datos estructurados (schema.org), sitemap y página 404.
+- Página propia para cada producto (`p/<id>/`) con título, descripción y vista previa al compartir, datos estructurados (schema.org), sitemap y página 404.
+- Miniaturas WebP y tipografías alojadas en el sitio, sin pedidos a terceros.
 - Paleta de filamentos con stock: los colores que faltan se ven tachados y no se pueden elegir.
 - Ilustraciones propias de cada producto (`js/ilustraciones.js`) que se pintan con el color elegido, hasta tener fotos reales.
 - Galería con zoom, visor a pantalla completa y deslizar en el celular.
