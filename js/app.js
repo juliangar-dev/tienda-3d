@@ -436,10 +436,17 @@
     var plazo = p.produccion || [3, 5];
     info.appendChild(el('p', 'entrega-estimada', C.textoEntrega(new Date(), plazo[0], plazo[1])));
     info.appendChild(botonAgregar(p, elegido));
-    var compartir = el('button', 'boton boton-compartir', 'Copiar link del producto');
+    // En el celular abre el menú de compartir del teléfono (WhatsApp, Instagram, etc.); si no se puede, copia el link.
+    var puedeCompartir = !!navigator.share && matchMedia('(pointer: coarse)').matches;
+    var textoBoton = puedeCompartir ? 'Compartir' : 'Copiar link del producto';
+    var compartir = el('button', 'boton boton-compartir', textoBoton);
     compartir.addEventListener('click', function () {
       var url = linkProducto(p);
-      var listo = function () { compartir.textContent = '✓ Link copiado'; setTimeout(function () { compartir.textContent = 'Copiar link del producto'; }, 1500); };
+      if (puedeCompartir) {
+        navigator.share({ title: p.nombre, text: p.nombre + ' · ' + C.formatoPrecio(p.precio), url: url }).catch(function () {});
+        return;
+      }
+      var listo = function () { compartir.textContent = '✓ Link copiado'; setTimeout(function () { compartir.textContent = textoBoton; }, 1500); };
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(listo, listo); else listo();
     });
     info.appendChild(compartir);
