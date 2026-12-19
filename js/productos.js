@@ -2,6 +2,7 @@
 // estado: 'disponible' | 'a-pedido' | 'sin-stock'
 // visible: false oculta el producto sin borrarlo.
 // etiqueta: texto corto sobre la imagen (ej. 'Nuevo', 'Navidad'). Vacío: sin etiqueta.
+// etiquetaHasta: último día en que se muestra la etiqueta (AAAA-MM-DD). Después desaparece sola.
 // credito: solo si la licencia del diseño pide nombrar al autor (aparece en el detalle).
 // colorPortada: el color lógico del objeto (ej. árbol verde). Se muestra primero aunque no haya stock.
 // colores: { nombre, usa: [ids de FILAMENTOS] }. Si falta un filamento, el color aparece tachado.
@@ -42,6 +43,7 @@ window.PRODUCTOS = [
     precio: 14900,
     categoria: 'Regalos',
     etiqueta: 'Nuevo',
+    etiquetaHasta: '2027-01-31',
     colorPortada: 'Estrella celeste y palo marrón',
     colores: [
       { nombre: 'Estrella celeste y palo marrón', usa: ['celeste', 'marron'] },
@@ -68,6 +70,7 @@ window.PRODUCTOS = [
     precio: 19900,
     categoria: 'Juegos',
     etiqueta: 'Nuevo',
+    etiquetaHasta: '2027-01-31',
     colorPortada: 'Colores surtidos',
     colores: [
       { nombre: 'Colores surtidos', usa: ['negro', 'rojo', 'celeste', 'blanco', 'marron'] },
@@ -89,6 +92,7 @@ window.PRODUCTOS = [
     precio: 4900,
     categoria: 'Fidgets',
     etiqueta: 'Nuevo',
+    etiquetaHasta: '2027-01-31',
     colorPortada: 'Rojo y negro brillante',
     colores: [
       { nombre: 'Rojo y negro brillante', usa: ['rojo-negro-silk'] },
@@ -114,6 +118,7 @@ window.PRODUCTOS = [
     precio: 59900,
     categoria: 'Regalos',
     etiqueta: 'Nuevo',
+    etiquetaHasta: '2027-01-31',
     colorPortada: 'Celeste',
     colores: [
       { nombre: 'Celeste', usa: ['celeste'] },
@@ -139,6 +144,7 @@ window.PRODUCTOS = [
     precio: 4500,
     categoria: 'Regalos',
     etiqueta: 'Nuevo',
+    etiquetaHasta: '2027-01-31',
     colorPortada: 'Roja',
     colores: [
       { nombre: 'Roja', usa: ['rojo'] },
@@ -166,7 +172,8 @@ window.PRODUCTOS = [
     descripcion: 'Arbolito de capas facetadas, impreso en una sola pared. Queda lindo solo o en grupo, en la mesa o un estante.',
     precio: 7900,
     categoria: 'Navidad',
-    etiqueta: 'Nuevo',
+    etiqueta: 'Navidad',
+    etiquetaHasta: '2026-12-25',
     colorPortada: 'Verde',
     colores: [
       { nombre: 'Rojo', usa: ['rojo'] },
@@ -197,6 +204,7 @@ window.PRODUCTOS = [
     precio: 16900,
     categoria: 'Navidad',
     etiqueta: 'Navidad',
+    etiquetaHasta: '2026-12-25',
     colorPortada: 'Verde',
     colores: [
       { nombre: 'Negro', usa: ['negro'] },
@@ -227,6 +235,7 @@ window.PRODUCTOS = [
     precio: 14900,
     categoria: 'Navidad',
     etiqueta: 'Navidad',
+    etiquetaHasta: '2026-12-25',
     colorPortada: 'Blanco',
     colores: [
       { nombre: 'Blanco', usa: ['blanco'] },
@@ -254,6 +263,7 @@ window.PRODUCTOS = [
     precio: 6900,
     categoria: 'Navidad',
     etiqueta: 'Navidad',
+    etiquetaHasta: '2026-12-25',
     colorPortada: 'Negro',
     colores: [
       { nombre: 'Negro', usa: ['negro'] },
@@ -280,6 +290,7 @@ window.PRODUCTOS = [
     precio: 3500,
     categoria: 'Navidad',
     etiqueta: 'Navidad',
+    etiquetaHasta: '2026-12-25',
     colorPortada: 'Rojo y blanco',
     colores: [
       { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },
@@ -333,6 +344,7 @@ window.PRODUCTOS = [
     precio: 6900,
     categoria: 'Fidgets',
     etiqueta: 'Nuevo',
+    etiquetaHasta: '2027-01-15',
     colorPortada: 'Rojo y blanco',
     colores: [
       { nombre: 'Rojo y blanco', usa: ['rojo', 'blanco'] },

@@ -318,7 +318,8 @@
   function etiquetaDe(p) {
     if (!conStock(p)) return el('span', 'etiqueta sin-stock', 'Sin stock');
     if (p.estado === 'a-pedido') return el('span', 'etiqueta', 'A pedido');
-    if (p.etiqueta) return el('span', 'etiqueta ' + slug(p.etiqueta), p.etiqueta);
+    var vence = p.etiquetaHasta && new Date() > new Date(p.etiquetaHasta + 'T23:59:59-03:00');
+    if (p.etiqueta && !vence) return el('span', 'etiqueta ' + slug(p.etiqueta), p.etiqueta);
     return null;
   }
 
