@@ -298,7 +298,13 @@
 
   // Fecha en que queda listo un pedido hecho en 'desde', sumando n días hábiles
   // (sin sábados, domingos ni feriados 'AAAA-MM-DD').
-  var FERIADOS = ['2026-12-08', '2026-12-25', '2027-01-01', '2027-02-15', '2027-02-16', '2027-03-24', '2027-04-02'];
+  // Feriados nacionales inamovibles (Ley 27.399). Los trasladables y los días no laborables
+  // con fines turísticos se agregan cuando el Gobierno los confirma.
+  var FERIADOS = [
+    '2026-12-08', '2026-12-25',
+    '2027-01-01', '2027-02-08', '2027-02-09', '2027-03-24', '2027-03-26', '2027-04-02',
+    '2027-05-01', '2027-05-25', '2027-06-20', '2027-07-09', '2027-12-08', '2027-12-25'
+  ];
   function sumarHabiles(desde, n, feriados) {
     feriados = feriados || FERIADOS;
     var d = new Date(desde.getFullYear(), desde.getMonth(), desde.getDate());
